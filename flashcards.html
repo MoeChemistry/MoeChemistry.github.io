@@ -1,0 +1,2876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flashcards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.fc:hover{box-shadow:0 10px 28px rgba(11,35,60,0.14)}
+.ctl:hover{background:#EAF0F6}
+.chip:hover{border-color:#2E5C8A}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+.shk{padding:12px 22px;border-radius:8px;border:1.5px solid #B45309;background:#FFF4E0;color:#7C2D12;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+html.dark .shk{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
+.shkb{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7C2D12;background:#FFF4E0;border:1px solid #E0A458;border-radius:999px;padding:3px 10px}
+html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Flashcards</a>
+        <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+<sc-if value="{{inList}}" hint-placeholder-val="{{ true }}">
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="index.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All help options</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chemistry help</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5.5vw, 56px); line-height: 1.05">Flashcards &amp; Crosswords</h1>
+      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.55; color: #D3DCE6">Pick a deck below: things to memorize all year, or each chapter's test vocabulary. Read the front, answer in your head, then tap the card to check yourself. Want to print something? The gold ✎ crosswords are next to the decks they go with.</p>
+    </div>
+  </section>
+</sc-if>
+<sc-if value="{{inDetail}}" hint-placeholder-val="{{ false }}">
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+      <button type="button" onClick="{{back}}" style="padding: 8px 0; border: none; background: none; color: #D3DCE6; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">← All flashcards &amp; crosswords</button>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">{{heroGroup}}</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(32px, 5vw, 48px); line-height: 1.05">{{heroTitle}}</h1>
+    </div>
+  </section>
+</sc-if>
+
+  <section style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{inList}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; padding: 16px 20px; border-radius: 10px; background: #F3F5F8; font-size: 16px; line-height: 1.5; color: #3A4756"><strong style="color: #0B233C">Everything to memorize is here:</strong> test vocabulary for Chapters 2–18, plus the metric prefixes, English ↔ metric conversions, the 55 elements, the polyatomic ions, the Type III prefixes, the first 10 hydrocarbons, the Honors Latin names and solubility rules, electron configurations, VSEPR geometries and the gas laws. Vocabulary uses the exact definitions you'll see on the test. Decks marked Honors or CP1 are only for that class. Tap a deck to start studying.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 0; border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff">
+      <div style="padding: 24px 24px 22px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Memorize</h2>
+          <span style="font-size: 15px; color: #4A5868">Things you need to know all year, sorted by the chapter where they first come up</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <sc-for list="{{memGroups}}" as="grp" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6D1F">{{grp.label}}</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <sc-for list="{{grp.chips}}" as="chip" hint-placeholder-count="3">
+                <sc-if value="{{chip.active}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{chip.pick}}" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+                </sc-if>
+                <sc-if value="{{chip.inactive}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="chip" onClick="{{chip.pick}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+                </sc-if>
+              </sc-for>
+              <sc-for list="{{grp.puzzles}}" as="pz" hint-placeholder-count="1">
+                <button type="button" onClick="{{pz.get}}" style="font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1.5px dashed #C9A227; background: #FFF9E8; color: #6B5313; font-size: 15px; font-weight: 600; text-decoration: none">✎ {{pz.name}}</button>
+              </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{hasPdfMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 16px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 15px; color: #3A3320">{{pdfMsg}}</p></sc-if>
+      </div>
+      </div>
+      <div style="padding: 22px 24px; border-top: 1px solid #E1E6EC">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">First Semester Vocabulary</h2>
+          <span style="font-size: 15px; color: #4A5868">Chapters 2–9</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{chips1}}" as="chip" hint-placeholder-count="3">
+            <sc-if value="{{chip.active}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{chip.pick}}" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+            </sc-if>
+            <sc-if value="{{chip.inactive}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="chip" onClick="{{chip.pick}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+        <!-- comic slot 1: one comic shows per month, rotating through this list -->
+        <sc-if value="{{c1_0}}" hint-placeholder-val="{{ true }}">
+          <figure style="margin: 8px 0 0; align-self: center; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px">
+            <img src="images/comic-ballpark.png" alt="Ballpark Chemistry: a vendor yells, &quot;Dihydrogen monoxide! Get your ice-cold dihydrogen monoxide!&quot;" style="width: 100%; height: auto; background: #ffffff">
+          </figure>
+        </sc-if>
+      </div>
+      </div>
+      <div style="padding: 22px 24px 24px; border-top: 1px solid #E1E6EC">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Second Semester Vocabulary</h2>
+          <span style="font-size: 15px; color: #4A5868">Chapters 10–18</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{chips2}}" as="chip" hint-placeholder-count="3">
+            <sc-if value="{{chip.active}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{chip.pick}}" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+            </sc-if>
+            <sc-if value="{{chip.inactive}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="chip" onClick="{{chip.pick}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+        <!-- comic slot 2: one comic shows per month, rotating through this list -->
+        <sc-if value="{{c2_0}}" hint-placeholder-val="{{ true }}">
+          <figure style="margin: 8px 0 0; align-self: center; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px">
+            <img src="images/comic-gas-particles.png" alt="A gas particle in a helmet says, &quot;I'm a gas particle. Pressure is a contact sport.&quot;" style="width: 100%; height: auto; background: #ffffff">
+          </figure>
+        </sc-if>
+      </div>
+      </div>
+      <div style="padding: 22px 24px 24px; border-top: 1px solid #E1E6EC">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Vocabulary Crosswords</h2>
+          <span style="font-size: 15px; color: #4A5868">Test vocabulary from the whole year. Print it out and solve it.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button type="button" onClick="{{getHv}}" style="font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1.5px dashed #C9A227; background: #FFF9E8; color: #6B5313; font-size: 15px; font-weight: 600; text-decoration: none">✎ Crossword: Honors, Chapters 2–17</button>
+          <button type="button" onClick="{{getCv}}" style="font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1.5px dashed #C9A227; background: #FFF9E8; color: #6B5313; font-size: 15px; font-weight: 600; text-decoration: none">✎ Crossword: CP1, Chapters 2–15</button>
+        </div>
+        <sc-if value="{{hasPdfMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 16px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 15px; color: #3A3320">{{pdfMsg}}</p></sc-if>
+
+      </div>
+      </div>
+      <div style="padding: 22px 24px 24px; border-top: 1px solid #E1E6EC">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Extra Puzzles</h2>
+          <span style="font-size: 15px; color: #4A5868">Just for fun, and good practice too.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button type="button" onClick="{{getSudoku1}}" style="font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1.5px dashed #C9A227; background: #FFF9E8; color: #6B5313; font-size: 15px; font-weight: 600; text-decoration: none">✎ Chemistry Sudoku 1 · Easy</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+</sc-if>
+<sc-if value="{{inStudy}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <button type="button" class="ctl" onClick="{{back}}" style="padding: 10px 18px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">← Pick another deck</button>
+    </div>
+    <sc-if value="{{hasSwitch}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Show first</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-if value="{{defFirst}}" hint-placeholder-val="{{ true }}">
+          <button type="button" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{defLabel}} (like the test)</button>
+          <button type="button" class="chip" onClick="{{useWordFirst}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{termLabel}}</button>
+        </sc-if>
+        <sc-if value="{{wordFirst}}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="chip" onClick="{{useDefFirst}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{defLabel}} (like the test)</button>
+          <button type="button" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{termLabel}}</button>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="width: 100%; max-width: 760px; align-self: center; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #4A5868">
+        <span style="font-weight: 700; color: #0B233C">{{deckName}}</span>
+        <sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}"><span>Card {{pos}} of {{total}} left</span></sc-if>
+      </div>
+
+<sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{frontDef}}" hint-placeholder-val="{{ true }}">
+        <button type="button" class="fc" onClick="{{flip}}" aria-label="Flashcard showing a definition. Tap to see the word." style="width: 100%; min-height: 280px; padding: 40px 32px; border-radius: 18px; border: 1.5px solid #D5DDE6; background: #ffffff; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2E5C8A">{{frontAsk}}</span>
+          <sc-if value="{{isShaky}}" hint-placeholder-val="{{ false }}"><span class="shkb">Shaky card</span></sc-if>
+          <span style="font-size: {{defSize}}; font-weight: {{defWeight}}; line-height: 1.4; color: #0B233C">{{def}}</span>
+          <span style="font-size: 14px; color: #5C6978">Tap to see the {{termLow}}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{backWord}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="fc" onClick="{{flip}}" aria-label="Flashcard showing the word. Tap to flip back." style="width: 100%; min-height: 280px; padding: 40px 32px; border-radius: 18px; border: 1.5px solid #0B233C; background: #0B233C; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">{{backAsk}}</span>
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: {{termSize}}; font-weight: 700; line-height: 1.25; color: #ffffff">{{term}}</span>
+          <sc-if value="{{hasFull}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Complete</span><span style="font-size: 21px; font-weight: 600; line-height: 1.5; color: #ffffff">{{full}}</span></span></sc-if>
+          <span style="font-size: 14px; color: #C3CEDA">Tap to flip back</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{frontWord}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="fc" onClick="{{flip}}" aria-label="Flashcard showing a word. Tap to see the definition." style="width: 100%; min-height: 280px; padding: 40px 32px; border-radius: 18px; border: 1.5px solid #D5DDE6; background: #ffffff; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2E5C8A">{{termLabel}}</span>
+          <sc-if value="{{isShaky}}" hint-placeholder-val="{{ false }}"><span class="shkb">Shaky card</span></sc-if>
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.15; color: #0B233C">{{term}}</span>
+          <span style="font-size: 14px; color: #5C6978">Tap to see the {{defLow}}</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{backDef}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="fc" onClick="{{flip}}" aria-label="Flashcard showing the definition. Tap to flip back." style="width: 100%; min-height: 280px; padding: 40px 32px; border-radius: 18px; border: 1.5px solid #0B233C; background: #0B233C; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">{{defLabel}} · {{term}}</span>
+          <span style="font-size: {{defSize}}; font-weight: {{defWeight}}; line-height: 1.4; color: #ffffff">{{def}}</span>
+          <span style="font-size: 14px; color: #C3CEDA">Tap to flip back</span>
+        </button>
+      </sc-if>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px">
+        <button type="button" onClick="{{gotIt}}" style="padding: 12px 22px; border-radius: 8px; border: 1.5px solid #1E7A46; background: #E7F5EC; color: #14532D; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">✓ I know this one. Remove it.</button>
+        <button type="button" class="shk" onClick="{{shaky}}">Shaky. Show it again soon.</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+        <button type="button" class="ctl" onClick="{{prev}}" style="padding: 12px 20px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">← Previous</button>
+        <button type="button" class="ctl" onClick="{{shuffle}}" style="padding: 12px 20px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Shuffle</button>
+        <button type="button" onClick="{{next}}" style="padding: 12px 20px; border-radius: 8px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Next →</button>
+      </div>
+</sc-if>
+      <sc-if value="{{allKnown}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="width: 100%; min-height: 240px; padding: 36px 28px; border-radius: 18px; border: 1.5px solid #1E7A46; background: #E7F5EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #14532D">You know all {{deckSize}} cards!</span>
+          <span style="font-size: 16px; color: #3A4756">Great work. Start over to review the whole deck again.</span>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px"><button type="button" onClick="{{resetKnown}}" style="padding: 12px 22px; border-radius: 8px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Start over with all cards</button><button type="button" onClick="{{undoKnown}}" style="padding: 12px 22px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">↶ Undo last removed</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasKnown}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; font-size: 15px; color: #4A5868">
+          <span>You've removed {{knownCount}} of {{deckSize}} cards you know.</span>
+          <button type="button" onClick="{{undoKnown}}" style="padding: 8px 14px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">↶ Undo last removed</button>
+          <button type="button" onClick="{{resetKnown}}" style="padding: 8px 14px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Reset deck: bring all cards back</button>
+        </div>
+      </sc-if>
+    </div>
+</sc-if>
+<sc-if value="{{inPuzzle}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <button type="button" class="ctl" onClick="{{back}}" style="padding: 10px 18px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">← Back to flashcards &amp; puzzles</button>
+    </div>
+    <sc-if value="{{pzIsCross}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.5; color: #3A3320"><strong>Page 1</strong> is the puzzle and <strong>page 2</strong> is the clues. Print this page, or ask your chemistry teacher for a paper copy.</p></sc-if><sc-if value="{{pzIsOther}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.5; color: #3A3320">Print this page, or ask your chemistry teacher for a paper copy.</p></sc-if>
+    <sc-if value="{{pz0}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-elements-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-elements-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+    <sc-if value="{{pz1}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-ions-honors-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-ions-honors-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+    <sc-if value="{{pz2}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-ions-cp1-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-ions-cp1-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+    <sc-if value="{{pz3}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-naming-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-naming-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+    <sc-if value="{{pz4}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-vocab-honors-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-vocab-honors-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+    <sc-if value="{{pz5}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-vocab-cp1-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-vocab-cp1-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+    <sc-if value="{{pz6}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center">
+        <img src="images/sudoku-1.png" alt="Chemistry Sudoku 1, easy" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
+</sc-if>
+  </section>
+
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+// VOCABULARY: one deck per chapter. Each card is { term, def }.
+const DECKS = [
+ {
+  "name": "Chapter 2",
+  "cards": [
+   {
+    "term": "Measurement",
+    "def": "A quantitative observation"
+   },
+   {
+    "term": "Scientific notation",
+    "def": "Expresses a number in the form N × 10M; a convenient method for representing a very large or very small number and for easily indicating the number of significant figures"
+   },
+   {
+    "term": "Units",
+    "def": "Part of a measurement that tells us what scale or standard is being used to represent the results of the measurement"
+   },
+   {
+    "term": "SI unit",
+    "def": "International System of units based on the metric system and on units derived from the metric system"
+   },
+   {
+    "term": "Volume",
+    "def": "Amount of three–dimensional space occupied by a substance"
+   },
+   {
+    "term": "Mass",
+    "def": "The quantity of matter present in an object"
+   },
+   {
+    "term": "Significant figures",
+    "def": "Certain digits and the first uncertain digit of a measurement"
+   },
+   {
+    "term": "Conversion factor",
+    "def": "A ratio of two parts of a statement that relates two different units"
+   },
+   {
+    "term": "Dimensional analysis",
+    "def": "The changing from one unit to another via conversion factors that are based on the equivalence statements between the units"
+   },
+   {
+    "term": "Density",
+    "def": "A property of matter representing the mass per unit volume"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapters 3–4",
+  "cards": [
+   {
+    "term": "Matter",
+    "def": "The material of the universe"
+   },
+   {
+    "term": "States of matter",
+    "def": "The three different forms in which matter can exist: solid, liquid, and gas"
+   },
+   {
+    "term": "Solid",
+    "def": "One of the three states of matter; has a fixed shape and volume"
+   },
+   {
+    "term": "Liquid",
+    "def": "One of the three states of matter; has a definite volume but takes the shape of its container."
+   },
+   {
+    "term": "Gas",
+    "def": "One of the three states of matter; has neither fixed shape nor fixed volume"
+   },
+   {
+    "term": "Physical properties",
+    "def": "A characteristic of a substance that can change without the substance becoming a different substance"
+   },
+   {
+    "term": "Chemical properties",
+    "def": "The ability of a substance to change to a different substance"
+   },
+   {
+    "term": "Physical change",
+    "def": "A change in the form of a substance, but not in its chemical nature; chemical bonds are not broken in a physical change"
+   },
+   {
+    "term": "Chemical change",
+    "def": "The change of substances into other substances through a reorganization of the atoms; a chemical reaction"
+   },
+   {
+    "term": "Reaction",
+    "def": "A process in which one or more substances are changed into one or more new substances; a chemical change"
+   },
+   {
+    "term": "Element",
+    "def": "A substance that cannot be decomposed into simpler substances by chemical or physical means. It consists of atoms all having the same atomic number"
+   },
+   {
+    "term": "Compound",
+    "def": "A substance with constant composition that can be broken down into elements by chemical processes"
+   },
+   {
+    "term": "Mixture",
+    "def": "A material of variable composition that contains two or more substances"
+   },
+   {
+    "term": "Pure substance",
+    "def": "A substance with constant composition"
+   },
+   {
+    "term": "Homogeneous mixture",
+    "def": "A mixture that is the same throughout; a solution"
+   },
+   {
+    "term": "Solution",
+    "def": "A homogeneous mixture"
+   },
+   {
+    "term": "Heterogeneous mixture",
+    "def": "A mixture that has different properties in different regions of the mixture"
+   },
+   {
+    "term": "Distillation",
+    "def": "The method for separating the components of a liquid mixture that depends on differences in the ease of vaporization of the components"
+   },
+   {
+    "term": "Filtration",
+    "def": "A method for separating the components of a mixture containing a solid and a liquid"
+   },
+   {
+    "term": "Atom",
+    "def": "The fundamental unit of which elements are composed"
+   },
+   {
+    "term": "Electron",
+    "def": "A negatively charged particle that occupies the space around the nucleus of an atom"
+   },
+   {
+    "term": "Nucleus",
+    "def": "The small dense center of positive charge in an atom"
+   },
+   {
+    "term": "Proton",
+    "def": "A positively charged particle in an atomic nucleus"
+   },
+   {
+    "term": "Neutron",
+    "def": "A particle in the atomic nucleus with a mass approximately equal to that of the proton but with no charge"
+   },
+   {
+    "term": "Isotope",
+    "def": "Atoms of the same element (the same number of protons) that have different numbers of neutrons. They have identical atomic numbers but different mass numbers"
+   },
+   {
+    "term": "Atomic number",
+    "def": "The number of protons in the nucleus of an atom; each element has a unique atomic number"
+   },
+   {
+    "term": "Mass number",
+    "def": "The total number of protons and neutrons in the atomic nucleus of an atom"
+   },
+   {
+    "term": "Periodic table",
+    "def": "A chart showing all the elements arranged in columns in such a way that all the elements in a given column exhibit similar chemical properties"
+   },
+   {
+    "term": "Groups",
+    "def": "A vertical column of elements having the same valence–electron configuration and similar chemical properties"
+   },
+   {
+    "term": "Alkali metals",
+    "def": "A Group 1 metal"
+   },
+   {
+    "term": "Alkaline earth metals",
+    "def": "A Group 2 metal"
+   },
+   {
+    "term": "Halogens",
+    "def": "A group 7 element"
+   },
+   {
+    "term": "Noble gases",
+    "def": "A group 8 element"
+   },
+   {
+    "term": "Transition metals",
+    "def": "Several series of elements in which inner orbitals (d or f orbitals) are being filled"
+   },
+   {
+    "term": "Nonmetals",
+    "def": "An element that does not exhibit metallic characteristics. Chemically, a typical nonmetal accepts electrons from a metal"
+   },
+   {
+    "term": "Metalloids",
+    "def": "An element that has both metallic and nonmetallic properties"
+   },
+   {
+    "term": "Diatomic molecules",
+    "def": "A molecule composed of two atoms"
+   },
+   {
+    "term": "Cation",
+    "def": "A positive ion"
+   },
+   {
+    "term": "Anion",
+    "def": "A negative ion"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 5",
+  "cards": [
+   {
+    "term": "Acid",
+    "def": "A substance that produces hydrogen ions in aqueous solution; proton donor."
+   },
+   {
+    "term": "Binary compound",
+    "def": "A two–element compound"
+   },
+   {
+    "term": "Binary ionic compound",
+    "def": "A two–element compound consisting of a cation and an anion"
+   },
+   {
+    "term": "Oxyanion",
+    "def": "A polyatomic ion containing at least one oxygen atom and one or more atoms of at least one other element."
+   },
+   {
+    "term": "Polyatomic ion",
+    "def": "An ion containing a number of atoms"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapters 6–7",
+  "cards": [
+   {
+    "term": "Chemical reaction",
+    "def": "Process in which one or more substances are changed into one or more new substances by the reorganization of component atoms"
+   },
+   {
+    "term": "Reactant",
+    "def": "The starting substance in a chemical reaction. It appears to the left of the arrow in a chemical equation"
+   },
+   {
+    "term": "Product",
+    "def": "A substance resulting from a chemical reaction. It is shown to the right of the arrow in a chemical equation"
+   },
+   {
+    "term": "Coefficient",
+    "def": "The smallest integers that will balance an equation"
+   },
+   {
+    "term": "Precipitate",
+    "def": "The solid that forms in a precipitation reaction"
+   },
+   {
+    "term": "Strong electrolyte",
+    "def": "A material that, when dissolved in water, gives a solution that conducts an electric current very efficiently"
+   },
+   {
+    "term": "Soluble solid",
+    "def": "A solid that readily dissolves in water"
+   },
+   {
+    "term": "Insoluble solid",
+    "def": "A solid where such a tiny amount of it dissolves in water that it is undetectable by the human eye"
+   },
+   {
+    "term": "Molecular equation",
+    "def": "An equation representing a reaction in solution and showing the reactants and products in undissociated form, whether they are strong or weak electrolytes."
+   },
+   {
+    "term": "Net ionic equation",
+    "def": "An equation for a reaction in solution, representing strong electrolytes as ions and showing only those components that are directly involved in the chemical change"
+   },
+   {
+    "term": "Double-displacement reaction",
+    "def": "A reaction where the associations of the reactants are reversed in the products; AB + CD → AD + CB"
+   },
+   {
+    "term": "Combustion reaction",
+    "def": "The vigorous and exothermic oxidation–reduction reaction that takes place between certain substances (particularly organic compounds) and oxygen"
+   },
+   {
+    "term": "Synthesis reaction",
+    "def": "When a given compound is formed from simpler materials"
+   },
+   {
+    "term": "Salt",
+    "def": "Ionic compound"
+   },
+   {
+    "term": "Decomposition reaction",
+    "def": "A reaction in which a compound can be broken down into simpler compounds or all the way to the component elements by heating or by the application of an electric current"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapters 8–9 (Honors)",
+  "cards": [
+   {
+    "term": "Atomic mass unit (amu)",
+    "def": "A small unit of mass equal to 1.66 × 10⁻²⁴ grams"
+   },
+   {
+    "term": "Average atomic mass",
+    "def": "The calculation of the atomic mass of a natural substance reflecting the average of the isotopes composing it"
+   },
+   {
+    "term": "Avogadro’s number",
+    "def": "The number of atoms in exactly 12 grams of pure ¹²C, equal to 6.022 ×1023"
+   },
+   {
+    "term": "Mole",
+    "def": "The number equal to the number of carbon atoms in exactly 12 grams of pure ¹²C: Avogadro’s number. One mole represents 6.022 ×10²³ units"
+   },
+   {
+    "term": "Empirical formula",
+    "def": "The simplest whole-number ratio of atoms in a compound"
+   },
+   {
+    "term": "Mass percent",
+    "def": "The percent by mass of a component of a mixture or of a given element in a compound"
+   },
+   {
+    "term": "Molar mass",
+    "def": "The mass in grams of one mole of a compound"
+   },
+   {
+    "term": "Molecular formula",
+    "def": "The exact formula of a molecule, giving the types of atoms and the number of each type"
+   },
+   {
+    "term": "Limiting reactant",
+    "def": "The reactant that is completely consumed when a reaction is run to completion"
+   },
+   {
+    "term": "Mole ratio",
+    "def": "The ratio of moles of one substance to moles of another substance in a balanced chemical equation"
+   },
+   {
+    "term": "Percent yield",
+    "def": "The actual yield of a product as a percentage of the theoretical yield"
+   },
+   {
+    "term": "Stoichiometry",
+    "def": "The process of using a balanced chemical equation to determine the relative masses of reactants and products involved in a reaction"
+   },
+   {
+    "term": "Theoretical yield",
+    "def": "The maximum amount of a given product that can be formed when the limiting reactant is completely consumed"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 8 (CP1)",
+  "cards": [
+   {
+    "term": "Atomic mass unit (amu)",
+    "def": "A small unit of mass equal to 1.66 × 10⁻²⁴ grams"
+   },
+   {
+    "term": "Average atomic mass",
+    "def": "The calculation of the atomic mass of a natural substance reflecting the average of the isotopes composing it"
+   },
+   {
+    "term": "Avogadro’s number",
+    "def": "The number of atoms in exactly 12 grams of pure ¹²C, equal to 6.022 ×1023"
+   },
+   {
+    "term": "Mole",
+    "def": "The number equal to the number of carbon atoms in exactly 12 grams of pure ¹²C: Avogadro’s number. One mole represents 6.022 ×10²³ units"
+   },
+   {
+    "term": "Empirical formula",
+    "def": "The simplest whole-number ratio of atoms in a compound"
+   },
+   {
+    "term": "Mass percent",
+    "def": "The percent by mass of a component of a mixture or of a given element in a compound"
+   },
+   {
+    "term": "Molar mass",
+    "def": "The mass in grams of one mole of a compound"
+   },
+   {
+    "term": "Molecular formula",
+    "def": "The exact formula of a molecule, giving the types of atoms and the number of each type"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 9 (CP1)",
+  "cards": [
+   {
+    "term": "Limiting reactant",
+    "def": "The reactant that is completely consumed when a reaction is run to completion"
+   },
+   {
+    "term": "Mole ratio",
+    "def": "The ratio of moles of one substance to moles of another substance in a balanced chemical equation"
+   },
+   {
+    "term": "Percent yield",
+    "def": "The actual yield of a product as a percentage of the theoretical yield"
+   },
+   {
+    "term": "Stoichiometry",
+    "def": "The process of using a balanced chemical equation to determine the relative masses of reactants and products involved in a reaction"
+   },
+   {
+    "term": "Theoretical yield",
+    "def": "The maximum amount of a given product that can be formed when the limiting reactant is completely consumed"
+   }
+  ],
+  "sem": 1,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 10",
+  "cards": [
+   {
+    "term": "Energy",
+    "def": "The capacity to do work or to cause the flow of heat"
+   },
+   {
+    "term": "Potential energy",
+    "def": "Energy due to position or composition"
+   },
+   {
+    "term": "Kinetic energy",
+    "def": "Energy due to the motion of an object"
+   },
+   {
+    "term": "Law of conservation of energy",
+    "def": "The law that states that energy can be converted from one form to another but can be neither created nor destroyed"
+   },
+   {
+    "term": "Temperature",
+    "def": "A measure of the random motions (average kinetic energy) of the components of a substance"
+   },
+   {
+    "term": "Heat",
+    "def": "The flow of energy due to a temperature difference"
+   },
+   {
+    "term": "System",
+    "def": "That part of the universe on which attention is being focused"
+   },
+   {
+    "term": "Surroundings",
+    "def": "Everything in the universe surrounding a thermodynamic system"
+   },
+   {
+    "term": "Exothermic process",
+    "def": "A process in which energy (as heat) flows out of the system into the surroundings"
+   },
+   {
+    "term": "Endothermic process",
+    "def": "A process in which energy (as heat) flows from the surroundings into the system"
+   },
+   {
+    "term": "1st law of thermodynamics",
+    "def": "A law stating that the energy of the universe is constant"
+   },
+   {
+    "term": "Joule",
+    "def": "A unit of measurement for energy; 1 calorie = 4.184 joules"
+   },
+   {
+    "term": "Specific heat capacity",
+    "def": "The amount of energy required to raise the temperature of one gram of a substance by one Celsius degree"
+   },
+   {
+    "term": "Calorimeter",
+    "def": "A device used to determine the heat associated with a chemical or physical change"
+   },
+   {
+    "term": "Hess’s law",
+    "def": "The change in enthalpy in going from a given set of reactants to a given set of products does not depend on the number of steps in the reaction"
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 11",
+  "cards": [
+   {
+    "term": "Electromagnetic radiation",
+    "def": "Radiant energy that exhibits wavelike behavior and travels through space at the speed of light in a vacuum"
+   },
+   {
+    "term": "Wavelength",
+    "def": "The distance between two consecutive peaks or troughs in a wave"
+   },
+   {
+    "term": "Frequency",
+    "def": "The number of waves (cycles) per second that pass a given point in space"
+   },
+   {
+    "term": "Photon",
+    "def": "A “particle” of electromagnetic radiation"
+   },
+   {
+    "term": "Quantized energy levels",
+    "def": "Energy levels where only certain values are allowed"
+   },
+   {
+    "term": "Orbital",
+    "def": "A representation of the space occupied by an electron in an atom; the probability distribution for the electron"
+   },
+   {
+    "term": "Principal energy levels",
+    "def": "Discrete energy levels."
+   },
+   {
+    "term": "Sublevels",
+    "def": "Subdivision of the principal energy level"
+   },
+   {
+    "term": "Pauli exclusion principle",
+    "def": "In a given atom, no two electrons can occupy the same atomic orbital and have the same spin"
+   },
+   {
+    "term": "Electron configuration",
+    "def": "The arrangement of electrons in orbitals around the nucleus of an atom"
+   },
+   {
+    "term": "Valence electrons",
+    "def": "The electrons in the outermost occupied principal quantum level of an atom"
+   },
+   {
+    "term": "Core electrons",
+    "def": "An inner electron in an atom; one that is not in the outermost (valence) principal quantum level"
+   },
+   {
+    "term": "Ionization energy",
+    "def": "The quantity of energy required to remove an electron from a gaseous atom or ion"
+   },
+   {
+    "term": "Orbital diagram",
+    "def": "Diagram in which orbitals are represented by boxes grouped by sublevel with small arrows indicating the electrons"
+   },
+   {
+    "term": "Wave mechanical model",
+    "def": "A model of the atom in which the electron states are described by orbitals instead of circular orbits"
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 12",
+  "cards": [
+   {
+    "term": "Bond",
+    "def": "The force that holds two atoms together in a compound"
+   },
+   {
+    "term": "Bond energy",
+    "def": "The energy required to break a given chemical bond"
+   },
+   {
+    "term": "Ionic compound",
+    "def": "A compound that results when a metal reacts with a nonmetal to form cations and anions"
+   },
+   {
+    "term": "Ionic bonding",
+    "def": "The attraction between oppositely charged ions"
+   },
+   {
+    "term": "Duet rule",
+    "def": "The observation that atoms such as hydrogen form stable molecules when they share two electrons"
+   },
+   {
+    "term": "Octet rule",
+    "def": "The observation that atoms of nonmetals tend to form the most stable molecules when they are surrounded by eight electrons (to fill their valence orbitals)"
+   },
+   {
+    "term": "Covalent bonding",
+    "def": "A type of bonding in which atoms share electrons"
+   },
+   {
+    "term": "Single bond",
+    "def": "A bond in which two atoms share one pair of electrons"
+   },
+   {
+    "term": "Double bond",
+    "def": "A bond in which two atoms share two pairs of electrons"
+   },
+   {
+    "term": "Triple bond",
+    "def": "A bond in which two atoms share three pairs of electrons."
+   },
+   {
+    "term": "Polar covalent bond",
+    "def": "A covalent bond in which the electrons are not shared equally because one atom attracts them more strongly than the other"
+   },
+   {
+    "term": "Electronegativity",
+    "def": "The tendency of an atom in a molecule to attract shared electrons to itself"
+   },
+   {
+    "term": "Dipole moment",
+    "def": "A property of a molecule whereby the charge distribution can be represented by a center of positive charge and a center of negative charge"
+   },
+   {
+    "term": "Lewis structure",
+    "def": "A diagram of a molecule showing how the valence electrons are arranged among the atoms in the molecule"
+   },
+   {
+    "term": "Resonance",
+    "def": "A condition occurring when more than one valid Lewis structure can be written for a particular molecule. The actual electron structure is represented not by any one of the Lewis structures but by the average of all of them"
+   },
+   {
+    "term": "Isomer",
+    "def": "One of two or more compounds that have the same chemical formula but different arrangements of the atoms within the molecules and have different physical/chemical properties."
+   },
+   {
+    "term": "Valence shell electron pair repulsion (VSEPR) model",
+    "def": "A model the main postulate of which is that the structure around a given atom in a molecule is determined principally by the tendency to minimize electron-pair repulsions"
+   },
+   {
+    "term": "Metallic bonding",
+    "def": "Bonding where there is a sea of electrons. It pictures a regular array of metal atoms in a \"sea\" of valence electrons that are shared among the atoms and are quite mobile in the metal."
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 13",
+  "cards": [
+   {
+    "term": "Barometer",
+    "def": "A device for measuring atmospheric pressure"
+   },
+   {
+    "term": "Standard atmosphere",
+    "def": "A unit of measurement for pressure equal to 760 mm Hg"
+   },
+   {
+    "term": "Boyle’s law",
+    "def": "The volume of a given sample of gas at constant temperature varies inversely with the pressure"
+   },
+   {
+    "term": "Absolute zero",
+    "def": "−273°C"
+   },
+   {
+    "term": "Charles’s law",
+    "def": "The volume of a given sample of gas at constant pressure is directly proportional to the temperature in kelvins"
+   },
+   {
+    "term": "Universal gas constant",
+    "def": "The combined proportionality constant in the ideal gas law; 0.08206 L atm/K mol, or 8.314 J/K mol"
+   },
+   {
+    "term": "Ideal gas law",
+    "def": "An equation relating the properties of an ideal gas, expressed as PV = nRT, where P = pressure, V = volume, n = moles of gas, R = the universal gas constant, and T = temperature on the Kelvin scale. This equation expresses behavior approached by real gases at high T and low P."
+   },
+   {
+    "term": "Combined gas law",
+    "def": "P₁V₁/T₁ = P₂V₂/T₂; holds when the amount of gas (moles) is held constant"
+   },
+   {
+    "term": "Ideal gas",
+    "def": "A hypothetical gas that exactly obeys the ideal gas law. A real gas approaches ideal behavior at high temperature and/or low pressure"
+   },
+   {
+    "term": "Torr",
+    "def": "Another name for millimeters of mercury (mm Hg)"
+   },
+   {
+    "term": "Partial pressure",
+    "def": "The independent pressures exerted by different gases in a mixture"
+   },
+   {
+    "term": "Dalton’s law of partial pressures",
+    "def": "For a mixture of gases in a container, the total pressure exerted is the sum of the pressures that each gas would exert if it were alone"
+   },
+   {
+    "term": "Kinetic molecular theory",
+    "def": "A model that assumes that an ideal gas is composed of tiny particles (molecules) in constant motion"
+   },
+   {
+    "term": "Molar volume",
+    "def": "The volume of one mole of an ideal gas; equal to 22.42 liters at standard temperature and pressure"
+   },
+   {
+    "term": "Standard temperature and pressure",
+    "def": "The condition 0°C and 1 atmosphere of pressure"
+   },
+   {
+    "term": "Avogadro’s law",
+    "def": "Equal volumes of gases at the same temperature and pressure contain the same number of particles (atoms or molecules)"
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 14",
+  "cards": [
+   {
+    "term": "Alloy",
+    "def": "A substance that contains a mixture of elements and has metallic properties"
+   },
+   {
+    "term": "Interstitial alloy",
+    "def": "An alloy formed when some of the interstices (holes) in the closest packed metal structure are occupied by small atoms"
+   },
+   {
+    "term": "Substitutional alloy",
+    "def": "An alloy where some of the host metal atoms are replaced by other metal atoms of similar size"
+   },
+   {
+    "term": "Condensation",
+    "def": "The process by which vapor molecules reform a liquid"
+   },
+   {
+    "term": "Vapor pressure",
+    "def": "The pressure of the vapor over a liquid at equilibrium in a closed container"
+   },
+   {
+    "term": "Vaporization",
+    "def": "The change in state that occurs when a liquid evaporates to form a gas"
+   },
+   {
+    "term": "Normal boiling point",
+    "def": "The temperature at which the vapor pressure of a liquid is exactly one atmosphere; the boiling temperature under one atmosphere of pressure"
+   },
+   {
+    "term": "Heating/cooling curve",
+    "def": "A plot of temperature versus time for a substance, where energy is added at a constant rate"
+   },
+   {
+    "term": "Intramolecular forces",
+    "def": "Relatively strong interactions that occur within a molecule; the chemical bonds that hold the atoms of a molecule together"
+   },
+   {
+    "term": "Intermolecular forces",
+    "def": "Relatively weak interactions that occur between molecules"
+   },
+   {
+    "term": "Molar heat of fusion",
+    "def": "The energy required to melt 1 mol of a solid"
+   },
+   {
+    "term": "Molar heat of vaporization",
+    "def": "The energy required to vaporize 1 mol of liquid"
+   },
+   {
+    "term": "Dipole-dipole attraction",
+    "def": "The attractive force resulting when polar molecules line up such that the positive and negative ends are close to each other"
+   },
+   {
+    "term": "Hydrogen bonding",
+    "def": "Unusually strong dipole-dipole attractions that occur among molecules in which hydrogen is bonded to a highly electronegative atom"
+   },
+   {
+    "term": "London dispersion forces",
+    "def": "The relatively weak forces, which exist among noble gas atoms and nonpolar molecules, that involve an accidental dipole that induces a momentary dipole in a neighbor"
+   },
+   {
+    "term": "Crystalline solid",
+    "def": "A solid characterized by the regular arrangement of its components"
+   },
+   {
+    "term": "Ionic solid",
+    "def": "A solid containing cations and anions that dissolves in water to give a solution containing the separated ions, which are mobile and thus free to conduct an electric current"
+   },
+   {
+    "term": "Molecular solid",
+    "def": "A solid composed of small molecules"
+   },
+   {
+    "term": "Electron sea model",
+    "def": "A model of metal bonding that pictures a regular array of metal atoms in a “sea” of valence electrons that are shared among the atoms in a nondirectional way and that are quite mobile in the metal crystal"
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapter 15",
+  "cards": [
+   {
+    "term": "Aqueous solution",
+    "def": "A solution in which water is the dissolving medium or solvent"
+   },
+   {
+    "term": "Concentrated solution",
+    "def": "A solution in which a relatively large amount of solute is dissolved in a solvent"
+   },
+   {
+    "term": "Dilute solution",
+    "def": "A solution which contains a relatively small amount of solute"
+   },
+   {
+    "term": "Dilution",
+    "def": "The process of adding solvent to lower the concentration of solute in a solution"
+   },
+   {
+    "term": "Mass percent",
+    "def": "The percent by mass of a component of a mixture or of a given element in a compound"
+   },
+   {
+    "term": "Molarity",
+    "def": "Moles of solute per volume of solution in liters"
+   },
+   {
+    "term": "Neutralization reaction",
+    "def": "An acid–base reaction"
+   },
+   {
+    "term": "Saturated solution",
+    "def": "A solution that contains as much solute as can be dissolved in that solution"
+   },
+   {
+    "term": "Solute",
+    "def": "A substance dissolved in a solvent to form a solution"
+   },
+   {
+    "term": "Solution",
+    "def": "A homogeneous mixture"
+   },
+   {
+    "term": "Solvent",
+    "def": "The dissolving medium in a solution"
+   },
+   {
+    "term": "Standard solution",
+    "def": "A solution in which the concentration is accurately known"
+   },
+   {
+    "term": "Unsaturated solution",
+    "def": "A solution in which more solute can be dissolved than is dissolved already"
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Chapters 16–18 (Honors)",
+  "cards": [
+   {
+    "term": "Acid",
+    "def": "A substance that produces hydrogen ions in aqueous solution; proton donor"
+   },
+   {
+    "term": "Base",
+    "def": "A substance that produces hydroxide ions in aqueous solution; a proton acceptor"
+   },
+   {
+    "term": "Amphoteric substance",
+    "def": "A substance that can behave as either an acid or a base"
+   },
+   {
+    "term": "Arrhenius concept of acids and bases",
+    "def": "A concept postulating that acids produce hydrogen ions in aqueous solutions, whereas bases produce hydroxide ions"
+   },
+   {
+    "term": "Brønsted–Lowry model",
+    "def": "A model proposing that an acid is a proton donor and that a base is a proton acceptor."
+   },
+   {
+    "term": "Carboxyl group",
+    "def": "The —COOH group in an organic acid"
+   },
+   {
+    "term": "Conjugate acid-base pair",
+    "def": "Two species related to each other by the donating and accepting of a single proton"
+   },
+   {
+    "term": "Diprotic acid",
+    "def": "An acid having two acidic protons"
+   },
+   {
+    "term": "Hydronium ion",
+    "def": "The H₃O⁺ ion; a hydrated proton"
+   },
+   {
+    "term": "Organic acid",
+    "def": "An acid with a carbon–atom backbone and a carboxyl group"
+   },
+   {
+    "term": "Oxyacid",
+    "def": "An acid in which the acidic proton is attached to an oxygen atom"
+   },
+   {
+    "term": "pH scale",
+    "def": "A log scale based on 10 and equal to −log [H⁺]"
+   },
+   {
+    "term": "Strong acid",
+    "def": "An acid that completely dissociates (ionizes) to produce H⁺ ion and the conjugate base"
+   },
+   {
+    "term": "Weak acid",
+    "def": "An acid that dissociates only to a slight extent in aqueous solution"
+   },
+   {
+    "term": "Chemical equilibrium",
+    "def": "A dynamic reaction system in which the concentrations of all reactants and products remain constant as a function of time"
+   },
+   {
+    "term": "Equilibrium constant",
+    "def": "The value obtained when equilibrium concentrations of the chemical species are substituted into the equilibrium expression"
+   },
+   {
+    "term": "Equilibrium expression",
+    "def": "The expression (from the law of mass action) equal to the product of the product concentrations divided by the product of the reactant concentrations, each concentration having first been raised to a power represented by the coefficient in the balanced equation"
+   },
+   {
+    "term": "Heterogeneous equilibria",
+    "def": "An equilibrium system involving reactants and/or products in more than one state"
+   },
+   {
+    "term": "Homogeneous equilibria",
+    "def": "An equilibrium system in which all reactants and products are in the same state"
+   },
+   {
+    "term": "Le Châtelier’s principle",
+    "def": "If a change is imposed on a system at equilibrium, the position of the equilibrium will shift in a direction that tends to reduce the effect of that change"
+   },
+   {
+    "term": "Half-reaction",
+    "def": "One of the two parts of an oxidation-reduction reaction, representing either the oxidation or the reduction."
+   },
+   {
+    "term": "Oxidation",
+    "def": "An increase in oxidation state; a loss of electrons."
+   },
+   {
+    "term": "Oxidation-reduction (redox) reaction",
+    "def": "A reaction in which one or more electrons are transferred."
+   },
+   {
+    "term": "Reduction",
+    "def": "A decrease in oxidation state; a gain of electrons."
+   }
+  ],
+  "sem": 2,
+  "kind": "vocab",
+  "defLabel": "Definition",
+  "termLabel": "Word",
+  "big": false
+ },
+ {
+  "name": "Metric Prefixes (12)",
+  "sem": 0,
+  "kind": "prefix",
+  "defLabel": "Factor",
+  "termLabel": "Prefix",
+  "big": true,
+  "cards": [
+   {
+    "term": "tera (T)",
+    "def": "10¹²"
+   },
+   {
+    "term": "giga (G)",
+    "def": "10⁹"
+   },
+   {
+    "term": "mega (M)",
+    "def": "10⁶"
+   },
+   {
+    "term": "kilo (k)",
+    "def": "10³"
+   },
+   {
+    "term": "hecto (h)",
+    "def": "10²"
+   },
+   {
+    "term": "deca (da)",
+    "def": "10¹"
+   },
+   {
+    "term": "deci (d)",
+    "def": "10⁻¹"
+   },
+   {
+    "term": "centi (c)",
+    "def": "10⁻²"
+   },
+   {
+    "term": "milli (m)",
+    "def": "10⁻³"
+   },
+   {
+    "term": "micro (µ)",
+    "def": "10⁻⁶"
+   },
+   {
+    "term": "nano (n)",
+    "def": "10⁻⁹"
+   },
+   {
+    "term": "pico (p)",
+    "def": "10⁻¹²"
+   }
+  ]
+ },
+ {
+  "name": "English ↔ Metric (3)",
+  "sem": 0,
+  "kind": "conv",
+  "defLabel": "Question",
+  "termLabel": "Answer",
+  "big": true,
+  "defSize": "40px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "term": "1 inch = 2.54 cm",
+    "def": "1 inch = ? cm"
+   },
+   {
+    "term": "2.54 cm = 1 inch",
+    "def": "2.54 cm = ? inch"
+   },
+   {
+    "term": "1 pound = 454 g",
+    "def": "1 pound = ? g"
+   },
+   {
+    "term": "454 g = 1 pound",
+    "def": "454 g = ? pound"
+   },
+   {
+    "term": "1 quart = 946 mL",
+    "def": "1 quart = ? mL"
+   },
+   {
+    "term": "946 mL = 1 quart",
+    "def": "946 mL = ? quart"
+   }
+  ]
+ },
+ {
+  "name": "Elements (55)",
+  "sem": 0,
+  "cards": [
+   {
+    "term": "Hydrogen",
+    "def": "H"
+   },
+   {
+    "term": "Helium",
+    "def": "He"
+   },
+   {
+    "term": "Lithium",
+    "def": "Li"
+   },
+   {
+    "term": "Beryllium",
+    "def": "Be"
+   },
+   {
+    "term": "Boron",
+    "def": "B"
+   },
+   {
+    "term": "Carbon",
+    "def": "C"
+   },
+   {
+    "term": "Nitrogen",
+    "def": "N"
+   },
+   {
+    "term": "Oxygen",
+    "def": "O"
+   },
+   {
+    "term": "Fluorine",
+    "def": "F"
+   },
+   {
+    "term": "Neon",
+    "def": "Ne"
+   },
+   {
+    "term": "Sodium",
+    "def": "Na"
+   },
+   {
+    "term": "Magnesium",
+    "def": "Mg"
+   },
+   {
+    "term": "Aluminum",
+    "def": "Al"
+   },
+   {
+    "term": "Silicon",
+    "def": "Si"
+   },
+   {
+    "term": "Phosphorus",
+    "def": "P"
+   },
+   {
+    "term": "Sulfur",
+    "def": "S"
+   },
+   {
+    "term": "Chlorine",
+    "def": "Cl"
+   },
+   {
+    "term": "Argon",
+    "def": "Ar"
+   },
+   {
+    "term": "Potassium",
+    "def": "K"
+   },
+   {
+    "term": "Calcium",
+    "def": "Ca"
+   },
+   {
+    "term": "Scandium",
+    "def": "Sc"
+   },
+   {
+    "term": "Titanium",
+    "def": "Ti"
+   },
+   {
+    "term": "Vanadium",
+    "def": "V"
+   },
+   {
+    "term": "Chromium",
+    "def": "Cr"
+   },
+   {
+    "term": "Manganese",
+    "def": "Mn"
+   },
+   {
+    "term": "Iron",
+    "def": "Fe"
+   },
+   {
+    "term": "Cobalt",
+    "def": "Co"
+   },
+   {
+    "term": "Nickel",
+    "def": "Ni"
+   },
+   {
+    "term": "Copper",
+    "def": "Cu"
+   },
+   {
+    "term": "Zinc",
+    "def": "Zn"
+   },
+   {
+    "term": "Gallium",
+    "def": "Ga"
+   },
+   {
+    "term": "Germanium",
+    "def": "Ge"
+   },
+   {
+    "term": "Arsenic",
+    "def": "As"
+   },
+   {
+    "term": "Selenium",
+    "def": "Se"
+   },
+   {
+    "term": "Bromine",
+    "def": "Br"
+   },
+   {
+    "term": "Krypton",
+    "def": "Kr"
+   },
+   {
+    "term": "Rubidium",
+    "def": "Rb"
+   },
+   {
+    "term": "Strontium",
+    "def": "Sr"
+   },
+   {
+    "term": "Zirconium",
+    "def": "Zr"
+   },
+   {
+    "term": "Silver",
+    "def": "Ag"
+   },
+   {
+    "term": "Tin",
+    "def": "Sn"
+   },
+   {
+    "term": "Antimony",
+    "def": "Sb"
+   },
+   {
+    "term": "Iodine",
+    "def": "I"
+   },
+   {
+    "term": "Xenon",
+    "def": "Xe"
+   },
+   {
+    "term": "Cesium",
+    "def": "Cs"
+   },
+   {
+    "term": "Barium",
+    "def": "Ba"
+   },
+   {
+    "term": "Tungsten",
+    "def": "W"
+   },
+   {
+    "term": "Osmium",
+    "def": "Os"
+   },
+   {
+    "term": "Platinum",
+    "def": "Pt"
+   },
+   {
+    "term": "Gold",
+    "def": "Au"
+   },
+   {
+    "term": "Mercury",
+    "def": "Hg"
+   },
+   {
+    "term": "Lead",
+    "def": "Pb"
+   },
+   {
+    "term": "Bismuth",
+    "def": "Bi"
+   },
+   {
+    "term": "Polonium",
+    "def": "Po"
+   },
+   {
+    "term": "Uranium",
+    "def": "U"
+   }
+  ],
+  "kind": "element",
+  "defLabel": "Symbol",
+  "termLabel": "Element",
+  "big": true
+ },
+ {
+  "name": "Polyatomic Ions – Honors (25)",
+  "sem": 0,
+  "cards": [
+   {
+    "term": "Acetate",
+    "def": "C₂H₃O₂⁻"
+   },
+   {
+    "term": "Perchlorate",
+    "def": "ClO₄⁻"
+   },
+   {
+    "term": "Chlorate",
+    "def": "ClO₃⁻"
+   },
+   {
+    "term": "Chlorite",
+    "def": "ClO₂⁻"
+   },
+   {
+    "term": "Hypochlorite",
+    "def": "ClO⁻"
+   },
+   {
+    "term": "Cyanide",
+    "def": "CN⁻"
+   },
+   {
+    "term": "Hydrogen carbonate (bicarbonate)",
+    "def": "HCO₃⁻"
+   },
+   {
+    "term": "Hydroxide",
+    "def": "OH⁻"
+   },
+   {
+    "term": "Nitrate",
+    "def": "NO₃⁻"
+   },
+   {
+    "term": "Nitrite",
+    "def": "NO₂⁻"
+   },
+   {
+    "term": "Permanganate",
+    "def": "MnO₄⁻"
+   },
+   {
+    "term": "Thiocyanate",
+    "def": "SCN⁻"
+   },
+   {
+    "term": "Bromate",
+    "def": "BrO₃⁻"
+   },
+   {
+    "term": "Carbonate",
+    "def": "CO₃²⁻"
+   },
+   {
+    "term": "Chromate",
+    "def": "CrO₄²⁻"
+   },
+   {
+    "term": "Dichromate",
+    "def": "Cr₂O₇²⁻"
+   },
+   {
+    "term": "Peroxide",
+    "def": "O₂²⁻"
+   },
+   {
+    "term": "Sulfate",
+    "def": "SO₄²⁻"
+   },
+   {
+    "term": "Sulfite",
+    "def": "SO₃²⁻"
+   },
+   {
+    "term": "Thiosulfate",
+    "def": "S₂O₃²⁻"
+   },
+   {
+    "term": "Oxalate",
+    "def": "C₂O₄²⁻"
+   },
+   {
+    "term": "Phosphate",
+    "def": "PO₄³⁻"
+   },
+   {
+    "term": "Mercury (I)",
+    "def": "Hg₂²⁺"
+   },
+   {
+    "term": "Mercury (II)",
+    "def": "Hg²⁺"
+   },
+   {
+    "term": "Ammonium",
+    "def": "NH₄⁺"
+   }
+  ],
+  "kind": "ion",
+  "defLabel": "Formula",
+  "termLabel": "Ion",
+  "big": true
+ },
+ {
+  "name": "Polyatomic Ions – CP1 (20)",
+  "sem": 0,
+  "cards": [
+   {
+    "term": "Acetate",
+    "def": "C₂H₃O₂⁻"
+   },
+   {
+    "term": "Perchlorate",
+    "def": "ClO₄⁻"
+   },
+   {
+    "term": "Chlorate",
+    "def": "ClO₃⁻"
+   },
+   {
+    "term": "Chlorite",
+    "def": "ClO₂⁻"
+   },
+   {
+    "term": "Hypochlorite",
+    "def": "ClO⁻"
+   },
+   {
+    "term": "Cyanide",
+    "def": "CN⁻"
+   },
+   {
+    "term": "Hydrogen carbonate (bicarbonate)",
+    "def": "HCO₃⁻"
+   },
+   {
+    "term": "Hydroxide",
+    "def": "OH⁻"
+   },
+   {
+    "term": "Nitrate",
+    "def": "NO₃⁻"
+   },
+   {
+    "term": "Nitrite",
+    "def": "NO₂⁻"
+   },
+   {
+    "term": "Permanganate",
+    "def": "MnO₄⁻"
+   },
+   {
+    "term": "Thiocyanate",
+    "def": "SCN⁻"
+   },
+   {
+    "term": "Carbonate",
+    "def": "CO₃²⁻"
+   },
+   {
+    "term": "Chromate",
+    "def": "CrO₄²⁻"
+   },
+   {
+    "term": "Dichromate",
+    "def": "Cr₂O₇²⁻"
+   },
+   {
+    "term": "Peroxide",
+    "def": "O₂²⁻"
+   },
+   {
+    "term": "Sulfate",
+    "def": "SO₄²⁻"
+   },
+   {
+    "term": "Sulfite",
+    "def": "SO₃²⁻"
+   },
+   {
+    "term": "Phosphate",
+    "def": "PO₄³⁻"
+   },
+   {
+    "term": "Ammonium",
+    "def": "NH₄⁺"
+   }
+  ],
+  "kind": "ion",
+  "defLabel": "Formula",
+  "termLabel": "Ion",
+  "big": true
+ },
+ {
+  "name": "Type III Prefixes (10)",
+  "sem": 0,
+  "kind": "type3",
+  "defLabel": "Number",
+  "termLabel": "Prefix",
+  "big": true,
+  "cards": [
+   {
+    "term": "mono-",
+    "def": "1"
+   },
+   {
+    "term": "di-",
+    "def": "2"
+   },
+   {
+    "term": "tri-",
+    "def": "3"
+   },
+   {
+    "term": "tetra-",
+    "def": "4"
+   },
+   {
+    "term": "penta-",
+    "def": "5"
+   },
+   {
+    "term": "hexa-",
+    "def": "6"
+   },
+   {
+    "term": "hepta-",
+    "def": "7"
+   },
+   {
+    "term": "octa-",
+    "def": "8"
+   },
+   {
+    "term": "nona-",
+    "def": "9"
+   },
+   {
+    "term": "deca-",
+    "def": "10"
+   }
+  ]
+ },
+ {
+  "name": "Latin Names – Honors (10)",
+  "sem": 0,
+  "kind": "latin",
+  "defLabel": "Ion",
+  "termLabel": "Latin name",
+  "big": true,
+  "defSize": "40px",
+  "cards": [
+   {
+    "term": "cuprous",
+    "def": "copper (I) · Cu⁺"
+   },
+   {
+    "term": "cupric",
+    "def": "copper (II) · Cu²⁺"
+   },
+   {
+    "term": "ferrous",
+    "def": "iron (II) · Fe²⁺"
+   },
+   {
+    "term": "ferric",
+    "def": "iron (III) · Fe³⁺"
+   },
+   {
+    "term": "stannous",
+    "def": "tin (II) · Sn²⁺"
+   },
+   {
+    "term": "stannic",
+    "def": "tin (IV) · Sn⁴⁺"
+   },
+   {
+    "term": "plumbous",
+    "def": "lead (II) · Pb²⁺"
+   },
+   {
+    "term": "plumbic",
+    "def": "lead (IV) · Pb⁴⁺"
+   },
+   {
+    "term": "aurous",
+    "def": "gold (I) · Au⁺"
+   },
+   {
+    "term": "auric",
+    "def": "gold (III) · Au³⁺"
+   }
+  ]
+ },
+ {
+  "name": "Hydrocarbons (10)",
+  "sem": 0,
+  "kind": "hydrocarbon",
+  "defLabel": "Formula",
+  "termLabel": "Name",
+  "big": true,
+  "cards": [
+   {
+    "term": "Methane",
+    "def": "CH₄"
+   },
+   {
+    "term": "Ethane",
+    "def": "C₂H₆"
+   },
+   {
+    "term": "Propane",
+    "def": "C₃H₈"
+   },
+   {
+    "term": "Butane",
+    "def": "C₄H₁₀"
+   },
+   {
+    "term": "Pentane",
+    "def": "C₅H₁₂"
+   },
+   {
+    "term": "Hexane",
+    "def": "C₆H₁₄"
+   },
+   {
+    "term": "Heptane",
+    "def": "C₇H₁₆"
+   },
+   {
+    "term": "Octane",
+    "def": "C₈H₁₈"
+   },
+   {
+    "term": "Nonane",
+    "def": "C₉H₂₀"
+   },
+   {
+    "term": "Decane",
+    "def": "C₁₀H₂₂"
+   }
+  ]
+ },
+ {
+  "name": "Solubility Rules 1 & 2 – Honors (11)",
+  "sem": 0,
+  "kind": "solubility",
+  "defLabel": "Ion",
+  "termLabel": "Rule",
+  "big": true,
+  "defSize": "44px",
+  "termSize": "28px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "term": "Always soluble (Rule 1): alkali metal ions",
+    "def": "Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, Fr⁺"
+   },
+   {
+    "term": "Always soluble (Rule 1)",
+    "def": "NH₄⁺"
+   },
+   {
+    "term": "Always soluble (Rule 1)",
+    "def": "NO₃⁻"
+   },
+   {
+    "term": "Always soluble (Rule 1)",
+    "def": "ClO₃⁻"
+   },
+   {
+    "term": "Always soluble (Rule 1)",
+    "def": "ClO₄⁻"
+   },
+   {
+    "term": "Always soluble (Rule 1)",
+    "def": "C₂H₃O₂⁻"
+   },
+   {
+    "term": "Generally soluble (Rule 2), except with Ag⁺, Pb²⁺, Hg₂²⁺",
+    "def": "Cl⁻"
+   },
+   {
+    "term": "Generally soluble (Rule 2), except with Ag⁺, Pb²⁺, Hg₂²⁺",
+    "def": "Br⁻"
+   },
+   {
+    "term": "Generally soluble (Rule 2), except with Ag⁺, Pb²⁺, Hg₂²⁺",
+    "def": "I⁻"
+   },
+   {
+    "term": "Generally soluble (Rule 2), except with Mg²⁺, Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺",
+    "def": "F⁻"
+   },
+   {
+    "term": "Generally soluble (Rule 2), except with Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺",
+    "def": "SO₄²⁻"
+   }
+  ]
+ },
+ {
+  "name": "Electron Configurations (55)",
+  "sem": 0,
+  "kind": "econfig",
+  "defLabel": "Element",
+  "termLabel": "Configuration",
+  "big": true,
+  "defSize": "42px",
+  "termSize": "34px",
+  "cards": [
+   {
+    "term": "1s¹",
+    "def": "Hydrogen (H)",
+    "full": ""
+   },
+   {
+    "term": "1s²",
+    "def": "Helium (He)",
+    "full": ""
+   },
+   {
+    "term": "[He] 2s¹",
+    "def": "Lithium (Li)",
+    "full": "1s² 2s¹"
+   },
+   {
+    "term": "[He] 2s²",
+    "def": "Beryllium (Be)",
+    "full": "1s² 2s²"
+   },
+   {
+    "term": "[He] 2s² 2p¹",
+    "def": "Boron (B)",
+    "full": "1s² 2s² 2p¹"
+   },
+   {
+    "term": "[He] 2s² 2p²",
+    "def": "Carbon (C)",
+    "full": "1s² 2s² 2p²"
+   },
+   {
+    "term": "[He] 2s² 2p³",
+    "def": "Nitrogen (N)",
+    "full": "1s² 2s² 2p³"
+   },
+   {
+    "term": "[He] 2s² 2p⁴",
+    "def": "Oxygen (O)",
+    "full": "1s² 2s² 2p⁴"
+   },
+   {
+    "term": "[He] 2s² 2p⁵",
+    "def": "Fluorine (F)",
+    "full": "1s² 2s² 2p⁵"
+   },
+   {
+    "term": "[He] 2s² 2p⁶",
+    "def": "Neon (Ne)",
+    "full": "1s² 2s² 2p⁶"
+   },
+   {
+    "term": "[Ne] 3s¹",
+    "def": "Sodium (Na)",
+    "full": "1s² 2s² 2p⁶ 3s¹"
+   },
+   {
+    "term": "[Ne] 3s²",
+    "def": "Magnesium (Mg)",
+    "full": "1s² 2s² 2p⁶ 3s²"
+   },
+   {
+    "term": "[Ne] 3s² 3p¹",
+    "def": "Aluminum (Al)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p¹"
+   },
+   {
+    "term": "[Ne] 3s² 3p²",
+    "def": "Silicon (Si)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p²"
+   },
+   {
+    "term": "[Ne] 3s² 3p³",
+    "def": "Phosphorus (P)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p³"
+   },
+   {
+    "term": "[Ne] 3s² 3p⁴",
+    "def": "Sulfur (S)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁴"
+   },
+   {
+    "term": "[Ne] 3s² 3p⁵",
+    "def": "Chlorine (Cl)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁵"
+   },
+   {
+    "term": "[Ne] 3s² 3p⁶",
+    "def": "Argon (Ar)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶"
+   },
+   {
+    "term": "[Ar] 4s¹",
+    "def": "Potassium (K)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹"
+   },
+   {
+    "term": "[Ar] 4s²",
+    "def": "Calcium (Ca)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹",
+    "def": "Scandium (Sc)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹"
+   },
+   {
+    "term": "[Ar] 4s² 3d²",
+    "def": "Titanium (Ti)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d²"
+   },
+   {
+    "term": "[Ar] 4s² 3d³",
+    "def": "Vanadium (V)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d³"
+   },
+   {
+    "term": "[Ar] 4s² 3d⁴",
+    "def": "Chromium (Cr)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁴"
+   },
+   {
+    "term": "[Ar] 4s² 3d⁵",
+    "def": "Manganese (Mn)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁵"
+   },
+   {
+    "term": "[Ar] 4s² 3d⁶",
+    "def": "Iron (Fe)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶"
+   },
+   {
+    "term": "[Ar] 4s² 3d⁷",
+    "def": "Cobalt (Co)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁷"
+   },
+   {
+    "term": "[Ar] 4s² 3d⁸",
+    "def": "Nickel (Ni)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸"
+   },
+   {
+    "term": "[Ar] 4s² 3d⁹",
+    "def": "Copper (Cu)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁹"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰",
+    "def": "Zinc (Zn)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰ 4p¹",
+    "def": "Gallium (Ga)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰ 4p²",
+    "def": "Germanium (Ge)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p²"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰ 4p³",
+    "def": "Arsenic (As)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p³"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰ 4p⁴",
+    "def": "Selenium (Se)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁴"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰ 4p⁵",
+    "def": "Bromine (Br)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵"
+   },
+   {
+    "term": "[Ar] 4s² 3d¹⁰ 4p⁶",
+    "def": "Krypton (Kr)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶"
+   },
+   {
+    "term": "[Kr] 5s¹",
+    "def": "Rubidium (Rb)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹"
+   },
+   {
+    "term": "[Kr] 5s²",
+    "def": "Strontium (Sr)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s²"
+   },
+   {
+    "term": "[Kr] 5s² 4d²",
+    "def": "Zirconium (Zr)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d²"
+   },
+   {
+    "term": "[Kr] 5s² 4d⁹",
+    "def": "Silver (Ag)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d⁹"
+   },
+   {
+    "term": "[Kr] 5s² 4d¹⁰ 5p²",
+    "def": "Tin (Sn)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p²"
+   },
+   {
+    "term": "[Kr] 5s² 4d¹⁰ 5p³",
+    "def": "Antimony (Sb)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p³"
+   },
+   {
+    "term": "[Kr] 5s² 4d¹⁰ 5p⁵",
+    "def": "Iodine (I)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁵"
+   },
+   {
+    "term": "[Kr] 5s² 4d¹⁰ 5p⁶",
+    "def": "Xenon (Xe)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶"
+   },
+   {
+    "term": "[Xe] 6s¹",
+    "def": "Cesium (Cs)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s¹"
+   },
+   {
+    "term": "[Xe] 6s²",
+    "def": "Barium (Ba)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s²"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d⁴",
+    "def": "Tungsten (W)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d⁴"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d⁶",
+    "def": "Osmium (Os)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d⁶"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d⁸",
+    "def": "Platinum (Pt)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d⁸"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d⁹",
+    "def": "Gold (Au)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d⁹"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d¹⁰",
+    "def": "Mercury (Hg)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d¹⁰"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d¹⁰ 6p²",
+    "def": "Lead (Pb)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d¹⁰ 6p²"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d¹⁰ 6p³",
+    "def": "Bismuth (Bi)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d¹⁰ 6p³"
+   },
+   {
+    "term": "[Xe] 6s² 4f¹⁴ 5d¹⁰ 6p⁴",
+    "def": "Polonium (Po)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d¹⁰ 6p⁴"
+   },
+   {
+    "term": "[Rn] 7s² 5f⁴",
+    "def": "Uranium (U)",
+    "full": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁶ 6s² 4f¹⁴ 5d¹⁰ 6p⁶ 7s² 5f⁴"
+   }
+  ]
+ },
+ {
+  "name": "Electron Domain Geometry – CP1 (5)",
+  "sem": 0,
+  "kind": "vsepr",
+  "ask": "ed",
+  "defLabel": "Domains",
+  "termLabel": "Geometry",
+  "big": true,
+  "defSize": "30px",
+  "termSize": "32px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "def": "2 electron domains",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "3 electron domains",
+    "term": "Trigonal planar · 120°"
+   },
+   {
+    "def": "4 electron domains",
+    "term": "Tetrahedral · 109.5°"
+   },
+   {
+    "def": "5 electron domains",
+    "term": "Trigonal bipyramidal · 90° and 120°"
+   },
+   {
+    "def": "6 electron domains",
+    "term": "Octahedral · 90°"
+   }
+  ]
+ },
+ {
+  "name": "Molecular Geometry – CP1 (8)",
+  "sem": 0,
+  "kind": "vsepr",
+  "ask": "mg",
+  "defLabel": "Domains",
+  "termLabel": "Geometry",
+  "big": true,
+  "defSize": "30px",
+  "termSize": "32px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "def": "2 bonding and 0 nonbonding domains",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "3 bonding and 0 nonbonding domains",
+    "term": "Trigonal planar · 120°"
+   },
+   {
+    "def": "2 bonding and 1 nonbonding domains",
+    "term": "Bent · 118°"
+   },
+   {
+    "def": "4 bonding and 0 nonbonding domains",
+    "term": "Tetrahedral · 109.5°"
+   },
+   {
+    "def": "3 bonding and 1 nonbonding domains",
+    "term": "Trigonal pyramidal · 107°"
+   },
+   {
+    "def": "2 bonding and 2 nonbonding domains",
+    "term": "Bent · 104.5°"
+   },
+   {
+    "def": "5 bonding and 0 nonbonding domains",
+    "term": "Trigonal bipyramidal · 90° and 120°"
+   },
+   {
+    "def": "6 bonding and 0 nonbonding domains",
+    "term": "Octahedral · 90°"
+   }
+  ]
+ },
+ {
+  "name": "VSEPR Geometries – CP1 (13)",
+  "sem": 0,
+  "kind": "vsepr",
+  "ask": "all",
+  "defLabel": "Domains",
+  "termLabel": "Geometry",
+  "big": true,
+  "defSize": "30px",
+  "termSize": "32px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "def": "2 electron domains · electron domain geometry",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "3 electron domains · electron domain geometry",
+    "term": "Trigonal planar · 120°"
+   },
+   {
+    "def": "4 electron domains · electron domain geometry",
+    "term": "Tetrahedral · 109.5°"
+   },
+   {
+    "def": "5 electron domains · electron domain geometry",
+    "term": "Trigonal bipyramidal · 90° and 120°"
+   },
+   {
+    "def": "6 electron domains · electron domain geometry",
+    "term": "Octahedral · 90°"
+   },
+   {
+    "def": "2 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "3 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Trigonal planar · 120°"
+   },
+   {
+    "def": "2 bonding and 1 nonbonding domains · molecular geometry",
+    "term": "Bent · 118°"
+   },
+   {
+    "def": "4 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Tetrahedral · 109.5°"
+   },
+   {
+    "def": "3 bonding and 1 nonbonding domains · molecular geometry",
+    "term": "Trigonal pyramidal · 107°"
+   },
+   {
+    "def": "2 bonding and 2 nonbonding domains · molecular geometry",
+    "term": "Bent · 104.5°"
+   },
+   {
+    "def": "5 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Trigonal bipyramidal · 90° and 120°"
+   },
+   {
+    "def": "6 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Octahedral · 90°"
+   }
+  ]
+ },
+ {
+  "name": "VSEPR Geometries – Honors (18)",
+  "sem": 0,
+  "kind": "vsepr",
+  "ask": "all",
+  "defLabel": "Domains",
+  "termLabel": "Geometry",
+  "big": true,
+  "defSize": "30px",
+  "termSize": "32px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "def": "2 electron domains · electron domain geometry",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "3 electron domains · electron domain geometry",
+    "term": "Trigonal planar · 120°"
+   },
+   {
+    "def": "4 electron domains · electron domain geometry",
+    "term": "Tetrahedral · 109.5°"
+   },
+   {
+    "def": "5 electron domains · electron domain geometry",
+    "term": "Trigonal bipyramidal · 90° and 120°"
+   },
+   {
+    "def": "6 electron domains · electron domain geometry",
+    "term": "Octahedral · 90°"
+   },
+   {
+    "def": "2 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "3 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Trigonal planar · 120°"
+   },
+   {
+    "def": "2 bonding and 1 nonbonding domains · molecular geometry",
+    "term": "Bent · 118°"
+   },
+   {
+    "def": "4 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Tetrahedral · 109.5°"
+   },
+   {
+    "def": "3 bonding and 1 nonbonding domains · molecular geometry",
+    "term": "Trigonal pyramidal · 107°"
+   },
+   {
+    "def": "2 bonding and 2 nonbonding domains · molecular geometry",
+    "term": "Bent · 104.5°"
+   },
+   {
+    "def": "5 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Trigonal bipyramidal · 90° and 120°"
+   },
+   {
+    "def": "6 bonding and 0 nonbonding domains · molecular geometry",
+    "term": "Octahedral · 90°"
+   },
+   {
+    "def": "4 bonding and 1 nonbonding domains · molecular geometry",
+    "term": "Seesaw · 90° and 118°"
+   },
+   {
+    "def": "3 bonding and 2 nonbonding domains · molecular geometry",
+    "term": "T-shaped · 90°"
+   },
+   {
+    "def": "2 bonding and 3 nonbonding domains · molecular geometry",
+    "term": "Linear · 180°"
+   },
+   {
+    "def": "5 bonding and 1 nonbonding domains · molecular geometry",
+    "term": "Square pyramidal · 90°"
+   },
+   {
+    "def": "4 bonding and 2 nonbonding domains · molecular geometry",
+    "term": "Square planar · 90°"
+   }
+  ]
+ },
+ {
+  "name": "Gas Laws (20)",
+  "sem": 0,
+  "kind": "gas",
+  "defLabel": "Question",
+  "termLabel": "Answer",
+  "big": true,
+  "defSize": "30px",
+  "termSize": "32px",
+  "noSwitch": true,
+  "cards": [
+   {
+    "def": "Ideal gas law — equation",
+    "term": "PV = nRT"
+   },
+   {
+    "def": "Boyle's law — equation",
+    "term": "P₁V₁ = P₂V₂"
+   },
+   {
+    "def": "Charles's law — equation",
+    "term": "V₁/T₁ = V₂/T₂"
+   },
+   {
+    "def": "Gay-Lussac's law — equation",
+    "term": "P₁/T₁ = P₂/T₂"
+   },
+   {
+    "def": "Combined gas law — equation",
+    "term": "P₁V₁/T₁ = P₂V₂/T₂"
+   },
+   {
+    "def": "Avogadro's law — equation",
+    "term": "V₁/n₁ = V₂/n₂"
+   },
+   {
+    "def": "Dalton's law of partial pressures — equation",
+    "term": "Pₜₒₜₐₗ = P₁ + P₂ + P₃ + …"
+   },
+   {
+    "def": "Molar volume of a gas at STP",
+    "term": "1 mol of any gas = 22.4 L"
+   },
+   {
+    "def": "STP stands for what conditions?",
+    "term": "0 °C (273 K) and 1 atm"
+   },
+   {
+    "def": "Boyle's law — what is held constant?",
+    "term": "Temperature and amount of gas (moles)"
+   },
+   {
+    "def": "Charles's law — what is held constant?",
+    "term": "Pressure and amount of gas (moles)"
+   },
+   {
+    "def": "Gay-Lussac's law — what is held constant?",
+    "term": "Volume and amount of gas (moles)"
+   },
+   {
+    "def": "Avogadro's law — what is held constant?",
+    "term": "Temperature and pressure"
+   },
+   {
+    "def": "Combined gas law — what is held constant?",
+    "term": "Amount of gas (moles)"
+   },
+   {
+    "def": "Boyle's law — what is the relationship?",
+    "term": "Pressure and volume are inversely proportional"
+   },
+   {
+    "def": "Charles's law — what is the relationship?",
+    "term": "Volume and temperature (in K) are directly proportional"
+   },
+   {
+    "def": "Gay-Lussac's law — what is the relationship?",
+    "term": "Pressure and temperature (in K) are directly proportional"
+   },
+   {
+    "def": "Avogadro's law — what is the relationship?",
+    "term": "Volume and moles of gas are directly proportional"
+   },
+   {
+    "def": "What is an inverse relationship?",
+    "term": "As one goes up, the other goes down"
+   },
+   {
+    "def": "What is a direct relationship?",
+    "term": "As one goes up, the other goes up too"
+   }
+  ]
+ }
+];
+
+const COMIC_SLOTS = [1, 1];
+const PZ_KEYS = ["images/crossword-elements-1.png|images/crossword-elements-2.png", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png", "images/crossword-naming-1.png|images/crossword-naming-2.png", "images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png", "images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png", "images/sudoku-1.png"];
+const MEM_GROUPS = [["Chapter 2", ["Metric Prefixes (12)", "English ↔ Metric (3)"], []], ["Chapters 3 & 4", ["Elements (55)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], ["Chapter 5", ["Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], ["Chapters 6 & 7", ["Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], ["Chapter 11", ["Electron Configurations (55)"], []], ["Chapter 12", ["Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], []], ["Chapter 13", ["Gas Laws (20)"], []]];
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let known = {};
+    try { known = JSON.parse(window.localStorage.getItem('mch-known') || '{}') || {}; } catch (e) { known = {}; }
+    this.state = { view: 'list', deck: 0, i: 0, flipped: false, order: null, wordFirst: false, known, shaky: {} };
+  }
+  saveKnown(known) {
+    this.setState({ known });
+    try { window.localStorage.setItem('mch-known', JSON.stringify(known)); } catch (e) {}
+  }
+  open(k) {
+    this.setState({ view: 'study', deck: k, i: 0, flipped: false, order: null });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  getPdf(urls, name) {
+    this.setState({ view: 'puzzle', pzName: name.replace(/^Crossword: /, '') + ' Crossword', pzImgs: urls.split('|') });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  goList() {
+    this.setState({ view: 'list', flipped: false });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const deck = DECKS[this.state.deck] || DECKS[0];
+    const knownList = (this.state.known || {})[deck.name] || [];
+    const knownSet = new Set(knownList);
+    const order = (this.state.order || deck.cards.map((_, j) => j)).filter(j => !knownSet.has(j));
+    const n = order.length;
+    const i = Math.min(this.state.i, Math.max(n - 1, 0));
+    const card = deck.cards[order[i]] || { term: '', def: '' };
+    const setKnown = (list) => this.saveKnown(Object.assign({}, this.state.known || {}, { [deck.name]: list }));
+    const grpOf = (d) => { if (d.sem === 1) return 'First semester vocabulary'; if (d.sem === 2) return 'Second semester vocabulary'; const g = MEM_GROUPS.find(g => g[1].indexOf(d.name) >= 0); return g ? 'Memorize · ' + g[0] : 'Memorize'; };
+    return {
+      toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark',
+      inList: this.state.view !== 'study' && this.state.view !== 'puzzle',
+      inStudy: this.state.view === 'study',
+      inPuzzle: this.state.view === 'puzzle',
+      inDetail: this.state.view === 'study' || this.state.view === 'puzzle',
+      heroTitle: this.state.view === 'puzzle' ? (this.state.pzName || 'Crossword') : deck.name,
+      heroGroup: this.state.view === 'puzzle' ? ((this.state.pzImgs || []).length > 1 ? 'Crossword puzzle' : 'Extra puzzle') : grpOf(deck),
+      ...(() => { const m = new Date().getMonth(); const o = {}; COMIC_SLOTS.forEach((n, si) => { for (let i = 0; i < n; i++) o['c' + (si + 1) + '_' + i] = (m % n) === i; }); return o; })(),
+      ...Object.fromEntries(PZ_KEYS.map((k, i) => ['pz' + i, this.state.view === 'puzzle' && (this.state.pzImgs || []).join('|') === k])),
+      pzPages: (this.state.pzImgs || []).map((src, k) => ({ src, label: k === 0 ? 'Page 1 · Puzzle' : 'Page 2 · Clues', alt: (this.state.pzName || 'Crossword') + (k === 0 ? ' grid' : ' clues') })),
+      back: () => this.goList(),
+      getSudoku1: () => { this.setState({ view: 'puzzle', pzName: 'Chemistry Sudoku 1 · Easy', pzImgs: ['images/sudoku-1.png'] }); try { window.scrollTo(0, 0); } catch (e) {} },
+      pzIsCross: (this.state.pzImgs || []).length > 1,
+      pzIsOther: (this.state.pzImgs || []).length === 1,
+      getHv: () => this.getPdf('images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png', 'Honors Chemistry Vocabulary'),
+      getCv: () => this.getPdf('images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png', 'CP1 Chemistry Vocabulary'),
+      hasPdfMsg: !!this.state.pdfMsg,
+      pdfMsg: this.state.pdfMsg || '',
+      deckGroup: grpOf(deck),
+      memGroups: MEM_GROUPS.map(([label, names, puzzles]) => ({
+        label,
+        puzzles: (puzzles || []).map(([name, url]) => ({ name, url, get: () => this.getPdf(url, name) })),
+        chips: names.map(nm => DECKS.findIndex(d => d.name === nm)).filter(k => k >= 0).map(k => ({
+          name: DECKS[k].name,
+          active: k === this.state.deck,
+          inactive: k !== this.state.deck,
+          pick: () => this.open(k)
+        }))
+      })),
+      chips0: DECKS.map((d, k) => ({
+        name: d.name,
+        active: k === this.state.deck,
+        inactive: k !== this.state.deck,
+        pick: () => this.open(k)
+      })).filter((c, k) => DECKS[k].sem === 0),
+      chips1: DECKS.map((d, k) => ({
+        name: d.name,
+        active: k === this.state.deck,
+        inactive: k !== this.state.deck,
+        pick: () => this.open(k)
+      })).filter((c, k) => DECKS[k].sem === 1),
+      chips2: DECKS.map((d, k) => ({
+        name: d.name,
+        active: k === this.state.deck,
+        inactive: k !== this.state.deck,
+        pick: () => this.open(k)
+      })).filter((c, k) => DECKS[k].sem === 2),
+      deckName: deck.name,
+      defLabel: deck.defLabel || 'Definition',
+      termLabel: deck.termLabel || 'Word',
+      defLow: (deck.defLabel || 'Definition').toLowerCase(),
+      termLow: (deck.termLabel || 'Word').toLowerCase(),
+      frontAsk: deck.kind === 'element' ? 'Symbol · Name this element' : deck.kind === 'ion' ? 'Formula · Name this ion' : deck.kind === 'hydrocarbon' ? 'Formula · Name this hydrocarbon' : deck.kind === 'solubility' ? 'Ion · Soluble? Any exceptions?' : deck.kind === 'prefix' ? 'Factor · Name the prefix' : deck.kind === 'type3' ? 'Number · Name the Type III prefix' : deck.kind === 'latin' ? 'Ion · Give the Latin name' : deck.kind === 'vsepr' ? (deck.ask === 'ed' ? 'Name the electron domain geometry' : deck.ask === 'mg' ? 'Name the molecular geometry' : 'Name the geometry') : deck.kind === 'econfig' ? 'Element · Write the electron configuration' : deck.kind === 'gas' ? 'Gas laws · Answer in your head' : deck.kind === 'conv' ? 'Fill in the missing number' : "Definition · What's the word?",
+      hasSwitch: !deck.noSwitch,
+      termSize: deck.termSize || '40px',
+      defSize: deck.defSize || (deck.big ? '56px' : '22px'),
+      defWeight: deck.big ? '700' : '500',
+      pos: n ? i + 1 : 0,
+      total: n,
+      knownCount: knownList.length,
+      hasKnown: knownList.length > 0,
+      deckSize: deck.cards.length,
+      hasCards: n > 0,
+      allKnown: n === 0,
+      gotIt: () => { if (!n) return; const list = knownList.concat([order[i]]); setKnown(list); this.setState({ i: Math.min(i, Math.max(n - 2, 0)), flipped: false }); },
+      isShaky: n > 0 && ((this.state.shaky || {})[deck.name] || []).indexOf(order[i]) >= 0,
+      shaky: () => {
+        if (!n) return;
+        const c = order[i];
+        const sh = Object.assign({}, this.state.shaky || {});
+        const lst = (sh[deck.name] || []).filter(x => x !== c); lst.push(c); sh[deck.name] = lst;
+        if (n < 2) { this.setState({ shaky: sh, flipped: false }); return; }
+        const full = (this.state.order || deck.cards.map((_, j) => j)).filter(j => j !== c);
+        const gap = Math.min(3, n - 1);
+        const pos = i + gap < n ? full.indexOf(order[i + gap]) + 1 : full.length;
+        full.splice(pos, 0, c);
+        this.setState({ order: full, i: i >= n - 1 ? 0 : i, flipped: false, shaky: sh });
+      },
+      resetKnown: () => { setKnown([]); this.setState({ i: 0, flipped: false }); },
+      undoKnown: () => { if (!knownList.length) return; const last = knownList[knownList.length - 1]; setKnown(knownList.slice(0, -1)); const full = (this.state.order || deck.cards.map((_, j) => j)).filter(j => j === last || !knownSet.has(j)); this.setState({ i: Math.max(full.indexOf(last), 0), flipped: false }); },
+      term: card.term,
+      full: card.full || '',
+      hasFull: !!card.full,
+      backAsk: deck.kind === 'econfig' ? (card.full ? 'Noble gas abbreviated' : 'Configuration') : 'The ' + (deck.termLabel || 'Word').toLowerCase() + ' is',
+      def: card.def,
+      defFirst: !this.state.wordFirst,
+      wordFirst: this.state.wordFirst,
+      frontDef: !this.state.flipped && (!this.state.wordFirst || !!deck.noSwitch),
+      backWord: this.state.flipped && (!this.state.wordFirst || !!deck.noSwitch),
+      frontWord: !this.state.flipped && this.state.wordFirst && !deck.noSwitch,
+      backDef: this.state.flipped && this.state.wordFirst && !deck.noSwitch,
+      useWordFirst: () => this.setState({ wordFirst: true, flipped: false }),
+      useDefFirst: () => this.setState({ wordFirst: false, flipped: false }),
+      flip: () => this.setState({ flipped: !this.state.flipped }),
+      next: () => this.setState({ i: n ? (i + 1) % n : 0, flipped: false }),
+      prev: () => this.setState({ i: n ? (i - 1 + n) % n : 0, flipped: false }),
+      shuffle: () => {
+        const o = deck.cards.map((_, j) => j);
+        for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; }
+        this.setState({ order: o, i: 0, flipped: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Electrons – CP1 · Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+.opt{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:10px;border:1.5px solid #B7C4D3;background:#fff;font-size:16px;line-height:1.45;font-family:inherit;color:#1B2733;cursor:pointer;box-sizing:border-box}
+.opt:hover{border-color:#2E5C8A}
+.opt-on{border-color:#2E5C8A;background:#EEF4FB}
+.opt-ok{border-color:#1E7A46;background:#E7F5EC}
+.opt-no{border-color:#B3261E;background:#FDECEA}
+.blank{width:70px;padding:7px 8px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:17px;font-family:inherit;color:#1B2733;text-align:center;box-sizing:border-box}
+.blank.wide{width:110px}
+.ta{width:100%;min-height:120px;padding:12px 14px;border-radius:10px;border:1.5px solid #B7C4D3;font-size:16px;line-height:1.5;font-family:inherit;color:#1B2733;box-sizing:border-box;resize:vertical}
+.unit{font-size:17px;font-weight:600;color:#0B233C}
+.hess{margin-top:12px;display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:8px 28px;font-size:18px;color:#0B233C;overflow-x:auto}
+html.dark .opt,html.dark .blank,html.dark .ta{background:#17212C;color:#DDE4EC;border-color:#3A4A5C}
+html.dark .opt-on{background:#1A2B3D;border-color:#8DB8E8}
+html.dark .opt-ok{background:#12301F;border-color:#4CC07A}
+html.dark .opt-no{background:#3A1A17;border-color:#E5786D}
+html.dark .unit,html.dark .hess{color:#E6EDF5}
+.score{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#0B233C;color:#ffffff;font-size:15px;box-shadow:0 4px 14px rgba(11,35,60,0.25)}
+.score strong{font-size:17px;color:#E2C46A}
+html.dark .score{background:#E2C46A;color:#0B233C}
+html.dark .score strong{color:#0B233C}
+.sep{height:1px;background:#E1E6EC}
+html.dark .sep{background:#2A3846}
+.ans.cfg{width:320px;max-width:100%}
+.orb{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-right:12px;vertical-align:middle}
+.orb .bx{display:inline-flex}
+.orb .bx span{width:30px;height:30px;border:1.5px solid currentColor;margin-left:-1.5px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:-2px}
+.orb small{font-size:14px;font-weight:600}
+.c13flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.c13box{padding:8px 12px;border-radius:9px;border:1.5px solid #2E5C8A;background:#EEF4FB;color:#0B233C;font-size:15px;font-weight:600}
+.c13op{display:inline-flex;flex-direction:column;align-items:center;font-size:12.5px;color:#4A5868;line-height:1.2;padding:0 2px}
+.c13arr{font-size:20px;color:#2E5C8A;line-height:1}
+html.dark .c13box{background:#1A2B3D;border-color:#8DB8E8;color:#E6EDF5}
+html.dark .c13op{color:#B5C2D0}
+html.dark .c13arr{color:#8DB8E8}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
+        <a href="test-reviews.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="test-reviews.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All test reviews</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 11 test review · Practice</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Electrons – CP1</h1>
+      <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 11 review. Check your answers as you go and get help on the mistakes students make most.</p>
+      
+    </div>
+  </section>
+  <div style="max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div style="padding: 16px 20px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.6; color: #1B2733">
+        <strong style="color: #0B233C">How this works:</strong> Work each problem on paper first. Then type your answer and tap <strong>Check</strong>.
+        Type configurations like <strong>1s2 2s2 2p6</strong> (the number after each letter is the superscript), and noble gas cores like <strong>[Ne] 3s2</strong>.
+        Stuck? Tap <strong>Show work</strong>.
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Problems 1–19</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">1</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many electrons can occupy the third energy level? How many orbitals?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Electrons: <input type="text" class="blank" value="{{q1_b0.val}}" onChange="{{q1_b0.onInput}}" onKeyDown="{{q1.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; Orbitals: <input type="text" class="blank" value="{{q1_b1.val}}" onChange="{{q1_b1.onInput}}" onKeyDown="{{q1.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q1.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q1.toggle}}">{{q1.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q1.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q1.okmsg}}</div></sc-if>
+          <sc-if value="{{q1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q1.fb}}</div></sc-if>
+          <sc-if value="{{q1.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 18 electrons, 9 orbitals</strong></span>
+              <span>Third energy level: 3s, 3p and 3d. Orbitals: 1 + 3 + 5 = 9. Electrons: 9 orbitals × 2 = 18.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">2</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many sublevels are in the fourth energy level? Name them. How many orbitals are in the fourth energy level? How many electrons?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Sublevels: <input type="text" class="blank" value="{{q2_b0.val}}" onChange="{{q2_b0.onInput}}" onKeyDown="{{q2.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp; Names: <input type="text" class="blank wide" value="{{q2_b1.val}}" onChange="{{q2_b1.onInput}}" onKeyDown="{{q2.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp; Orbitals: <input type="text" class="blank" value="{{q2_b2.val}}" onChange="{{q2_b2.onInput}}" onKeyDown="{{q2.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp; Electrons: <input type="text" class="blank" value="{{q2_b3.val}}" onChange="{{q2_b3.onInput}}" onKeyDown="{{q2.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q2.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q2.toggle}}">{{q2.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q2.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q2.okmsg}}</div></sc-if>
+          <sc-if value="{{q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q2.fb}}</div></sc-if>
+          <sc-if value="{{q2.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 4 sublevels (s, p, d, f), 16 orbitals, 32 electrons</strong></span>
+              <span>s, p, d, f: 1 + 3 + 5 + 7 = 16 orbitals, and 16 × 2 = 32 electrons.</span><svg viewBox="0 0 570 222" role="img" aria-label="Energy levels 1 to 4 with their sublevels and orbitals." style="display: block; width: 100%; max-width: 570px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="20" y="43" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">n = 1</text><text x="80" y="43" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">s</text><rect x="96" y="29" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="560" y="43" font-size="13.5" text-anchor="end" font-weight="700" fill="currentColor">1 orbital, 2 e⁻</text><text x="20" y="89" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">n = 2</text><text x="80" y="89" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">s</text><rect x="96" y="75" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="126" y="89" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">p</text><rect x="142" y="75" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="158" y="75" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="174" y="75" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="560" y="89" font-size="13.5" text-anchor="end" font-weight="700" fill="currentColor">4 orbitals, 8 e⁻</text><text x="20" y="135" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">n = 3</text><text x="80" y="135" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">s</text><rect x="96" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="126" y="135" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">p</text><rect x="142" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="158" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="174" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="204" y="135" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">d</text><rect x="220" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="236" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="252" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="268" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="284" y="121" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="560" y="135" font-size="13.5" text-anchor="end" font-weight="700" fill="currentColor">9 orbitals, 18 e⁻</text><text x="20" y="181" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">n = 4</text><text x="80" y="181" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">s</text><rect x="96" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="126" y="181" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">p</text><rect x="142" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="158" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="174" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="204" y="181" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">d</text><rect x="220" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="236" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="252" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="268" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="284" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="314" y="181" font-size="14" text-anchor="start" font-weight="700" fill="currentColor">f</text><rect x="330" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="346" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="362" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="378" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="394" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="410" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="426" y="167" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="560" y="181" font-size="13.5" text-anchor="end" font-weight="700" fill="currentColor">16 orbitals, 32 e⁻</text><text x="300" y="214" font-size="12.5" text-anchor="middle" font-weight="400" fill="currentColor">Each box is an orbital that holds 2 electrons. Level n has n sublevels and n² orbitals.</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">3</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Describe what happens when an electron falls from a higher energy level to a lower energy level.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q3.toggle}}">{{q3.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q3.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span>The atom releases energy as a photon of light.</span><span><strong>Check yours:</strong> Did you say energy is <em>released</em> (not absorbed) as light?</span><svg viewBox="0 0 440 230" role="img" aria-label="An electron falling from a higher energy level to a lower one releases a photon of light." style="display: block; width: 100%; max-width: 440px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="130" cy="120" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="130" y="145" font-size="10.5" text-anchor="middle" font-weight="400" fill="currentColor">n=1</text><circle cx="130" cy="120" r="60" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="130" y="175" font-size="10.5" text-anchor="middle" font-weight="400" fill="currentColor">n=2</text><circle cx="130" cy="120" r="90" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="130" y="205" font-size="10.5" text-anchor="middle" font-weight="400" fill="currentColor">n=3</text><circle cx="130" cy="120" r="10" fill="#D64545"/><circle cx="199" cy="62" r="6" fill="#3B6FD6"/><path d="M196,65 Q170,85 146,92" fill="none" stroke="#3B6FD6" stroke-width="2" marker-end="url(#c13a2)"/><path d="M240,60 Q250,50 260,60 Q270,70 280,60 Q290,50 300,60 Q310,70 320,60 Q330,50 340,60 Q350,70 360,60 Q370,50 380,60" fill="none" stroke="#C9A227" stroke-width="2.5"/><line x1="395" y1="60" x2="415" y2="60" stroke="#C9A227" stroke-width="2.5" marker-end="url(#c13a2)"/><text x="240" y="100" font-size="13.5" text-anchor="start" font-weight="700" fill="currentColor">Electron falls to a lower level</text><text x="240" y="120" font-size="13.5" text-anchor="start" font-weight="400" fill="currentColor">→ it releases a photon of light.</text><text x="240" y="146" font-size="13.5" text-anchor="start" font-weight="400" fill="currentColor">Bigger drop = more energy =</text><text x="240" y="164" font-size="13.5" text-anchor="start" font-weight="400" fill="currentColor">shorter wavelength.</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">4</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Write the <strong>complete</strong> electron configuration notation for the following. Type configurations like 1s2 2s2 2p6. The number after each letter is the superscript.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> F</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q4a.val}}" onChange="{{q4a.onInput}}" onKeyDown="{{q4a.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q4a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q4a.toggle}}">{{q4a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q4a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q4a.okmsg}}</div></sc-if>
+          <sc-if value="{{q4a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q4a.fb}}</div></sc-if>
+          <sc-if value="{{q4a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 1s² 2s² 2p⁵</strong></span>
+              <span>Follow the filling order on your periodic table.</span><svg viewBox="0 0 470 240" role="img" aria-label="Aufbau diagonal diagram showing the order sublevels fill." style="display: block; width: 100%; max-width: 470px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="40" y="35" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">1s</text><text x="40" y="67" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">2s</text><text x="92" y="67" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">2p</text><text x="40" y="99" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">3s</text><text x="92" y="99" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">3p</text><text x="144" y="99" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">3d</text><text x="40" y="131" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">4s</text><text x="92" y="131" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">4p</text><text x="144" y="131" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">4d</text><text x="196" y="131" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">4f</text><text x="40" y="163" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">5s</text><text x="92" y="163" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">5p</text><text x="144" y="163" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">5d</text><text x="196" y="163" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">5f</text><text x="40" y="195" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">6s</text><text x="92" y="195" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">6p</text><text x="144" y="195" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">6d</text><text x="40" y="227" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">7s</text><text x="92" y="227" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">7p</text><line x1="62" y1="14" x2="22" y2="44" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="62" y1="46" x2="22" y2="76" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="114" y1="46" x2="22" y2="108" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="114" y1="78" x2="22" y2="140" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="166" y1="78" x2="22" y2="172" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="166" y1="110" x2="22" y2="204" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="218" y1="110" x2="22" y2="236" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><line x1="218" y1="142" x2="74" y2="236" stroke="#D64545" stroke-width="1.6" marker-end="url(#c13a3)" opacity="0.85"/><text x="260" y="70" font-size="13.5" text-anchor="start" font-weight="400" fill="currentColor">Follow the red arrows,</text><text x="260" y="88" font-size="13.5" text-anchor="start" font-weight="400" fill="currentColor">top to bottom:</text><text x="260" y="114" font-size="13.5" text-anchor="start" font-weight="700" fill="currentColor">1s 2s 2p 3s 3p 4s 3d</text><text x="260" y="132" font-size="13.5" text-anchor="start" font-weight="700" fill="currentColor">4p 5s 4d 5p 6s 4f 5d …</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Mg</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q4b.val}}" onChange="{{q4b.onInput}}" onKeyDown="{{q4b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q4b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q4b.toggle}}">{{q4b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q4b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q4b.okmsg}}</div></sc-if>
+          <sc-if value="{{q4b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q4b.fb}}</div></sc-if>
+          <sc-if value="{{q4b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 1s² 2s² 2p⁶ 3s²</strong></span>
+              <span>Follow the filling order on your periodic table.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> Magnesium ion</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q4c.val}}" onChange="{{q4c.onInput}}" onKeyDown="{{q4c.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q4c.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q4c.toggle}}">{{q4c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q4c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q4c.okmsg}}</div></sc-if>
+          <sc-if value="{{q4c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q4c.fb}}</div></sc-if>
+          <sc-if value="{{q4c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 1s² 2s² 2p⁶</strong></span>
+              <span>Mg forms Mg²⁺: remove the two 3s electrons, leaving 10.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">5</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Write the <strong>noble gas abbreviated</strong> electron configuration notation for the following.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Ca</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q5a.val}}" onChange="{{q5a.onInput}}" onKeyDown="{{q5a.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q5a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q5a.toggle}}">{{q5a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q5a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q5a.okmsg}}</div></sc-if>
+          <sc-if value="{{q5a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q5a.fb}}</div></sc-if>
+          <sc-if value="{{q5a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [Ar] 4s²</strong></span>
+              <span>Follow the filling order on your periodic table.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> W</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q5b.val}}" onChange="{{q5b.onInput}}" onKeyDown="{{q5b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q5b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q5b.toggle}}">{{q5b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q5b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q5b.okmsg}}</div></sc-if>
+          <sc-if value="{{q5b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q5b.fb}}</div></sc-if>
+          <sc-if value="{{q5b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [Xe] 6s² 4f¹⁴ 5d⁴</strong></span>
+              <span>Follow the periodic table from Xe: 6s², then 4f¹⁴, then 5d⁴.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> Sulfide ion</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q5c.val}}" onChange="{{q5c.onInput}}" onKeyDown="{{q5c.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q5c.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q5c.toggle}}">{{q5c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q5c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q5c.okmsg}}</div></sc-if>
+          <sc-if value="{{q5c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q5c.fb}}</div></sc-if>
+          <sc-if value="{{q5c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [Ne] 3s² 3p⁶ or [Ar]</strong></span>
+              <span>Sulfide is S²⁻: S has 16 electrons, so S²⁻ has 18. That is the same as argon.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">6</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Write the noble gas abbreviated <strong>orbital notation</strong> on paper, then compare.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> N</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q6a.toggle}}">{{q6a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q6a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: </strong></span>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; color: #0B233C"><strong>[He]</strong><span class="orb"><span class="bx"><span>↑↓</span></span><small>2s</small></span><span class="orb"><span class="bx"><span>↑</span><span>↑</span><span>↑</span></span><small>2p</small></span></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Ta</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q6b.toggle}}">{{q6b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q6b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: </strong></span>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; color: #0B233C"><strong>[Xe]</strong><span class="orb"><span class="bx"><span>↑↓</span></span><small>6s</small></span><span class="orb"><span class="bx"><span>↑↓</span><span>↑↓</span><span>↑↓</span><span>↑↓</span><span>↑↓</span><span>↑↓</span><span>↑↓</span></span><small>4f</small></span><span class="orb"><span class="bx"><span>↑</span><span>↑</span><span>↑</span><span>&nbsp;</span><span>&nbsp;</span></span><small>5d</small></span></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> Ag</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q6c.toggle}}">{{q6c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q6c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: </strong></span>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; color: #0B233C"><strong>[Kr]</strong><span class="orb"><span class="bx"><span>↑↓</span></span><small>5s</small></span><span class="orb"><span class="bx"><span>↑↓</span><span>↑↓</span><span>↑↓</span><span>↑↓</span><span>↑</span></span><small>4d</small></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">7</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Given this electron configuration: <strong>[Ar] 4s² 3d⁶</strong></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">What element is it? How many valence electrons does it have?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Element: <input type="text" class="blank wide" value="{{q7_b0.val}}" onChange="{{q7_b0.onInput}}" onKeyDown="{{q7.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; Valence electrons: <input type="text" class="blank" value="{{q7_b1.val}}" onChange="{{q7_b1.onInput}}" onKeyDown="{{q7.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q7.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q7.toggle}}">{{q7.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q7.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q7.okmsg}}</div></sc-if>
+          <sc-if value="{{q7.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q7.fb}}</div></sc-if>
+          <sc-if value="{{q7.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Iron, 2 valence electrons</strong></span>
+              <span>18 + 2 + 6 = 26 electrons: iron. Its highest energy level is 4, with 4s², so it has 2 valence electrons.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">8</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Name the sublevels in n = 2 and in n = 6.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">n = 2: <input type="text" class="blank wide" value="{{q8a_b0.val}}" onChange="{{q8a_b0.onInput}}" onKeyDown="{{q8a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; n = 6: <input type="text" class="blank wide" value="{{q8a_b1.val}}" onChange="{{q8a_b1.onInput}}" onKeyDown="{{q8a.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q8a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q8a.toggle}}">{{q8a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q8a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q8a.okmsg}}</div></sc-if>
+          <sc-if value="{{q8a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q8a.fb}}</div></sc-if>
+          <sc-if value="{{q8a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: n = 2: s, p &nbsp; n = 6: s, p, d, f, g, h</strong></span>
+              <span>Energy level n has n sublevels. After f, the letters continue g, h.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> How many orbitals are in energy level 5? Energy level 4?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Level 5: <input type="text" class="blank" value="{{q8b_b0.val}}" onChange="{{q8b_b0.onInput}}" onKeyDown="{{q8b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; Level 4: <input type="text" class="blank" value="{{q8b_b1.val}}" onChange="{{q8b_b1.onInput}}" onKeyDown="{{q8b.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q8b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q8b.toggle}}">{{q8b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q8b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q8b.okmsg}}</div></sc-if>
+          <sc-if value="{{q8b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q8b.fb}}</div></sc-if>
+          <sc-if value="{{q8b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Level 5 = 25, level 4 = 16</strong></span>
+              <span>Energy level n has n² orbitals: 5² = 25 and 4² = 16.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> How many electrons could there be in energy level 4? Energy level 6?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Level 4: <input type="text" class="blank" value="{{q8c_b0.val}}" onChange="{{q8c_b0.onInput}}" onKeyDown="{{q8c.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; Level 6: <input type="text" class="blank" value="{{q8c_b1.val}}" onChange="{{q8c_b1.onInput}}" onKeyDown="{{q8c.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q8c.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q8c.toggle}}">{{q8c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q8c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q8c.okmsg}}</div></sc-if>
+          <sc-if value="{{q8c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q8c.fb}}</div></sc-if>
+          <sc-if value="{{q8c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Level 4 = 32, level 6 = 72</strong></span>
+              <span>Energy level n holds 2n² electrons: 2(4²) = 32 and 2(6²) = 72.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">d.</strong> Bromine has how many electrons in the third energy level? Fourth?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Third: <input type="text" class="blank" value="{{q8d_b0.val}}" onChange="{{q8d_b0.onInput}}" onKeyDown="{{q8d.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; Fourth: <input type="text" class="blank" value="{{q8d_b1.val}}" onChange="{{q8d_b1.onInput}}" onKeyDown="{{q8d.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q8d.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q8d.toggle}}">{{q8d.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q8d.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q8d.okmsg}}</div></sc-if>
+          <sc-if value="{{q8d.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q8d.fb}}</div></sc-if>
+          <sc-if value="{{q8d.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Third = 18, fourth = 7</strong></span>
+              <span>Br: [Ar] 4s² 3d¹⁰ 4p⁵. Third level: 3s² 3p⁶ 3d¹⁰ = 18. Fourth level: 4s² 4p⁵ = 7.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">9</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many unpaired electrons are in the Mn atom? The N atom?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Mn: <input type="text" class="blank" value="{{q9_b0.val}}" onChange="{{q9_b0.onInput}}" onKeyDown="{{q9.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp;&nbsp; N: <input type="text" class="blank" value="{{q9_b1.val}}" onChange="{{q9_b1.onInput}}" onKeyDown="{{q9.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q9.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q9.toggle}}">{{q9.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q9.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q9.okmsg}}</div></sc-if>
+          <sc-if value="{{q9.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q9.fb}}</div></sc-if>
+          <sc-if value="{{q9.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Mn has 5, N has 3</strong></span>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; color: #0B233C"><strong>[Ar]</strong><span class="orb"><span class="bx"><span>↑↓</span></span><small>4s</small></span><span class="orb"><span class="bx"><span>↑</span><span>↑</span><span>↑</span><span>↑</span><span>↑</span></span><small>3d</small></span></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; color: #0B233C"><strong>[He]</strong><span class="orb"><span class="bx"><span>↑↓</span></span><small>2s</small></span><span class="orb"><span class="bx"><span>↑</span><span>↑</span><span>↑</span></span><small>2p</small></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">10</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Visible light has a wavelength of <strong>410 nm</strong>. Use c = 3.0 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> What is its frequency?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q10a.val}}" onChange="{{q10a.onInput}}" onKeyDown="{{q10a.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{q10a.exp}}" onChange="{{q10a.onExp}}" onKeyDown="{{q10a.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span><span class="unit">s⁻¹</span>
+            <button type="button" class="btn" onClick="{{q10a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q10a.toggle}}">{{q10a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q10a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q10a.okmsg}}</div></sc-if>
+          <sc-if value="{{q10a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q10a.fb}}</div></sc-if>
+          <sc-if value="{{q10a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 7.3 × 10¹⁴ s⁻¹</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">λ = 410 nm × <span class="fr"><span>10⁻⁹ m</span><span>1 nm</span></span> = 4.10 × 10⁻⁷ m</div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">ν = <span class="fr"><span>c</span><span>λ</span></span> = <span class="fr"><span>3.0 × 10⁸ m/s</span><span>4.10 × 10⁻⁷ m</span></span> = <strong>7.3 × 10¹⁴ s⁻¹</strong></div><span>Calculator: 3 EE 8 ÷ 410 EE −9 =</span><div class="c13flow"><span class="c13box">λ (in meters)</span><span class="c13op"><span>ν = c ÷ λ</span><span class="c13arr">→</span></span><span class="c13box">frequency ν (s⁻¹)</span><span class="c13op"><span>E = hν</span><span class="c13arr">→</span></span><span class="c13box">energy E (J)</span></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> What is its energy?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q10b.val}}" onChange="{{q10b.onInput}}" onKeyDown="{{q10b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{q10b.exp}}" onChange="{{q10b.onExp}}" onKeyDown="{{q10b.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span><span class="unit">J</span>
+            <button type="button" class="btn" onClick="{{q10b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q10b.toggle}}">{{q10b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q10b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q10b.okmsg}}</div></sc-if>
+          <sc-if value="{{q10b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q10b.fb}}</div></sc-if>
+          <sc-if value="{{q10b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 4.8 × 10⁻¹⁹ J</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">E = hν = (6.626 × 10⁻³⁴ J·s)(7.3 × 10¹⁴ s⁻¹) = <strong>4.8 × 10⁻¹⁹ J</strong></div><span>Calculator: 6.626 EE −34 × 7.3 EE 14 =</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> The visible light spectrum goes from about 400 to 700 nm. What color is this light?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q10c_o0.cls}}" onClick="{{q10c_o0.pick}}">Red</button>
+            <button type="button" class="{{q10c_o1.cls}}" onClick="{{q10c_o1.pick}}">Yellow</button>
+            <button type="button" class="{{q10c_o2.cls}}" onClick="{{q10c_o2.pick}}">Green</button>
+            <button type="button" class="{{q10c_o3.cls}}" onClick="{{q10c_o3.pick}}">Violet</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q10c.check}}">Check</button><button type="button" class="btn2" onClick="{{q10c.toggle}}">{{q10c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q10c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q10c.okmsg}}</div></sc-if>
+          <sc-if value="{{q10c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q10c.fb}}</div></sc-if>
+          <sc-if value="{{q10c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Violet</strong></span>
+              <span>410 nm is near the short-wavelength end: violet light, with the shortest wavelength and highest energy.</span><svg viewBox="0 0 500 128" role="img" aria-label="Visible spectrum from 400 nm (violet) to 700 nm (red)." style="display: block; width: 100%; max-width: 500px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><defs><linearGradient id="spg" x1="0" x2="1"><stop offset="0" stop-color="#7F00FF"/><stop offset="0.17" stop-color="#0000FF"/><stop offset="0.33" stop-color="#00BFFF"/><stop offset="0.5" stop-color="#00C000"/><stop offset="0.67" stop-color="#FFFF00"/><stop offset="0.83" stop-color="#FF8000"/><stop offset="1" stop-color="#FF0000"/></linearGradient></defs><rect x="40" y="30" width="420" height="40" fill="url(#spg)"/><line x1="40.0" y1="70" x2="40.0" y2="78" stroke="currentColor"/><text x="40.0" y="94" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">400 nm</text><line x1="180.0" y1="70" x2="180.0" y2="78" stroke="currentColor"/><text x="180.0" y="94" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">500 nm</text><line x1="320.0" y1="70" x2="320.0" y2="78" stroke="currentColor"/><text x="320.0" y="94" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">600 nm</text><line x1="460.0" y1="70" x2="460.0" y2="78" stroke="currentColor"/><text x="460.0" y="94" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">700 nm</text><path d="M54.0,28 l-7,-12 l14,0 z" fill="currentColor"/><text x="64.0" y="16" font-size="13" text-anchor="start" font-weight="700" fill="currentColor">410 nm</text><text x="40" y="118" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">← violet: shorter λ, more energy</text><text x="460" y="118" font-size="12.5" text-anchor="end" font-weight="400" fill="currentColor">red: longer λ, less energy →</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">11</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Describe the Aufbau principle, the Pauli Exclusion Principle, and Hund’s rule. Use examples to help explain.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q11.toggle}}">{{q11.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q11.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span><strong>Aufbau:</strong> fill the lowest energy orbital first. Example: 1s² 2s² 2p⁶.</span><span><strong>Pauli Exclusion Principle:</strong> 2 electrons per orbital, and they must have opposite spin.</span><div><span class="orb"><span class="bx"><span>↑↓</span></span><small></small></span></div><span><strong>Hund’s rule:</strong> when filling degenerate orbitals, place one electron in each orbital first, then pair up.</span><div><span class="orb"><span class="bx"><span>↑</span><span>↑</span><span>↑</span></span><small>2p</small></span></div><svg viewBox="0 0 480 132" role="img" aria-label="Hund’s rule, the Pauli exclusion principle and the Aufbau principle shown with orbital boxes." style="display: block; width: 100%; max-width: 480px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="10" y="22" font-size="13.5" text-anchor="start" font-weight="700" fill="currentColor">Hund’s rule (2p³):</text><text x="10" y="38" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">one in each first</text><rect x="200" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="213" y="27" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑</text><rect x="226" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="239" y="27" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑</text><rect x="252" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="265" y="27" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑</text><text x="286" y="27" font-size="16" text-anchor="start" font-weight="700" fill="#2E7D4F">✓</text><rect x="360" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="373" y="27" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑↓</text><rect x="386" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="399" y="27" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑</text><rect x="412" y="8" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="425" y="27" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor"></text><text x="446" y="27" font-size="16" text-anchor="start" font-weight="700" fill="#D64545">✗</text><text x="10" y="72" font-size="13.5" text-anchor="start" font-weight="700" fill="currentColor">Pauli: 2 e⁻ per orbital,</text><text x="10" y="88" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">opposite spins</text><rect x="200" y="58" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="213" y="77" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑↓</text><text x="234" y="77" font-size="16" text-anchor="start" font-weight="700" fill="#2E7D4F">✓</text><rect x="360" y="58" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="373" y="77" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">↑↑</text><text x="394" y="77" font-size="16" text-anchor="start" font-weight="700" fill="#D64545">✗</text><text x="10" y="122" font-size="13.5" text-anchor="start" font-weight="700" fill="currentColor">Aufbau: fill the lowest energy first: 1s → 2s → 2p → 3s …</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">12</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">An atom has the electron configuration <strong>1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹</strong></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Answer each part.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">a. Valence electrons: <input type="text" class="blank" value="{{q12_b0.val}}" onChange="{{q12_b0.onInput}}" onKeyDown="{{q12.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp; b. Atomic number: <input type="text" class="blank" value="{{q12_b1.val}}" onChange="{{q12_b1.onInput}}" onKeyDown="{{q12.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp; c. Total electrons: <input type="text" class="blank" value="{{q12_b2.val}}" onChange="{{q12_b2.onInput}}" onKeyDown="{{q12.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> &nbsp; d. Core electrons: <input type="text" class="blank" value="{{q12_b3.val}}" onChange="{{q12_b3.onInput}}" onKeyDown="{{q12.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q12.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q12.toggle}}">{{q12.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q12.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q12.okmsg}}</div></sc-if>
+          <sc-if value="{{q12.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q12.fb}}</div></sc-if>
+          <sc-if value="{{q12.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: a. 3 &nbsp; b. 31 &nbsp; c. 31 &nbsp; d. 28</strong></span>
+              <span>Valence: 4s² 4p¹ = 3. Total: 31, so it is gallium (atomic number 31). Core: 31 − 3 = 28.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">13</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many orbitals hold a pair of electrons in an atom with the electron configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Orbitals with a pair: <input type="text" class="blank" value="{{q13_b0.val}}" onChange="{{q13_b0.onInput}}" onKeyDown="{{q13.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q13.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q13.toggle}}">{{q13.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q13.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q13.okmsg}}</div></sc-if>
+          <sc-if value="{{q13.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q13.fb}}</div></sc-if>
+          <sc-if value="{{q13.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 10</strong></span>
+              <span>1s, 2s, 3s, 4s = 4 pairs. 2p⁶ and 3p⁶ = 3 pairs each. 4 + 3 + 3 = 10. The 3d¹ electron is unpaired.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">14</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">What is the last occupied orbital for zirconium?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Last orbital: <input type="text" class="blank wide" value="{{q14_b0.val}}" onChange="{{q14_b0.onInput}}" onKeyDown="{{q14.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q14.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q14.toggle}}">{{q14.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q14.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q14.okmsg}}</div></sc-if>
+          <sc-if value="{{q14.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q14.fb}}</div></sc-if>
+          <sc-if value="{{q14.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 4d (4d²)</strong></span>
+              <span>Zr: [Kr] 5s² 4d². The last electrons go into 4d.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">15</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Write the <strong>ground state</strong> electron configuration for each of these and identify the element. Type configurations like 1s2 2s2 2p6. The number after each letter is the superscript.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁹ 4p⁴</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q15a.val}}" onChange="{{q15a.onInput}}" onKeyDown="{{q15a.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q15a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q15a.toggle}}">{{q15a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q15a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q15a.okmsg}}</div></sc-if>
+          <sc-if value="{{q15a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15a.fb}}</div></sc-if>
+          <sc-if value="{{q15a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p³</strong></span>
+              <span>Count the electrons: 33. Fill 3d completely before 4p.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Element for part a:</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Element: <input type="text" class="blank wide" value="{{q15ae_b0.val}}" onChange="{{q15ae_b0.onInput}}" onKeyDown="{{q15ae.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q15ae.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q15ae.toggle}}">{{q15ae.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q15ae.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q15ae.okmsg}}</div></sc-if>
+          <sc-if value="{{q15ae.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15ae.fb}}</div></sc-if>
+          <sc-if value="{{q15ae.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: As (arsenic)</strong></span>
+              <span>33 electrons: arsenic.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> 1s² 2s² 2p⁵ 3s² 3p⁶ 4s²</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q15b.val}}" onChange="{{q15b.onInput}}" onKeyDown="{{q15b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q15b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q15b.toggle}}">{{q15b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q15b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q15b.okmsg}}</div></sc-if>
+          <sc-if value="{{q15b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15b.fb}}</div></sc-if>
+          <sc-if value="{{q15b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹</strong></span>
+              <span>Count the electrons: 19. Fill 2p completely, then 3s, 3p, and the last one goes into 4s.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Element for part b:</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Element: <input type="text" class="blank wide" value="{{q15be_b0.val}}" onChange="{{q15be_b0.onInput}}" onKeyDown="{{q15be.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q15be.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q15be.toggle}}">{{q15be.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q15be.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q15be.okmsg}}</div></sc-if>
+          <sc-if value="{{q15be.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15be.fb}}</div></sc-if>
+          <sc-if value="{{q15be.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: K (potassium)</strong></span>
+              <span>19 electrons: potassium.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">16</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Calculate the wavelength for light with frequency 4.59 × 10¹⁴ MHz.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q16.val}}" onChange="{{q16.onInput}}" onKeyDown="{{q16.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{q16.exp}}" onChange="{{q16.onExp}}" onKeyDown="{{q16.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span><span class="unit">m</span>
+            <button type="button" class="btn" onClick="{{q16.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q16.toggle}}">{{q16.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q16.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q16.okmsg}}</div></sc-if>
+          <sc-if value="{{q16.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q16.fb}}</div></sc-if>
+          <sc-if value="{{q16.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 6.54 × 10⁻¹³ m</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">ν = 4.59 × 10¹⁴ MHz × <span class="fr"><span>10⁶ s⁻¹</span><span>1 MHz</span></span> = 4.59 × 10²⁰ s⁻¹</div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">λ = <span class="fr"><span>c</span><span>ν</span></span> = <span class="fr"><span>3.0 × 10⁸ m/s</span><span>4.59 × 10²⁰ s⁻¹</span></span> = <strong>6.54 × 10⁻¹³ m</strong></div><span>Calculator: 3 EE 8 ÷ 4.59 EE 20 =</span><div class="c13flow"><span class="c13box">4.59 × 10¹⁴ MHz</span><span class="c13op"><span>× 10⁶</span><span class="c13arr">→</span></span><span class="c13box">4.59 × 10²⁰ s⁻¹</span><span class="c13op"><span>λ = c ÷ ν</span><span class="c13arr">→</span></span><span class="c13box">λ in meters</span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">17</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Which of the following is <strong>false</strong>?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q17_o0.cls}}" onClick="{{q17_o0.pick}}">A) The 4d orbitals are in the fourth period of the periodic table.</button>
+            <button type="button" class="{{q17_o1.cls}}" onClick="{{q17_o1.pick}}">B) The 7s orbitals are in the seventh period of the periodic table.</button>
+            <button type="button" class="{{q17_o2.cls}}" onClick="{{q17_o2.pick}}">C) The 4f orbitals are in the sixth period of the periodic table.</button>
+            <button type="button" class="{{q17_o3.cls}}" onClick="{{q17_o3.pick}}">D) The 6s orbitals are spherical in shape.</button>
+            <button type="button" class="{{q17_o4.cls}}" onClick="{{q17_o4.pick}}">E) The 5p orbitals are “dumb-bell” shaped.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q17.check}}">Check</button><button type="button" class="btn2" onClick="{{q17.toggle}}">{{q17.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q17.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q17.okmsg}}</div></sc-if>
+          <sc-if value="{{q17.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q17.fb}}</div></sc-if>
+          <sc-if value="{{q17.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: A</strong></span>
+              <span>4d orbitals fill in the fifth period. d sublevels are always one less than the period.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">18</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Name the elements that match each electron configuration.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">a. 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ <input type="text" class="blank wide" value="{{q18_b0.val}}" onChange="{{q18_b0.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><br>b. 1s² 2s² 2p³ <input type="text" class="blank wide" value="{{q18_b1.val}}" onChange="{{q18_b1.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><br>c. 1s² 2s² 2p¹ <input type="text" class="blank wide" value="{{q18_b2.val}}" onChange="{{q18_b2.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><br>d. 1s² 2s¹ <input type="text" class="blank wide" value="{{q18_b3.val}}" onChange="{{q18_b3.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><br>e. 1s² <input type="text" class="blank wide" value="{{q18_b4.val}}" onChange="{{q18_b4.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q18.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q18.toggle}}">{{q18.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q18.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q18.okmsg}}</div></sc-if>
+          <sc-if value="{{q18.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q18.fb}}</div></sc-if>
+          <sc-if value="{{q18.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: a. potassium &nbsp; b. nitrogen &nbsp; c. boron &nbsp; d. lithium &nbsp; e. helium</strong></span>
+              <span>Add the superscripts to get the atomic number.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">19</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Which of these would you expect to have the <strong>lowest 2nd ionization energy</strong>? (The 2nd ionization energy is the energy needed to remove the 2nd electron from the atom.)</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q19_o0.cls}}" onClick="{{q19_o0.pick}}">a) 1s² 2s² 2p⁶</button>
+            <button type="button" class="{{q19_o1.cls}}" onClick="{{q19_o1.pick}}">b) 1s² 2s² 2p⁶ 3s¹</button>
+            <button type="button" class="{{q19_o2.cls}}" onClick="{{q19_o2.pick}}">c) 1s² 2s² 2p⁶ 3s²</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q19.check}}">Check</button><button type="button" class="btn2" onClick="{{q19.toggle}}">{{q19.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q19.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q19.okmsg}}</div></sc-if>
+          <sc-if value="{{q19.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q19.fb}}</div></sc-if>
+          <sc-if value="{{q19.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: c</strong></span>
+              <span>In c, both the 1st and 2nd electrons removed are 3s valence electrons. Removing valence electrons takes less energy than removing inner electrons.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Periodic Trends</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">20</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> In general, how do the atomic radius and ionic radius change <strong>down</strong> any family?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q20a_o0.cls}}" onClick="{{q20a_o0.pick}}">Increases</button>
+            <button type="button" class="{{q20a_o1.cls}}" onClick="{{q20a_o1.pick}}">Decreases</button>
+            <button type="button" class="{{q20a_o2.cls}}" onClick="{{q20a_o2.pick}}">Stays the same</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q20a.check}}">Check</button><button type="button" class="btn2" onClick="{{q20a.toggle}}">{{q20a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q20a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q20a.okmsg}}</div></sc-if>
+          <sc-if value="{{q20a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q20a.fb}}</div></sc-if>
+          <sc-if value="{{q20a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Increases</strong></span>
+              <span>More energy levels are added going down, and the added energy levels are larger.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> How does the atomic radius change <strong>across</strong> any period?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q20b_o0.cls}}" onClick="{{q20b_o0.pick}}">Increases</button>
+            <button type="button" class="{{q20b_o1.cls}}" onClick="{{q20b_o1.pick}}">Decreases</button>
+            <button type="button" class="{{q20b_o2.cls}}" onClick="{{q20b_o2.pick}}">Stays the same</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q20b.check}}">Check</button><button type="button" class="btn2" onClick="{{q20b.toggle}}">{{q20b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q20b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q20b.okmsg}}</div></sc-if>
+          <sc-if value="{{q20b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q20b.fb}}</div></sc-if>
+          <sc-if value="{{q20b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Decreases</strong></span>
+              <span>More nuclear pull on valence electrons being added to the same energy level pulls them closer to the nucleus.</span><svg viewBox="0 0 540 240" role="img" aria-label="Periodic trends: atomic radius increases down and to the left; ionization energy increases up and to the right." style="display: block; width: 100%; max-width: 540px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="60" y="40" width="300" height="170" fill="none" stroke="currentColor" stroke-width="2"/><line x1="110" y1="40" x2="110" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="160" y1="40" x2="160" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="210" y1="40" x2="210" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="260" y1="40" x2="260" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="310" y1="40" x2="310" y2="210" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="60" y1="82.5" x2="360" y2="82.5" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="60" y1="125.0" x2="360" y2="125.0" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="60" y1="167.5" x2="360" y2="167.5" stroke="currentColor" stroke-width="0.5" opacity="0.4"/><line x1="350" y1="200" x2="70" y2="200" stroke="#3B6FD6" stroke-width="2.5" marker-end="url(#c13a6)"/><line x1="40" y1="50" x2="40" y2="200" stroke="#3B6FD6" stroke-width="2.5" marker-end="url(#c13a6)"/><line x1="70" y1="50" x2="350" y2="50" stroke="#D64545" stroke-width="2.5" marker-end="url(#c13a6)"/><line x1="372" y1="200" x2="372" y2="50" stroke="#D64545" stroke-width="2.5" marker-end="url(#c13a6)"/><text x="210" y="230" font-size="13.5" text-anchor="middle" font-weight="700" fill="#3B6FD6">Atomic radius gets bigger ↙ (down and to the left)</text><text x="210" y="28" font-size="13.5" text-anchor="middle" font-weight="700" fill="#D64545">Ionization energy gets bigger ↗ (up and to the right)</text><text x="400" y="110" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">More shells →</text><text x="400" y="126" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">bigger atom, easier</text><text x="400" y="142" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">to remove e⁻.</text><text x="400" y="168" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">More protons across →</text><text x="400" y="184" font-size="12.5" text-anchor="start" font-weight="400" fill="currentColor">pulled in tighter.</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">21</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> In general, what is the trend for ionization energy (IE) <strong>down</strong> any family?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q21a_o0.cls}}" onClick="{{q21a_o0.pick}}">Increases</button>
+            <button type="button" class="{{q21a_o1.cls}}" onClick="{{q21a_o1.pick}}">Decreases</button>
+            <button type="button" class="{{q21a_o2.cls}}" onClick="{{q21a_o2.pick}}">Stays the same</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q21a.check}}">Check</button><button type="button" class="btn2" onClick="{{q21a.toggle}}">{{q21a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q21a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q21a.okmsg}}</div></sc-if>
+          <sc-if value="{{q21a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q21a.fb}}</div></sc-if>
+          <sc-if value="{{q21a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Decreases</strong></span>
+              <span>The radius gets larger, so the valence electrons are held more weakly and take less energy to remove.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> What is the trend for ionization energy <strong>across</strong> any period?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q21b_o0.cls}}" onClick="{{q21b_o0.pick}}">Increases</button>
+            <button type="button" class="{{q21b_o1.cls}}" onClick="{{q21b_o1.pick}}">Decreases</button>
+            <button type="button" class="{{q21b_o2.cls}}" onClick="{{q21b_o2.pick}}">Stays the same</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q21b.check}}">Check</button><button type="button" class="btn2" onClick="{{q21b.toggle}}">{{q21b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q21b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q21b.okmsg}}</div></sc-if>
+          <sc-if value="{{q21b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q21b.fb}}</div></sc-if>
+          <sc-if value="{{q21b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Increases</strong></span>
+              <span>The radius gets smaller from more nuclear pull, so it takes more energy to remove an electron.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">22</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Place these in order of <strong>increasing atomic radius</strong>: Ne, O²⁻, N³⁻, F⁻. Type the symbols in order, separated by commas or <.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q22a.val}}" onChange="{{q22a.onInput}}" onKeyDown="{{q22a.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q22a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q22a.toggle}}">{{q22a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22a.okmsg}}</div></sc-if>
+          <sc-if value="{{q22a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22a.fb}}</div></sc-if>
+          <sc-if value="{{q22a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Ne &lt; F⁻ &lt; O²⁻ &lt; N³⁻</strong></span>
+              <span>All four have 10 electrons. The more protons, the harder the nucleus pulls, and the smaller the particle. Ne has 10 protons; N³⁻ has only 7.</span><svg viewBox="0 0 450 160" role="img" aria-label="Isoelectronic ions: Ne, F⁻, O²⁻, N³⁻ get bigger as the number of protons drops." style="display: block; width: 100%; max-width: 450px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="60" cy="70" r="26" fill="#3B6FD6" opacity="0.25" stroke="currentColor"/><text x="60" y="75" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">Ne</text><text x="60" y="130" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">10 protons</text><circle cx="170" cy="70" r="30" fill="#3B6FD6" opacity="0.25" stroke="currentColor"/><text x="170" y="75" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">F⁻</text><text x="170" y="130" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">9 protons</text><circle cx="280" cy="70" r="35" fill="#3B6FD6" opacity="0.25" stroke="currentColor"/><text x="280" y="75" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">O²⁻</text><text x="280" y="130" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">8 protons</text><circle cx="390" cy="70" r="41" fill="#3B6FD6" opacity="0.25" stroke="currentColor"/><text x="390" y="75" font-size="15" text-anchor="middle" font-weight="700" fill="currentColor">N³⁻</text><text x="390" y="130" font-size="12" text-anchor="middle" font-weight="400" fill="currentColor">7 protons</text><text x="225" y="152" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">All have 10 electrons. Fewer protons → weaker pull → bigger ion.</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Place these in order of <strong>increasing ionization energy</strong>: Cs, Sr, Ba. Type the symbols in order, separated by commas or <.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q22b.val}}" onChange="{{q22b.onInput}}" onKeyDown="{{q22b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q22b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q22b.toggle}}">{{q22b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22b.okmsg}}</div></sc-if>
+          <sc-if value="{{q22b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22b.fb}}</div></sc-if>
+          <sc-if value="{{q22b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Cs &lt; Ba &lt; Sr</strong></span>
+              <span>Cs and Ba are in period 6; IE increases across, so Cs &lt; Ba. Sr is above Ba; IE increases going up, so Ba &lt; Sr.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">23</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Compare the elements B, Al, C and Si.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Which has the largest atomic radius?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q23a_o0.cls}}" onClick="{{q23a_o0.pick}}">B</button>
+            <button type="button" class="{{q23a_o1.cls}}" onClick="{{q23a_o1.pick}}">Al</button>
+            <button type="button" class="{{q23a_o2.cls}}" onClick="{{q23a_o2.pick}}">C</button>
+            <button type="button" class="{{q23a_o3.cls}}" onClick="{{q23a_o3.pick}}">Si</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q23a.check}}">Check</button><button type="button" class="btn2" onClick="{{q23a.toggle}}">{{q23a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q23a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q23a.okmsg}}</div></sc-if>
+          <sc-if value="{{q23a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q23a.fb}}</div></sc-if>
+          <sc-if value="{{q23a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Al</strong></span>
+              <span>Radius increases going down and decreases going across. Al is lowest and farthest left.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Place B, Al and C in order of <strong>increasing first ionization energy</strong>. Type the symbols in order, separated by commas or <.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans cfg" value="{{q23b.val}}" onChange="{{q23b.onInput}}" onKeyDown="{{q23b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q23b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q23b.toggle}}">{{q23b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q23b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q23b.okmsg}}</div></sc-if>
+          <sc-if value="{{q23b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q23b.fb}}</div></sc-if>
+          <sc-if value="{{q23b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Al &lt; B &lt; C</strong></span>
+              <span>Al is below B, so it has a lower IE. C is to the right of B, so it has a higher IE.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">24</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Which of the following statements is true?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q24_o0.cls}}" onClick="{{q24_o0.pick}}">a. The iodine 2p orbital is larger than the chlorine 2p orbital because iodine contains more electrons.</button>
+            <button type="button" class="{{q24_o1.cls}}" onClick="{{q24_o1.pick}}">b. The iodine 2p orbital is smaller than the chlorine 2p orbital because iodine’s nuclear charge pulls the electrons closer.</button>
+            <button type="button" class="{{q24_o2.cls}}" onClick="{{q24_o2.pick}}">c. The iodine 2p orbital and chlorine 2p orbital are the same size because both p orbitals only have 6 electrons.</button>
+            <button type="button" class="{{q24_o3.cls}}" onClick="{{q24_o3.pick}}">d. The iodine 2p orbital is larger than the chlorine 2p orbital because iodine has a lower ionization energy and therefore it is easier to remove electrons.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q24.check}}">Check</button><button type="button" class="btn2" onClick="{{q24.toggle}}">{{q24.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q24.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q24.okmsg}}</div></sc-if>
+          <sc-if value="{{q24.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q24.fb}}</div></sc-if>
+          <sc-if value="{{q24.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: b</strong></span>
+              <span>Both are 2p orbitals, but iodine has 53 protons and chlorine has 17. The larger nuclear charge pulls iodine’s 2p electrons closer.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">25</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Which has a smaller atomic radius, an atom of beryllium or an atom of barium? Choose the best answer.</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q25_o0.cls}}" onClick="{{q25_o0.pick}}">a. An atom of beryllium is smaller than an atom of barium because its valence electrons are in a higher energy level and farther from the nucleus.</button>
+            <button type="button" class="{{q25_o1.cls}}" onClick="{{q25_o1.pick}}">b. An atom of beryllium is smaller than an atom of barium because its valence electrons are in a lower energy level and closer to the nucleus.</button>
+            <button type="button" class="{{q25_o2.cls}}" onClick="{{q25_o2.pick}}">c. An atom of beryllium because it has a lower ionization energy and will more easily lose electrons.</button>
+            <button type="button" class="{{q25_o3.cls}}" onClick="{{q25_o3.pick}}">d. An atom of barium is smaller than an atom of beryllium because its valence electrons are in a lower energy level and closer to the nucleus.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q25.check}}">Check</button><button type="button" class="btn2" onClick="{{q25.toggle}}">{{q25.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q25.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q25.okmsg}}</div></sc-if>
+          <sc-if value="{{q25.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q25.fb}}</div></sc-if>
+          <sc-if value="{{q25.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: b</strong></span>
+              <span>Be’s valence electrons are in energy level 2; Ba’s are in energy level 6.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Atomic Models & Spectra</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">26</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Discuss the differences between Bohr’s model of the atom and Schrödinger’s model of the atom.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q26.toggle}}">{{q26.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q26.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span>Bohr’s model places the electron in an orbit, like the planets orbit the sun. Schrödinger’s model places the electron in orbitals, which are 3D regions in space where the electron is most likely to be found.</span><span><strong>Check yours:</strong> Did you say orbit (a path) vs. orbital (a region of probability)?</span><svg viewBox="0 0 520 212" role="img" aria-label="Bohr model with fixed orbits compared with Schrödinger model with an electron cloud." style="display: block; width: 100%; max-width: 520px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="100" cy="90" r="25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="90" r="45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="90" r="65" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="90" r="8" fill="#D64545"/><circle cx="145" cy="90" r="5" fill="#3B6FD6"/><circle cx="100" cy="25" r="5" fill="#3B6FD6"/><text x="100" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Bohr:</text><text x="100" y="198" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">electrons in fixed orbits</text><circle cx="372.1" cy="117.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="363.7" cy="85.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="366.8" cy="86.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.0" cy="88.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.4" cy="99.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="273.3" cy="108.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="391.9" cy="53.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.7" cy="95.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="353.7" cy="71.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.5" cy="63.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="347.9" cy="49.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="353.4" cy="79.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="351.3" cy="145.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="358.5" cy="92.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="363.3" cy="56.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="398.8" cy="74.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="361.9" cy="96.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="398.4" cy="77.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="379.6" cy="80.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.9" cy="99.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="407.9" cy="81.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="364.8" cy="105.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="349.0" cy="89.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="354.2" cy="80.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="337.7" cy="71.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="393.2" cy="78.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="397.7" cy="54.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.3" cy="92.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="410.6" cy="41.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="357.0" cy="84.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="366.9" cy="76.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="320.8" cy="65.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="358.2" cy="142.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="392.8" cy="88.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="378.2" cy="95.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="387.1" cy="113.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.0" cy="96.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="428.2" cy="106.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="335.5" cy="59.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="363.5" cy="101.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="395.9" cy="66.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="374.3" cy="90.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="356.8" cy="123.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="388.5" cy="93.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="381.2" cy="122.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="382.5" cy="108.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="386.9" cy="94.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="388.6" cy="85.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="389.1" cy="75.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="347.0" cy="87.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="350.4" cy="65.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="354.2" cy="75.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="399.6" cy="78.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.7" cy="88.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="372.0" cy="116.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="292.1" cy="79.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="340.4" cy="80.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.0" cy="88.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="401.4" cy="94.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="396.2" cy="100.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="339.2" cy="58.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="364.3" cy="97.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.9" cy="89.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="375.9" cy="92.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="360.0" cy="70.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.0" cy="91.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.8" cy="83.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="360.1" cy="113.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="355.8" cy="105.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.7" cy="100.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="375.3" cy="52.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.4" cy="83.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="366.6" cy="98.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.8" cy="143.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="386.3" cy="129.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="384.7" cy="101.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="357.5" cy="115.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="324.5" cy="108.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="378.1" cy="79.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="356.1" cy="70.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="385.3" cy="76.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="374.7" cy="94.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="350.6" cy="86.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="396.7" cy="46.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.9" cy="98.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="336.4" cy="48.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.1" cy="81.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="366.6" cy="102.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.0" cy="86.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="346.2" cy="103.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="320.2" cy="117.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="390.2" cy="120.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="427.9" cy="91.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="391.5" cy="88.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="310.1" cy="116.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.7" cy="110.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.4" cy="67.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="332.4" cy="85.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="367.2" cy="101.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="386.5" cy="97.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.3" cy="83.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="421.1" cy="104.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="389.4" cy="76.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="420.8" cy="51.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.5" cy="87.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.9" cy="87.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="376.4" cy="102.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="328.4" cy="83.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="337.2" cy="109.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="361.6" cy="103.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.7" cy="112.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="375.3" cy="64.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="362.8" cy="99.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="384.3" cy="58.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="378.3" cy="105.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="392.6" cy="28.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="388.8" cy="52.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.3" cy="88.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.0" cy="91.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="346.8" cy="86.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="324.7" cy="113.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="378.8" cy="90.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="380.2" cy="93.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="380.1" cy="94.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="377.7" cy="88.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.9" cy="89.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.6" cy="100.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="354.5" cy="69.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.3" cy="83.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="362.9" cy="103.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="401.9" cy="121.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="358.1" cy="101.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="381.0" cy="96.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="349.3" cy="74.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="378.0" cy="51.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="343.6" cy="64.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="347.8" cy="100.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="362.6" cy="65.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.9" cy="95.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.0" cy="121.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="366.2" cy="89.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="360.3" cy="94.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="324.2" cy="113.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="336.0" cy="124.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="374.8" cy="86.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="347.9" cy="95.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="382.2" cy="102.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="401.0" cy="63.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="376.4" cy="66.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="331.0" cy="73.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="372.0" cy="91.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.0" cy="91.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.9" cy="77.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="372.9" cy="92.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="372.1" cy="88.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="373.2" cy="85.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="388.1" cy="107.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="389.2" cy="58.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="415.1" cy="76.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="394.9" cy="95.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="375.2" cy="42.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="372.6" cy="92.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.9" cy="80.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.1" cy="93.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="360.3" cy="85.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="378.4" cy="107.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.0" cy="127.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="343.7" cy="110.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="355.1" cy="106.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="355.3" cy="98.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="439.9" cy="130.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.9" cy="90.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.6" cy="65.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.5" cy="51.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="354.2" cy="59.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="367.7" cy="87.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="376.4" cy="85.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.9" cy="79.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="397.9" cy="73.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.3" cy="86.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.9" cy="92.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="352.9" cy="79.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.0" cy="94.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="413.8" cy="76.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="367.6" cy="98.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="388.0" cy="66.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.0" cy="88.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="390.7" cy="93.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="356.5" cy="91.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="362.1" cy="99.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.9" cy="92.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="386.5" cy="89.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="342.8" cy="93.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="380.0" cy="73.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="384.0" cy="61.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="367.8" cy="78.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="394.5" cy="59.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="397.7" cy="82.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="367.3" cy="90.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.6" cy="68.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="344.3" cy="39.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.8" cy="105.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.4" cy="91.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="364.6" cy="71.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="381.7" cy="75.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="379.0" cy="79.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="353.3" cy="129.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="389.3" cy="101.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="380.5" cy="96.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="356.6" cy="106.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.6" cy="89.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.4" cy="92.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="351.1" cy="98.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.4" cy="89.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="398.0" cy="81.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="387.4" cy="106.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.8" cy="97.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="379.6" cy="81.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="419.2" cy="58.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="341.3" cy="119.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.2" cy="88.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="358.7" cy="67.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.4" cy="83.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.6" cy="67.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="386.8" cy="85.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="394.9" cy="111.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="341.4" cy="91.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="353.4" cy="55.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="353.6" cy="82.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="343.2" cy="61.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="384.5" cy="120.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="390.0" cy="109.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="385.4" cy="82.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="366.1" cy="69.5" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="336.6" cy="66.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="355.9" cy="93.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.1" cy="94.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="367.8" cy="80.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="371.3" cy="42.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="361.7" cy="100.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.5" cy="135.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="409.3" cy="100.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="369.1" cy="90.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="338.8" cy="130.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="354.7" cy="116.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="372.9" cy="68.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.0" cy="96.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.5" cy="101.9" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="402.1" cy="113.2" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="365.2" cy="56.4" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="374.6" cy="100.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="368.8" cy="61.1" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.1" cy="89.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="394.3" cy="122.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="359.8" cy="97.6" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="338.7" cy="75.7" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370.0" cy="90.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="421.4" cy="99.8" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="388.6" cy="36.3" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="335.6" cy="121.0" r="1.6" fill="#3B6FD6" opacity="0.7"/><circle cx="370" cy="90" r="6" fill="#D64545"/><text x="370" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Schrödinger:</text><text x="370" y="198" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">orbitals are clouds where an electron is likely</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">27</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Below is an atomic emission spectrum for known element A and an unknown sample.<div style="display: flex; align-items: center; gap: 14px; margin-top: 10px"><span style="width: 90px; font-size: 16px">Element A</span><svg viewBox="0 0 260 52" style="width: 260px; height: 52px; max-width: 70vw" aria-label="Element A emission spectrum"><rect x="20" y="4" width="220" height="44" fill="none" stroke="#2E5C8A" stroke-width="2.5"/><line x1="49.7" y1="6" x2="49.7" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="53.2" y1="6" x2="53.2" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="103.2" y1="6" x2="103.2" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="157.9" y1="6" x2="157.9" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="167.4" y1="6" x2="167.4" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="212.7" y1="6" x2="212.7" y2="46" stroke="currentColor" stroke-width="2.2"/></svg></div><div style="display: flex; align-items: center; gap: 14px; margin-top: 10px"><span style="width: 90px; font-size: 16px">Unknown</span><svg viewBox="0 0 260 52" style="width: 260px; height: 52px; max-width: 70vw" aria-label="Unknown emission spectrum"><rect x="20" y="4" width="220" height="44" fill="none" stroke="#2E5C8A" stroke-width="2.5"/><line x1="41.3" y1="6" x2="41.3" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="53.2" y1="6" x2="53.2" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="134.2" y1="6" x2="134.2" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="159.0" y1="6" x2="159.0" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="178.2" y1="6" x2="178.2" y2="46" stroke="currentColor" stroke-width="2.2"/><line x1="194.9" y1="6" x2="194.9" y2="46" stroke="currentColor" stroke-width="2.2"/></svg></div></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Is it likely that the unknown sample contains element A?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q27_o0.cls}}" onClick="{{q27_o0.pick}}">Yes</button>
+            <button type="button" class="{{q27_o1.cls}}" onClick="{{q27_o1.pick}}">No</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q27.check}}">Check</button><button type="button" class="btn2" onClick="{{q27.toggle}}">{{q27.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q27.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q27.okmsg}}</div></sc-if>
+          <sc-if value="{{q27.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q27.fb}}</div></sc-if>
+          <sc-if value="{{q27.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: No</strong></span>
+              <span>Some of the lines of A line up with the unknown, but not all do. All of the spectral lines of A would have to be in the unknown, and they are not.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
+        <a href="test-reviews.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all test reviews</a>
+        <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
+      </div>
+  </div>
+
+  <div class="score" role="status" aria-live="polite">Score <strong>{{scoreRight}} / {{scoreTotal}}</strong></div>
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11000}}'>
+const QS = {
+ "q1": {
+  "id": "q1",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     18
+    ],
+    "traps": [
+     [
+      8,
+      "Not 8. That is a full octet of valence electrons. The whole third energy level has 3s, 3p and 3d sublevels."
+     ]
+    ],
+    "nomsg": "Add up 3s (2) + 3p (6) + 3d (10)."
+   },
+   {
+    "acc": [
+     9
+    ],
+    "traps": [
+     [
+      3,
+      "Count every orbital, not the sublevels: 3s has 1, 3p has 3, 3d has 5."
+     ],
+     [
+      18,
+      "That is electrons. Each orbital holds 2 electrons."
+     ]
+    ],
+    "nomsg": "Count the orbitals: 3s (1) + 3p (3) + 3d (5)."
+   }
+  ],
+  "hasHow": true
+ },
+ "q2": {
+  "id": "q2",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     4
+    ],
+    "nomsg": "Energy level n has n sublevels."
+   },
+   {
+    "type": "set",
+    "acc": "spdf",
+    "wide": true,
+    "nomsg": "Name all four sublevels, like s, p, d, f."
+   },
+   {
+    "acc": [
+     16
+    ],
+    "traps": [
+     [
+      4,
+      "That is the number of sublevels. Count the orbitals: s (1) + p (3) + d (5) + f (7)."
+     ]
+    ],
+    "nomsg": "Count the orbitals: s (1) + p (3) + d (5) + f (7)."
+   },
+   {
+    "acc": [
+     32
+    ],
+    "traps": [
+     [
+      18,
+      "That is the third energy level. The fourth adds an f sublevel."
+     ]
+    ],
+    "nomsg": "Each orbital holds 2 electrons."
+   }
+  ],
+  "hasHow": true
+ },
+ "q3": {
+  "id": "q3",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q4a": {
+  "id": "q4a",
+  "kind": "cfg",
+  "ans": [
+   "1s2 2s2 2p5"
+  ],
+  "e": 9,
+  "who": "F",
+  "core": false,
+  "traps": [],
+  "hasHow": true
+ },
+ "q4b": {
+  "id": "q4b",
+  "kind": "cfg",
+  "ans": [
+   "1s2 2s2 2p6 3s2"
+  ],
+  "e": 12,
+  "who": "Mg",
+  "core": false,
+  "traps": [],
+  "hasHow": true
+ },
+ "q4c": {
+  "id": "q4c",
+  "kind": "cfg",
+  "ans": [
+   "1s2 2s2 2p6"
+  ],
+  "e": 10,
+  "who": "Mg²⁺",
+  "core": false,
+  "traps": [
+   [
+    "1s2 2s2 2p6 3s2",
+    "That is a neutral Mg atom. Magnesium forms Mg²⁺, so remove its 2 valence electrons."
+   ],
+   [
+    "1s2 2s2 2p6 3s2 3p2",
+    "Metals lose electrons to form ions. Mg²⁺ has 2 fewer electrons than Mg, not 2 more."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q5a": {
+  "id": "q5a",
+  "kind": "cfg",
+  "ans": [
+   "[Ar] 4s2"
+  ],
+  "e": 20,
+  "who": "Ca",
+  "core": true,
+  "traps": [],
+  "hasHow": true
+ },
+ "q5b": {
+  "id": "q5b",
+  "kind": "cfg",
+  "ans": [
+   "[Xe] 6s2 4f14 5d4"
+  ],
+  "e": 74,
+  "who": "W",
+  "core": true,
+  "traps": [
+   [
+    "[Xe] 4f14 5d4 6s2",
+    "Right electrons, but write them in filling order: 6s comes before 4f."
+   ],
+   [
+    "[Xe] 6s2 5d4",
+    "Don’t forget the 4f sublevel. It fills after 6s and before 5d."
+   ],
+   [
+    "[Xe] 6s1 4f14 5d5",
+    "Use the filling order for every element: 6s² 4f¹⁴ 5d⁴."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q5c": {
+  "id": "q5c",
+  "kind": "cfg",
+  "ans": [
+   "[Ne] 3s2 3p6",
+   "[Ar]"
+  ],
+  "e": 18,
+  "who": "S²⁻",
+  "core": true,
+  "traps": [
+   [
+    "[Ne] 3s2 3p4",
+    "That is a neutral S atom. Sulfide is S²⁻, so add 2 electrons."
+   ],
+   [
+    "[Ne] 3s2 3p2",
+    "Nonmetals gain electrons to form ions. S²⁻ has 2 more electrons than S."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q6a": {
+  "id": "q6a",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q6b": {
+  "id": "q6b",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q6c": {
+  "id": "q6c",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q7": {
+  "id": "q7",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "iron",
+     "fe"
+    ],
+    "wide": true,
+    "nomsg": "Count the electrons: 18 (Ar) + 2 + 6 = 26."
+   },
+   {
+    "acc": [
+     2
+    ],
+    "traps": [
+     [
+      8,
+      "Only s and p electrons in the highest energy level are valence electrons. d electrons never count."
+     ],
+     [
+      6,
+      "Only s and p electrons in the highest energy level are valence electrons. d electrons never count."
+     ]
+    ],
+    "nomsg": "Valence electrons are the s and p electrons in the highest energy level."
+   }
+  ],
+  "hasHow": true
+ },
+ "q8a": {
+  "id": "q8a",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "set",
+    "acc": "sp",
+    "wide": true,
+    "nomsg": "Energy level n has n sublevels, so n = 2 has 2."
+   },
+   {
+    "type": "set",
+    "acc": "spdfgh",
+    "wide": true,
+    "traps": [
+     [
+      "spdf",
+      "Energy level n has n sublevels, so n = 6 has 6: after f come g and h."
+     ]
+    ],
+    "nomsg": "Energy level n has n sublevels, so n = 6 has 6."
+   }
+  ],
+  "hasHow": true
+ },
+ "q8b": {
+  "id": "q8b",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     25
+    ],
+    "traps": [
+     [
+      16,
+      "That is level 4. Level 5 adds a g sublevel (9 orbitals)."
+     ],
+     [
+      5,
+      "That is the number of sublevels."
+     ]
+    ],
+    "nomsg": "Energy level n has n² orbitals."
+   },
+   {
+    "acc": [
+     16
+    ],
+    "traps": [
+     [
+      4,
+      "That is the number of sublevels."
+     ]
+    ],
+    "nomsg": "Energy level n has n² orbitals."
+   }
+  ],
+  "hasHow": true
+ },
+ "q8c": {
+  "id": "q8c",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     32
+    ],
+    "traps": [
+     [
+      16,
+      "That is orbitals. Each orbital holds 2 electrons."
+     ]
+    ],
+    "nomsg": "Energy level n holds 2n² electrons."
+   },
+   {
+    "acc": [
+     72
+    ],
+    "traps": [
+     [
+      36,
+      "That is orbitals. Each orbital holds 2 electrons."
+     ]
+    ],
+    "nomsg": "Energy level n holds 2n² electrons."
+   }
+  ],
+  "hasHow": true
+ },
+ "q8d": {
+  "id": "q8d",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     18
+    ],
+    "traps": [
+     [
+      8,
+      "Don’t forget 3d: 3s² 3p⁶ 3d¹⁰ are all in the third energy level."
+     ]
+    ],
+    "nomsg": "Add everything with a 3 in front: 3s, 3p and 3d."
+   },
+   {
+    "acc": [
+     7
+    ],
+    "traps": [
+     [
+      17,
+      "3d is in the third energy level, not the fourth. Count only 4s and 4p."
+     ]
+    ],
+    "nomsg": "Add everything with a 4 in front: 4s and 4p."
+   }
+  ],
+  "hasHow": true
+ },
+ "q9": {
+  "id": "q9",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     5
+    ],
+    "traps": [
+     [
+      7,
+      "That is all of Mn’s 4s and 3d electrons. Draw the 3d orbitals: 5 electrons in 5 orbitals, one in each."
+     ],
+     [
+      2,
+      "The 4s electrons are paired. Look at the 3d orbitals."
+     ]
+    ],
+    "nomsg": "Draw Mn’s 3d orbitals: 3d⁵."
+   },
+   {
+    "acc": [
+     3
+    ],
+    "traps": [
+     [
+      5,
+      "That is N’s valence electrons. The 2s pair is paired; count the 2p electrons."
+     ],
+     [
+      1,
+      "Hund’s rule: put one electron in each 2p orbital before pairing."
+     ]
+    ],
+    "nomsg": "Draw N’s 2p orbitals: 2p³."
+   }
+  ],
+  "hasHow": true
+ },
+ "q10a": {
+  "id": "q10a",
+  "kind": "num",
+  "hasExp": true,
+  "val": 731707317073170.8,
+  "sf": 2,
+  "sfmsg": "Right number! 410 nm has 2 sig figs (the zero isn’t significant), so round to 2.",
+  "traps": [
+   [
+    1.3666666666666667e-15,
+    "Frequency is c ÷ λ, not λ ÷ c."
+   ],
+   [
+    1.3666666666666666e-06,
+    "Frequency is c ÷ λ. Convert nm to m first."
+   ]
+  ],
+  "p10msg": "Your digits are right. Convert nm to m first: 410 nm × (10⁻⁹ m / 1 nm).",
+  "hasHow": true
+ },
+ "q10b": {
+  "id": "q10b",
+  "kind": "num",
+  "hasExp": true,
+  "val": 4.848292682926829e-19,
+  "alts": [
+   4.8e-19,
+   4.83698e-19
+  ],
+  "sf": 2,
+  "sfmsg": "Right number! 410 nm has 2 sig figs, so round to 2.",
+  "traps": [
+   [
+    9.055533333333334e-49,
+    "E = hν: multiply by the frequency."
+   ],
+   [
+    2.71666e-40,
+    "Use the frequency, not the wavelength: E = hν."
+   ],
+   [
+    1.1042971884593583e+48,
+    "E = hν: multiply h by the frequency."
+   ]
+  ],
+  "p10msg": "Your digits are right, but the power of 10 is off. Did you convert nm to m when finding the frequency?",
+  "hasHow": true
+ },
+ "q10c": {
+  "id": "q10c",
+  "kind": "mc",
+  "ans": 3,
+  "fb": [
+   "Red is the long-wavelength end, near 700 nm.",
+   "Yellow is in the middle of the spectrum.",
+   "Green is in the middle of the spectrum.",
+   ""
+  ],
+  "n": 4,
+  "hasHow": true
+ },
+ "q11": {
+  "id": "q11",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q12": {
+  "id": "q12",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     3
+    ],
+    "traps": [
+     [
+      13,
+      "d electrons are never valence electrons. Count only 4s and 4p."
+     ],
+     [
+      1,
+      "Valence electrons are all the s and p electrons in the highest energy level: 4s² 4p¹."
+     ]
+    ],
+    "nomsg": "Count the s and p electrons in energy level 4."
+   },
+   {
+    "acc": [
+     31
+    ],
+    "nomsg": "Add up all the superscripts."
+   },
+   {
+    "acc": [
+     31
+    ],
+    "nomsg": "A neutral atom has the same number of electrons as protons."
+   },
+   {
+    "acc": [
+     28
+    ],
+    "traps": [
+     [
+      18,
+      "Core electrons are every electron that isn’t a valence electron, including the 3d electrons: 31 − 3."
+     ]
+    ],
+    "nomsg": "Core electrons = total − valence."
+   }
+  ],
+  "hasHow": true
+ },
+ "q13": {
+  "id": "q13",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     10
+    ],
+    "traps": [
+     [
+      11,
+      "3d¹ has only 1 electron, so that orbital isn’t a pair."
+     ],
+     [
+      21,
+      "That is the total number of electrons. Count the filled orbitals."
+     ],
+     [
+      6,
+      "Count orbitals, not sublevels: 2p⁶ fills 3 orbitals, and so does 3p⁶."
+     ]
+    ],
+    "nomsg": "Count orbitals: s has 1, a full p has 3."
+   }
+  ],
+  "hasHow": true
+ },
+ "q14": {
+  "id": "q14",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "4d",
+     "4d2"
+    ],
+    "wide": true,
+    "traps": [
+     [
+      "5s",
+      "5s fills before 4d. Zirconium’s last electrons go into 4d."
+     ],
+     [
+      "5s2",
+      "5s fills before 4d. Zirconium’s last electrons go into 4d."
+     ],
+     [
+      "3d",
+      "Zirconium is in period 5, so its d electrons are 4d (one less than the period)."
+     ]
+    ],
+    "nomsg": "Find Zr on your periodic table. Which block and row is it in?"
+   }
+  ],
+  "hasHow": true
+ },
+ "q15a": {
+  "id": "q15a",
+  "kind": "cfg",
+  "ans": [
+   "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p3"
+  ],
+  "e": 33,
+  "who": "This atom",
+  "core": false,
+  "traps": [],
+  "hasHow": true
+ },
+ "q15ae": {
+  "id": "q15ae",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "as",
+     "arsenic"
+    ],
+    "wide": true,
+    "nomsg": "Count the electrons: 33."
+   }
+  ],
+  "hasHow": true
+ },
+ "q15b": {
+  "id": "q15b",
+  "kind": "cfg",
+  "ans": [
+   "1s2 2s2 2p6 3s2 3p6 4s1"
+  ],
+  "e": 19,
+  "who": "This atom",
+  "core": false,
+  "traps": [],
+  "hasHow": true
+ },
+ "q15be": {
+  "id": "q15be",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "k",
+     "potassium"
+    ],
+    "wide": true,
+    "nomsg": "Count the electrons: 19."
+   }
+  ],
+  "hasHow": true
+ },
+ "q16": {
+  "id": "q16",
+  "kind": "num",
+  "hasExp": true,
+  "val": 6.535947712418301e-13,
+  "sf": 3,
+  "traps": [
+   [
+    1530000000000.0,
+    "Wavelength is c ÷ ν, not ν ÷ c."
+   ],
+   [
+    1530000.0,
+    "Wavelength is c ÷ ν. Convert MHz to Hz first."
+   ]
+  ],
+  "p10msg": "Your digits are right. Convert MHz to Hz first: × (10⁶ Hz / 1 MHz).",
+  "hasHow": true
+ },
+ "q17": {
+  "id": "q17",
+  "kind": "mc",
+  "ans": 0,
+  "fb": [
+   "",
+   "That one is true. Look for the statement that is false.",
+   "That one is true: 4f fills in period 6. Look for the false one.",
+   "That one is true: all s orbitals are spheres.",
+   "That one is true: all p orbitals are dumbbells."
+  ],
+  "n": 5,
+  "hasHow": true
+ },
+ "q18": {
+  "id": "q18",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "potassium",
+     "k"
+    ],
+    "wide": true,
+    "nomsg": "a: count the electrons: 19."
+   },
+   {
+    "type": "word",
+    "acc": [
+     "nitrogen",
+     "n"
+    ],
+    "wide": true,
+    "nomsg": "b: count the electrons: 7."
+   },
+   {
+    "type": "word",
+    "acc": [
+     "boron",
+     "b"
+    ],
+    "wide": true,
+    "nomsg": "c: count the electrons: 5."
+   },
+   {
+    "type": "word",
+    "acc": [
+     "lithium",
+     "li"
+    ],
+    "wide": true,
+    "nomsg": "d: count the electrons: 3."
+   },
+   {
+    "type": "word",
+    "acc": [
+     "helium",
+     "he"
+    ],
+    "wide": true,
+    "nomsg": "e: count the electrons: 2."
+   }
+  ],
+  "hasHow": true
+ },
+ "q19": {
+  "id": "q19",
+  "kind": "mc",
+  "ans": 2,
+  "fb": [
+   "This is a noble gas. Both electrons would come from its full 2p sublevel, which takes a lot of energy.",
+   "The 1st electron removed is the 3s electron. The 2nd would come from the inner 2p sublevel, which takes a lot of energy.",
+   ""
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q20a": {
+  "id": "q20a",
+  "kind": "mc",
+  "ans": 0,
+  "fb": [
+   "",
+   "Going down, electrons are added to new, larger energy levels.",
+   "Going down, electrons are added to new, larger energy levels."
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q20b": {
+  "id": "q20b",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "Across a period, protons are added but the energy level stays the same.",
+   "",
+   "Across a period, protons are added but the energy level stays the same."
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q21a": {
+  "id": "q21a",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "Going down, the radius gets larger. Valence electrons farther away are easier to remove.",
+   "",
+   "Going down, the radius gets larger. Valence electrons farther away are easier to remove."
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q21b": {
+  "id": "q21b",
+  "kind": "mc",
+  "ans": 0,
+  "fb": [
+   "",
+   "Across a period, the radius gets smaller and the nucleus pulls harder.",
+   "Across a period, the radius gets smaller and the nucleus pulls harder."
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q22a": {
+  "id": "q22a",
+  "kind": "order",
+  "items": [
+   "ne",
+   "n",
+   "o",
+   "f"
+  ],
+  "ordans": [
+   "ne",
+   "f",
+   "o",
+   "n"
+  ],
+  "revmsg": "That is decreasing order. Start with the smallest.",
+  "nomsg": "All four have 10 electrons. Which one has the most protons pulling on them?",
+  "hasHow": true
+ },
+ "q22b": {
+  "id": "q22b",
+  "kind": "order",
+  "items": [
+   "cs",
+   "sr",
+   "ba"
+  ],
+  "ordans": [
+   "cs",
+   "ba",
+   "sr"
+  ],
+  "revmsg": "That is decreasing order. Start with the lowest.",
+  "nomsg": "IE increases across a period and going up a family. Find each element on your periodic table.",
+  "hasHow": true
+ },
+ "q23a": {
+  "id": "q23a",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "B is in period 2. Look for the element lower and farther left.",
+   "",
+   "C is in period 2, and farther right. Look lower and farther left.",
+   "Si is in period 3, but it is to the right of Al."
+  ],
+  "n": 4,
+  "hasHow": true
+ },
+ "q23b": {
+  "id": "q23b",
+  "kind": "order",
+  "items": [
+   "al",
+   "b",
+   "c"
+  ],
+  "ordans": [
+   "al",
+   "b",
+   "c"
+  ],
+  "revmsg": "That is decreasing order. Start with the lowest.",
+  "nomsg": "IE increases going up a family and across a period.",
+  "hasHow": true
+ },
+ "q24": {
+  "id": "q24",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "More electrons doesn’t make the same 2p orbital bigger. Think about what iodine’s many protons do.",
+   "",
+   "Same sublevel, but iodine has many more protons pulling on it.",
+   "Ionization energy is about valence electrons, not the inner 2p orbital."
+  ],
+  "n": 4,
+  "hasHow": true
+ },
+ "q25": {
+  "id": "q25",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "Right atom, wrong reason. Beryllium’s valence electrons are in energy level 2.",
+   "",
+   "Beryllium has the higher ionization energy, and that isn’t why it is smaller.",
+   "Barium is in period 6, so its valence electrons are in a higher energy level."
+  ],
+  "n": 4,
+  "hasHow": true
+ },
+ "q26": {
+  "id": "q26",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q27": {
+  "id": "q27",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "Look at every line of element A. Is each one in the unknown?",
+   ""
+  ],
+  "n": 2,
+  "hasHow": true
+ }
+};
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function pnum(raw) {
+  let s = String(raw || '').trim().toLowerCase();
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-').replace(/[\s,]/g, '');
+  s = s.replace(/(×|x|\*)10(\^|\*\*)?/g, 'e');
+  const m = s.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/);
+  return m ? m[0] : '';
+}
+function pval(raw, frac) {
+  let s = String(raw || '').trim().replace(/½/g, ' 1/2').replace(/[⁄∕]/g, '/').replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+  if (frac) {
+    let m = s.match(/^(\d+) (\d+)\/(\d+)$/);
+    if (m) return +m[1] + (+m[2]) / (+m[3]);
+    m = s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
+    if (m) return (+m[1]) / (+m[2]);
+  }
+  const t = pnum(s);
+  return t ? parseFloat(t) : NaN;
+}
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function gradeNum(q, raw) {
+  const t = pnum(raw);
+  if (!t) return String(raw || '').trim() ? 'Type a number.' : '';
+  const v = parseFloat(t);
+  if (close(v, q.val, 0.006) || (q.alts || []).some(a => close(v, a, 0.006))) {
+    if (q.sf && sigFigs(t) !== q.sf) return q.sfmsg || ('Right number! Now round it to ' + q.sf + ' sig figs.');
+    return 'ok';
+  }
+  const tr = (q.traps || []).find(x => close(v, x[0], 0.006));
+  if (tr) return tr[1];
+  if (close(-v, q.val, 0.03)) return q.signmsg || 'Right size, wrong sign. Is energy released (−) or absorbed (+)?';
+  if (close(v, q.val, 0.03)) return 'Very close! Check your rounding and the values you used. The answer has ' + q.sf + ' sig figs.';
+  if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return q.p10msg || 'Your digits are right, but the decimal point is off. Check your unit conversions.'; }
+  return q.nomsg || 'Not yet. Check your setup and try again, or tap Show work.';
+}
+function gradeBlanks(q, vals) {
+  const v = q.blanks.map((b, k) => pval(vals[k], b.frac));
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  if (v.some(x => isNaN(x))) return 'Type a number in each blank.';
+  for (const c of (q.combos || [])) {
+    if (c[0].every((x, k) => x === null || close(v[k], x, 0.001))) return c[1];
+  }
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    if (b.acc.some(a => close(v[k], a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v[k], x[0], 0.001));
+    if (tr) return tr[1];
+    if (b.signmsg && b.acc.some(a => close(-v[k], a, 0.001))) return b.signmsg;
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  return 'ok';
+}
+function gradeMulti(q, sel) {
+  const bad = sel.filter(k => q.ans.indexOf(k) < 0);
+  if (bad.length) return q.fb[bad[0]] || 'One of your choices is not endothermic.';
+  if (sel.length < q.ans.length) return q.missmsg || 'You found some, but not all.';
+  return 'ok';
+}
+
+const CORE = { he: 2, ne: 10, ar: 18, kr: 36, xe: 54, rn: 86 };
+const CAP = { s: 2, p: 6, d: 10, f: 14 };
+function normCfg(raw) {
+  return String(raw || '').toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => SUP[c]).replace(/[\s^,.;]/g, '');
+}
+function parseCfg(raw) {
+  let s = normCfg(raw);
+  if (!s) return null;
+  let core = '';
+  const m = s.match(/^\[(he|ne|ar|kr|xe|rn)\]/);
+  if (m) { core = m[1]; s = s.slice(m[0].length); }
+  const out = [];
+  function go(i) {
+    if (i === s.length) return true;
+    const n = s[i], l = s[i + 1];
+    if (!/[1-7]/.test(n || '') || !/[spdf]/.test(l || '')) return false;
+    for (const len of [1, 2]) {
+      const t = s.slice(i + 2, i + 2 + len);
+      if (t.length < len || !/^\d+$/.test(t) || (len === 2 && t[0] === '0')) continue;
+      out.push([+n, l, +t]);
+      if (go(i + 2 + len)) return true;
+      out.pop();
+    }
+    return false;
+  }
+  if (!go(0)) return null;
+  return { core, subs: out.slice() };
+}
+function cfgKey(p) { return (p.core ? '[' + p.core + ']' : '') + p.subs.map(x => x.join('')).join(''); }
+function gradeCfg(q, raw) {
+  if (!String(raw || '').trim()) return '';
+  const p = parseCfg(raw);
+  if (!p) return 'Write it like 1s2 2s2 2p6, with the number of electrons after each letter.';
+  const key = cfgKey(p);
+  const answers = q.ans.map(a => parseCfg(a));
+  if (answers.some(a => a && cfgKey(a) === key)) return 'ok';
+  const tr = (q.traps || []).find(t => { const tp = parseCfg(t[0]); return tp && cfgKey(tp) === key; });
+  if (tr) return tr[1];
+  if (q.core && !p.core) return 'Use the noble gas abbreviation: start with the noble gas from the row before, in brackets.';
+  if (!q.core && p.core) return 'Write the complete configuration, without a noble gas in brackets.';
+  if (q.core && !answers.some(a => a.core === p.core)) return 'Use the noble gas from the row before the element: [' + answers[0].core.charAt(0).toUpperCase() + answers[0].core.slice(1) + '].';
+  const over = p.subs.find(x => x[2] > CAP[x[1]]);
+  if (over) return (over[1] === 's' || over[1] === 'f' ? 'An ' : 'A ') + over[1] + ' sublevel holds at most ' + CAP[over[1]] + ' electrons.';
+  const total = (CORE[p.core] || 0) + p.subs.reduce((a, x) => a + x[2], 0);
+  if (total !== q.e) return 'You have ' + total + ' electrons. ' + q.who + ' has ' + q.e + '.';
+  const sortK = (pp) => pp.subs.map(x => x.join('')).sort().join('|');
+  if (answers.some(a => a.core === p.core && sortK(a) === sortK(p))) return 'Right electrons, but write the sublevels in filling order. Follow your periodic table.';
+  return 'Check the filling order on your periodic table. Fill each sublevel before moving to the next.';
+}
+function gradeOrder(q, raw) {
+  const s = String(raw || '').toLowerCase();
+  if (!s.trim()) return '';
+  const items = q.items.slice().sort((a, b) => b.length - a.length);
+  const re = new RegExp(items.join('|'), 'g');
+  const got = s.match(re) || [];
+  if (got.length !== q.items.length || q.items.some(x => got.indexOf(x) < 0)) return 'List all ' + q.items.length + ' of them, each one once.';
+  if (got.join() === q.ordans.join()) return 'ok';
+  if (got.join() === q.ordans.slice().reverse().join()) return q.revmsg;
+  return q.nomsg;
+}
+function gradeBlanks(q, vals) {
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    const raw = String(vals[k] || '').trim();
+    if (b.type === 'word') {
+      const w = raw.toLowerCase().replace(/[\s.]/g, '');
+      if (b.acc.indexOf(w) >= 0) continue;
+      const tr = (b.traps || []).find(x => x[0] === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    if (b.type === 'set') {
+      const w = (raw.toLowerCase().match(/[a-z]/g) || []).sort().join('');
+      if (w === b.acc.split('').sort().join('')) continue;
+      const tr = (b.traps || []).find(x => x[0].split('').sort().join('') === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    const v = pval(raw, b.frac);
+    if (isNaN(v)) return 'Type a number in blank ' + (k + 1) + '.';
+    if (b.acc.some(a => close(v, a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v, x[0], 0.001));
+    if (tr) return tr[1];
+    if (b.signmsg && b.acc.some(a => close(-v, a, 0.001))) return b.signmsg;
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  return 'ok';
+}
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { vals: {}, exps: {}, res: {}, shown: {}, sel: {} };
+  }
+  setOne(group, key, v, rid) {
+    const patch = { [group]: Object.assign({}, this.state[group], { [key]: v }) };
+    if (rid) patch.res = Object.assign({}, this.state.res, { [rid]: '' });
+    this.setState(patch);
+  }
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const st = this.state;
+    const out = {};
+    Object.keys(QS).forEach(id => {
+      const q = QS[id];
+      const r = st.res[id] || '';
+      const setRes = (x) => this.setState({ res: Object.assign({}, this.state.res, { [id]: x }) });
+      const check = () => {
+        const s = this.state;
+        if (q.kind === 'num' || q.kind === 'cfg' || q.kind === 'order') {
+          const v = String(s.vals[id] || '').trim();
+          const x = String(s.exps[id] || '').trim().replace(/[−–—]/g, '-');
+          setRes(q.kind === 'cfg' ? gradeCfg(q, v) : q.kind === 'order' ? gradeOrder(q, v) : gradeNum(q, (q.hasExp && x && v) ? v + 'e' + x : v));
+        } else if (q.kind === 'blanks') {
+          setRes(gradeBlanks(q, q.blanks.map((b, k) => s.vals[id + '_' + k] || '')));
+        } else if (q.kind === 'multi') {
+          setRes(gradeMulti(q, s.sel[id] || []));
+        } else if (q.kind === 'mc') {
+          const p = s.sel[id];
+          if (p === undefined || p === null) setRes('Pick an answer first, then tap Check.');
+          else setRes(p === q.ans ? 'ok' : ((q.fb || [])[p] || 'Try again.'));
+        }
+      };
+      out[id] = {
+        val: st.vals[id] || '', exp: st.exps[id] || '',
+        onInput: (e) => this.setOne('vals', id, e.target.value, id),
+        onExp: (e) => this.setOne('exps', id, e.target.value, id),
+        onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+        check,
+        toggle: () => this.setOne('shown', id, !this.state.shown[id]),
+        toggleLabel: st.shown[id] ? (q.kind === 'num' || q.kind === 'blanks' || q.kind === 'cfg' || q.kind === 'order' ? 'Hide work' : 'Hide answer') : (q.kind === 'write' ? q.btn : (q.kind === 'num' || q.kind === 'blanks' || q.kind === 'cfg' || q.kind === 'order') ? 'Show work' : 'Show answer'),
+        shown: !!st.shown[id],
+        ok: r === 'ok', no: r !== '' && r !== 'ok', fb: r === 'ok' ? '' : r,
+        okmsg: q.okmsg || '✓ Correct!'
+      };
+      if (q.kind === 'blanks') {
+        q.blanks.forEach((b, k) => {
+          out[id + '_b' + k] = { val: st.vals[id + '_' + k] || '', onInput: (e) => this.setOne('vals', id + '_' + k, e.target.value, id) };
+        });
+      }
+      if (q.kind === 'mc' || q.kind === 'multi') {
+        for (let k = 0; k < q.n; k++) {
+          let cls = 'opt';
+          if (q.kind === 'mc') {
+            if (st.sel[id] === k) cls += (r === '' ? ' opt-on' : (r === 'ok' ? ' opt-ok' : ' opt-no'));
+          } else {
+            const on = (st.sel[id] || []).indexOf(k) >= 0;
+            if (on) cls += (r === 'ok' ? ' opt-ok' : ' opt-on');
+          }
+          const pick = () => {
+            if (q.kind === 'mc') {
+              this.setState({ sel: Object.assign({}, this.state.sel, { [id]: k }), res: Object.assign({}, this.state.res, { [id]: '' }) });
+            } else {
+              const cur = (this.state.sel[id] || []).slice();
+              const at = cur.indexOf(k);
+              if (at >= 0) cur.splice(at, 1); else cur.push(k);
+              this.setState({ sel: Object.assign({}, this.state.sel, { [id]: cur }), res: Object.assign({}, this.state.res, { [id]: '' }) });
+            }
+          };
+          out[id + '_o' + k] = { cls, pick };
+        }
+      }
+    });
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
+    out.scoreTotal = graded.length;
+    out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
+    return {
+      toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', ...out };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solutions – CP1 · Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+.opt{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:10px;border:1.5px solid #B7C4D3;background:#fff;font-size:16px;line-height:1.45;font-family:inherit;color:#1B2733;cursor:pointer;box-sizing:border-box}
+.opt:hover{border-color:#2E5C8A}
+.opt-on{border-color:#2E5C8A;background:#EEF4FB}
+.opt-ok{border-color:#1E7A46;background:#E7F5EC}
+.opt-no{border-color:#B3261E;background:#FDECEA}
+.blank{width:70px;padding:7px 8px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:17px;font-family:inherit;color:#1B2733;text-align:center;box-sizing:border-box}
+.blank.wide{width:110px}
+.ta{width:100%;min-height:120px;padding:12px 14px;border-radius:10px;border:1.5px solid #B7C4D3;font-size:16px;line-height:1.5;font-family:inherit;color:#1B2733;box-sizing:border-box;resize:vertical}
+.unit{font-size:17px;font-weight:600;color:#0B233C}
+.hess{margin-top:12px;display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:8px 28px;font-size:18px;color:#0B233C;overflow-x:auto}
+html.dark .opt,html.dark .blank,html.dark .ta{background:#17212C;color:#DDE4EC;border-color:#3A4A5C}
+html.dark .opt-on{background:#1A2B3D;border-color:#8DB8E8}
+html.dark .opt-ok{background:#12301F;border-color:#4CC07A}
+html.dark .opt-no{background:#3A1A17;border-color:#E5786D}
+html.dark .unit,html.dark .hess{color:#E6EDF5}
+.score{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#0B233C;color:#ffffff;font-size:15px;box-shadow:0 4px 14px rgba(11,35,60,0.25)}
+.score strong{font-size:17px;color:#E2C46A}
+html.dark .score{background:#E2C46A;color:#0B233C}
+html.dark .score strong{color:#0B233C}
+.sep{height:1px;background:#E1E6EC}
+html.dark .sep{background:#2A3846}
+.ans.cfg{width:320px;max-width:100%}
+.orb{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-right:12px;vertical-align:middle}
+.orb .bx{display:inline-flex}
+.orb .bx span{width:30px;height:30px;border:1.5px solid currentColor;margin-left:-1.5px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:-2px}
+.orb small{font-size:14px;font-weight:600}
+.c13flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.c13box{padding:8px 12px;border-radius:9px;border:1.5px solid #2E5C8A;background:#EEF4FB;color:#0B233C;font-size:15px;font-weight:600}
+.c13op{display:inline-flex;flex-direction:column;align-items:center;font-size:12.5px;color:#4A5868;line-height:1.2;padding:0 2px}
+.c13arr{font-size:20px;color:#2E5C8A;line-height:1}
+html.dark .c13box{background:#1A2B3D;border-color:#8DB8E8;color:#E6EDF5}
+html.dark .c13op{color:#B5C2D0}
+html.dark .c13arr{color:#8DB8E8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:900px}
+.chips .opt{width:auto;display:inline-block;padding:8px 14px;border-radius:999px;font-size:15px}
+.blank.wide{width:170px;max-width:100%}
+.pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-right:16px;max-width:100%}
+.brow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
+        <a href="test-reviews.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="test-reviews.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All test reviews</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 15 test review · Practice</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Solutions – CP1</h1>
+      <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 15 review. Check your answers as you go and get help on the mistakes students make most.</p>
+      
+    </div>
+  </section>
+  <div style="max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div style="padding: 16px 20px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.6; color: #1B2733">
+        <strong style="color: #0B233C">How this works:</strong> Work each problem on paper first. Then type your answer and tap <strong>Check</strong>.
+        For the matching and choice questions, tap your answer and then tap Check. Round numbers to the correct sig figs. Each <strong>Show work</strong> has a diagram to help you picture it.
+        Stuck? Tap <strong>Show work</strong>.
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 1 – Matching</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">1–4</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Tap the term that matches each description.<div style="margin-top: 8px; font-style: italic">How much solute?</div></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">1.</strong> A relatively large amount of solute</span>
+          <div class="chips">
+            <button type="button" class="{{q1_o0.cls}}" onClick="{{q1_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q1_o1.cls}}" onClick="{{q1_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q1_o2.cls}}" onClick="{{q1_o2.pick}}">dilution</button>
+            <button type="button" class="{{q1_o3.cls}}" onClick="{{q1_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q1_o4.cls}}" onClick="{{q1_o4.pick}}">molarity</button>
+            <button type="button" class="{{q1_o5.cls}}" onClick="{{q1_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q1_o6.cls}}" onClick="{{q1_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q1_o7.cls}}" onClick="{{q1_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q1.check}}">Check</button><button type="button" class="btn2" onClick="{{q1.toggle}}">{{q1.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q1.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q1.okmsg}}</div></sc-if>
+          <sc-if value="{{q1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q1.fb}}</div></sc-if>
+          <sc-if value="{{q1.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: concentrated solution</strong></span>
+              <svg viewBox="0 0 570 185" role="img" aria-label="Dilute, concentrated, unsaturated and saturated solutions. The saturated one has undissolved solid at the bottom." style="display: block; width: 100%; max-width: 570px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M20,20 L20,140 L130,140 L130,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="22" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="55.0" cy="60.1" r="5" fill="#D64545"/><circle cx="104.8" cy="73.8" r="5" fill="#D64545"/><circle cx="59.6" cy="105.8" r="5" fill="#D64545"/><circle cx="106.9" cy="113.1" r="5" fill="#D64545"/><text x="75.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Dilute</text><text x="75.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">little solute</text><path d="M160,20 L160,140 L270,140 L270,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="162" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="182.9" cy="59.9" r="5" fill="#D64545"/><circle cx="207.4" cy="58.1" r="5" fill="#D64545"/><circle cx="229.1" cy="55.7" r="5" fill="#D64545"/><circle cx="249.2" cy="53.8" r="5" fill="#D64545"/><circle cx="176.0" cy="74.4" r="5" fill="#D64545"/><circle cx="199.3" cy="74.9" r="5" fill="#D64545"/><circle cx="225.3" cy="76.7" r="5" fill="#D64545"/><circle cx="252.2" cy="79.0" r="5" fill="#D64545"/><circle cx="183.9" cy="102.6" r="5" fill="#D64545"/><circle cx="206.7" cy="103.6" r="5" fill="#D64545"/><circle cx="227.2" cy="103.2" r="5" fill="#D64545"/><circle cx="247.4" cy="101.6" r="5" fill="#D64545"/><circle cx="175.5" cy="120.8" r="5" fill="#D64545"/><circle cx="200.5" cy="118.6" r="5" fill="#D64545"/><circle cx="227.3" cy="117.5" r="5" fill="#D64545"/><circle cx="253.8" cy="117.7" r="5" fill="#D64545"/><text x="215.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Concentrated</text><text x="215.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">lots of solute</text><path d="M300,20 L300,140 L410,140 L410,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="323.8" cy="57.2" r="5" fill="#D64545"/><circle cx="345.6" cy="59.0" r="5" fill="#D64545"/><circle cx="364.1" cy="65.1" r="5" fill="#D64545"/><circle cx="386.3" cy="55.9" r="5" fill="#D64545"/><circle cx="320.0" cy="89.6" r="5" fill="#D64545"/><circle cx="347.4" cy="92.7" r="5" fill="#D64545"/><circle cx="368.9" cy="83.9" r="5" fill="#D64545"/><circle cx="387.4" cy="91.4" r="5" fill="#D64545"/><circle cx="339.4" cy="119.8" r="5" fill="#D64545"/><circle cx="367.3" cy="112.6" r="5" fill="#D64545"/><text x="355.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Unsaturated</text><text x="355.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">more could dissolve</text><path d="M440,20 L440,140 L550,140 L550,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="442" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="460.8" cy="59.5" r="5" fill="#D64545"/><circle cx="475.4" cy="54.7" r="5" fill="#D64545"/><circle cx="491.8" cy="54.3" r="5" fill="#D64545"/><circle cx="515.4" cy="58.8" r="5" fill="#D64545"/><circle cx="535.4" cy="62.3" r="5" fill="#D64545"/><circle cx="455.1" cy="84.0" r="5" fill="#D64545"/><circle cx="474.0" cy="79.1" r="5" fill="#D64545"/><circle cx="497.8" cy="78.0" r="5" fill="#D64545"/><circle cx="515.3" cy="82.2" r="5" fill="#D64545"/><circle cx="529.4" cy="86.1" r="5" fill="#D64545"/><circle cx="466.1" cy="108.6" r="5" fill="#D64545"/><circle cx="489.0" cy="103.6" r="5" fill="#D64545"/><circle cx="504.3" cy="101.8" r="5" fill="#D64545"/><circle cx="519.9" cy="105.6" r="5" fill="#D64545"/><rect x="450" y="128" width="10" height="9" fill="#D64545"/><rect x="463" y="128" width="10" height="9" fill="#D64545"/><rect x="476" y="128" width="10" height="9" fill="#D64545"/><rect x="489" y="128" width="10" height="9" fill="#D64545"/><rect x="502" y="128" width="10" height="9" fill="#D64545"/><rect x="515" y="128" width="10" height="9" fill="#D64545"/><text x="495.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Saturated</text><text x="495.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">extra solid won’t dissolve</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">2.</strong> A relatively small amount of solute</span>
+          <div class="chips">
+            <button type="button" class="{{q2_o0.cls}}" onClick="{{q2_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q2_o1.cls}}" onClick="{{q2_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q2_o2.cls}}" onClick="{{q2_o2.pick}}">dilution</button>
+            <button type="button" class="{{q2_o3.cls}}" onClick="{{q2_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q2_o4.cls}}" onClick="{{q2_o4.pick}}">molarity</button>
+            <button type="button" class="{{q2_o5.cls}}" onClick="{{q2_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q2_o6.cls}}" onClick="{{q2_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q2_o7.cls}}" onClick="{{q2_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q2.check}}">Check</button><button type="button" class="btn2" onClick="{{q2.toggle}}">{{q2.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q2.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q2.okmsg}}</div></sc-if>
+          <sc-if value="{{q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q2.fb}}</div></sc-if>
+          <sc-if value="{{q2.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: dilute solution</strong></span>
+              <svg viewBox="0 0 570 185" role="img" aria-label="Dilute, concentrated, unsaturated and saturated solutions. The saturated one has undissolved solid at the bottom." style="display: block; width: 100%; max-width: 570px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M20,20 L20,140 L130,140 L130,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="22" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="55.0" cy="60.1" r="5" fill="#D64545"/><circle cx="104.8" cy="73.8" r="5" fill="#D64545"/><circle cx="59.6" cy="105.8" r="5" fill="#D64545"/><circle cx="106.9" cy="113.1" r="5" fill="#D64545"/><text x="75.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Dilute</text><text x="75.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">little solute</text><path d="M160,20 L160,140 L270,140 L270,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="162" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="182.9" cy="59.9" r="5" fill="#D64545"/><circle cx="207.4" cy="58.1" r="5" fill="#D64545"/><circle cx="229.1" cy="55.7" r="5" fill="#D64545"/><circle cx="249.2" cy="53.8" r="5" fill="#D64545"/><circle cx="176.0" cy="74.4" r="5" fill="#D64545"/><circle cx="199.3" cy="74.9" r="5" fill="#D64545"/><circle cx="225.3" cy="76.7" r="5" fill="#D64545"/><circle cx="252.2" cy="79.0" r="5" fill="#D64545"/><circle cx="183.9" cy="102.6" r="5" fill="#D64545"/><circle cx="206.7" cy="103.6" r="5" fill="#D64545"/><circle cx="227.2" cy="103.2" r="5" fill="#D64545"/><circle cx="247.4" cy="101.6" r="5" fill="#D64545"/><circle cx="175.5" cy="120.8" r="5" fill="#D64545"/><circle cx="200.5" cy="118.6" r="5" fill="#D64545"/><circle cx="227.3" cy="117.5" r="5" fill="#D64545"/><circle cx="253.8" cy="117.7" r="5" fill="#D64545"/><text x="215.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Concentrated</text><text x="215.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">lots of solute</text><path d="M300,20 L300,140 L410,140 L410,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="323.8" cy="57.2" r="5" fill="#D64545"/><circle cx="345.6" cy="59.0" r="5" fill="#D64545"/><circle cx="364.1" cy="65.1" r="5" fill="#D64545"/><circle cx="386.3" cy="55.9" r="5" fill="#D64545"/><circle cx="320.0" cy="89.6" r="5" fill="#D64545"/><circle cx="347.4" cy="92.7" r="5" fill="#D64545"/><circle cx="368.9" cy="83.9" r="5" fill="#D64545"/><circle cx="387.4" cy="91.4" r="5" fill="#D64545"/><circle cx="339.4" cy="119.8" r="5" fill="#D64545"/><circle cx="367.3" cy="112.6" r="5" fill="#D64545"/><text x="355.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Unsaturated</text><text x="355.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">more could dissolve</text><path d="M440,20 L440,140 L550,140 L550,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="442" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="460.8" cy="59.5" r="5" fill="#D64545"/><circle cx="475.4" cy="54.7" r="5" fill="#D64545"/><circle cx="491.8" cy="54.3" r="5" fill="#D64545"/><circle cx="515.4" cy="58.8" r="5" fill="#D64545"/><circle cx="535.4" cy="62.3" r="5" fill="#D64545"/><circle cx="455.1" cy="84.0" r="5" fill="#D64545"/><circle cx="474.0" cy="79.1" r="5" fill="#D64545"/><circle cx="497.8" cy="78.0" r="5" fill="#D64545"/><circle cx="515.3" cy="82.2" r="5" fill="#D64545"/><circle cx="529.4" cy="86.1" r="5" fill="#D64545"/><circle cx="466.1" cy="108.6" r="5" fill="#D64545"/><circle cx="489.0" cy="103.6" r="5" fill="#D64545"/><circle cx="504.3" cy="101.8" r="5" fill="#D64545"/><circle cx="519.9" cy="105.6" r="5" fill="#D64545"/><rect x="450" y="128" width="10" height="9" fill="#D64545"/><rect x="463" y="128" width="10" height="9" fill="#D64545"/><rect x="476" y="128" width="10" height="9" fill="#D64545"/><rect x="489" y="128" width="10" height="9" fill="#D64545"/><rect x="502" y="128" width="10" height="9" fill="#D64545"/><rect x="515" y="128" width="10" height="9" fill="#D64545"/><text x="495.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Saturated</text><text x="495.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">extra solid won’t dissolve</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">3.</strong> Holds all the solute it can at that temperature</span>
+          <div class="chips">
+            <button type="button" class="{{q3_o0.cls}}" onClick="{{q3_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q3_o1.cls}}" onClick="{{q3_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q3_o2.cls}}" onClick="{{q3_o2.pick}}">dilution</button>
+            <button type="button" class="{{q3_o3.cls}}" onClick="{{q3_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q3_o4.cls}}" onClick="{{q3_o4.pick}}">molarity</button>
+            <button type="button" class="{{q3_o5.cls}}" onClick="{{q3_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q3_o6.cls}}" onClick="{{q3_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q3_o7.cls}}" onClick="{{q3_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q3.check}}">Check</button><button type="button" class="btn2" onClick="{{q3.toggle}}">{{q3.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q3.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q3.okmsg}}</div></sc-if>
+          <sc-if value="{{q3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q3.fb}}</div></sc-if>
+          <sc-if value="{{q3.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: saturated solution</strong></span>
+              <svg viewBox="0 0 570 185" role="img" aria-label="Dilute, concentrated, unsaturated and saturated solutions. The saturated one has undissolved solid at the bottom." style="display: block; width: 100%; max-width: 570px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M20,20 L20,140 L130,140 L130,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="22" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="55.0" cy="60.1" r="5" fill="#D64545"/><circle cx="104.8" cy="73.8" r="5" fill="#D64545"/><circle cx="59.6" cy="105.8" r="5" fill="#D64545"/><circle cx="106.9" cy="113.1" r="5" fill="#D64545"/><text x="75.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Dilute</text><text x="75.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">little solute</text><path d="M160,20 L160,140 L270,140 L270,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="162" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="182.9" cy="59.9" r="5" fill="#D64545"/><circle cx="207.4" cy="58.1" r="5" fill="#D64545"/><circle cx="229.1" cy="55.7" r="5" fill="#D64545"/><circle cx="249.2" cy="53.8" r="5" fill="#D64545"/><circle cx="176.0" cy="74.4" r="5" fill="#D64545"/><circle cx="199.3" cy="74.9" r="5" fill="#D64545"/><circle cx="225.3" cy="76.7" r="5" fill="#D64545"/><circle cx="252.2" cy="79.0" r="5" fill="#D64545"/><circle cx="183.9" cy="102.6" r="5" fill="#D64545"/><circle cx="206.7" cy="103.6" r="5" fill="#D64545"/><circle cx="227.2" cy="103.2" r="5" fill="#D64545"/><circle cx="247.4" cy="101.6" r="5" fill="#D64545"/><circle cx="175.5" cy="120.8" r="5" fill="#D64545"/><circle cx="200.5" cy="118.6" r="5" fill="#D64545"/><circle cx="227.3" cy="117.5" r="5" fill="#D64545"/><circle cx="253.8" cy="117.7" r="5" fill="#D64545"/><text x="215.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Concentrated</text><text x="215.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">lots of solute</text><path d="M300,20 L300,140 L410,140 L410,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="323.8" cy="57.2" r="5" fill="#D64545"/><circle cx="345.6" cy="59.0" r="5" fill="#D64545"/><circle cx="364.1" cy="65.1" r="5" fill="#D64545"/><circle cx="386.3" cy="55.9" r="5" fill="#D64545"/><circle cx="320.0" cy="89.6" r="5" fill="#D64545"/><circle cx="347.4" cy="92.7" r="5" fill="#D64545"/><circle cx="368.9" cy="83.9" r="5" fill="#D64545"/><circle cx="387.4" cy="91.4" r="5" fill="#D64545"/><circle cx="339.4" cy="119.8" r="5" fill="#D64545"/><circle cx="367.3" cy="112.6" r="5" fill="#D64545"/><text x="355.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Unsaturated</text><text x="355.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">more could dissolve</text><path d="M440,20 L440,140 L550,140 L550,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="442" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="460.8" cy="59.5" r="5" fill="#D64545"/><circle cx="475.4" cy="54.7" r="5" fill="#D64545"/><circle cx="491.8" cy="54.3" r="5" fill="#D64545"/><circle cx="515.4" cy="58.8" r="5" fill="#D64545"/><circle cx="535.4" cy="62.3" r="5" fill="#D64545"/><circle cx="455.1" cy="84.0" r="5" fill="#D64545"/><circle cx="474.0" cy="79.1" r="5" fill="#D64545"/><circle cx="497.8" cy="78.0" r="5" fill="#D64545"/><circle cx="515.3" cy="82.2" r="5" fill="#D64545"/><circle cx="529.4" cy="86.1" r="5" fill="#D64545"/><circle cx="466.1" cy="108.6" r="5" fill="#D64545"/><circle cx="489.0" cy="103.6" r="5" fill="#D64545"/><circle cx="504.3" cy="101.8" r="5" fill="#D64545"/><circle cx="519.9" cy="105.6" r="5" fill="#D64545"/><rect x="450" y="128" width="10" height="9" fill="#D64545"/><rect x="463" y="128" width="10" height="9" fill="#D64545"/><rect x="476" y="128" width="10" height="9" fill="#D64545"/><rect x="489" y="128" width="10" height="9" fill="#D64545"/><rect x="502" y="128" width="10" height="9" fill="#D64545"/><rect x="515" y="128" width="10" height="9" fill="#D64545"/><text x="495.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Saturated</text><text x="495.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">extra solid won’t dissolve</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">4.</strong> Could still dissolve more solute</span>
+          <div class="chips">
+            <button type="button" class="{{q4_o0.cls}}" onClick="{{q4_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q4_o1.cls}}" onClick="{{q4_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q4_o2.cls}}" onClick="{{q4_o2.pick}}">dilution</button>
+            <button type="button" class="{{q4_o3.cls}}" onClick="{{q4_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q4_o4.cls}}" onClick="{{q4_o4.pick}}">molarity</button>
+            <button type="button" class="{{q4_o5.cls}}" onClick="{{q4_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q4_o6.cls}}" onClick="{{q4_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q4_o7.cls}}" onClick="{{q4_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q4.check}}">Check</button><button type="button" class="btn2" onClick="{{q4.toggle}}">{{q4.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q4.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q4.okmsg}}</div></sc-if>
+          <sc-if value="{{q4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q4.fb}}</div></sc-if>
+          <sc-if value="{{q4.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: unsaturated solution</strong></span>
+              <svg viewBox="0 0 570 185" role="img" aria-label="Dilute, concentrated, unsaturated and saturated solutions. The saturated one has undissolved solid at the bottom." style="display: block; width: 100%; max-width: 570px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M20,20 L20,140 L130,140 L130,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="22" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="55.0" cy="60.1" r="5" fill="#D64545"/><circle cx="104.8" cy="73.8" r="5" fill="#D64545"/><circle cx="59.6" cy="105.8" r="5" fill="#D64545"/><circle cx="106.9" cy="113.1" r="5" fill="#D64545"/><text x="75.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Dilute</text><text x="75.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">little solute</text><path d="M160,20 L160,140 L270,140 L270,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="162" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="182.9" cy="59.9" r="5" fill="#D64545"/><circle cx="207.4" cy="58.1" r="5" fill="#D64545"/><circle cx="229.1" cy="55.7" r="5" fill="#D64545"/><circle cx="249.2" cy="53.8" r="5" fill="#D64545"/><circle cx="176.0" cy="74.4" r="5" fill="#D64545"/><circle cx="199.3" cy="74.9" r="5" fill="#D64545"/><circle cx="225.3" cy="76.7" r="5" fill="#D64545"/><circle cx="252.2" cy="79.0" r="5" fill="#D64545"/><circle cx="183.9" cy="102.6" r="5" fill="#D64545"/><circle cx="206.7" cy="103.6" r="5" fill="#D64545"/><circle cx="227.2" cy="103.2" r="5" fill="#D64545"/><circle cx="247.4" cy="101.6" r="5" fill="#D64545"/><circle cx="175.5" cy="120.8" r="5" fill="#D64545"/><circle cx="200.5" cy="118.6" r="5" fill="#D64545"/><circle cx="227.3" cy="117.5" r="5" fill="#D64545"/><circle cx="253.8" cy="117.7" r="5" fill="#D64545"/><text x="215.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Concentrated</text><text x="215.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">lots of solute</text><path d="M300,20 L300,140 L410,140 L410,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="323.8" cy="57.2" r="5" fill="#D64545"/><circle cx="345.6" cy="59.0" r="5" fill="#D64545"/><circle cx="364.1" cy="65.1" r="5" fill="#D64545"/><circle cx="386.3" cy="55.9" r="5" fill="#D64545"/><circle cx="320.0" cy="89.6" r="5" fill="#D64545"/><circle cx="347.4" cy="92.7" r="5" fill="#D64545"/><circle cx="368.9" cy="83.9" r="5" fill="#D64545"/><circle cx="387.4" cy="91.4" r="5" fill="#D64545"/><circle cx="339.4" cy="119.8" r="5" fill="#D64545"/><circle cx="367.3" cy="112.6" r="5" fill="#D64545"/><text x="355.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Unsaturated</text><text x="355.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">more could dissolve</text><path d="M440,20 L440,140 L550,140 L550,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="442" y="40" width="106" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="460.8" cy="59.5" r="5" fill="#D64545"/><circle cx="475.4" cy="54.7" r="5" fill="#D64545"/><circle cx="491.8" cy="54.3" r="5" fill="#D64545"/><circle cx="515.4" cy="58.8" r="5" fill="#D64545"/><circle cx="535.4" cy="62.3" r="5" fill="#D64545"/><circle cx="455.1" cy="84.0" r="5" fill="#D64545"/><circle cx="474.0" cy="79.1" r="5" fill="#D64545"/><circle cx="497.8" cy="78.0" r="5" fill="#D64545"/><circle cx="515.3" cy="82.2" r="5" fill="#D64545"/><circle cx="529.4" cy="86.1" r="5" fill="#D64545"/><circle cx="466.1" cy="108.6" r="5" fill="#D64545"/><circle cx="489.0" cy="103.6" r="5" fill="#D64545"/><circle cx="504.3" cy="101.8" r="5" fill="#D64545"/><circle cx="519.9" cy="105.6" r="5" fill="#D64545"/><rect x="450" y="128" width="10" height="9" fill="#D64545"/><rect x="463" y="128" width="10" height="9" fill="#D64545"/><rect x="476" y="128" width="10" height="9" fill="#D64545"/><rect x="489" y="128" width="10" height="9" fill="#D64545"/><rect x="502" y="128" width="10" height="9" fill="#D64545"/><rect x="515" y="128" width="10" height="9" fill="#D64545"/><text x="495.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Saturated</text><text x="495.0" y="176" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">extra solid won’t dissolve</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">5–8</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733"><span style="font-style: italic">Concentration</span></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">5.</strong> Its concentration is known accurately</span>
+          <div class="chips">
+            <button type="button" class="{{q5_o0.cls}}" onClick="{{q5_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q5_o1.cls}}" onClick="{{q5_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q5_o2.cls}}" onClick="{{q5_o2.pick}}">dilution</button>
+            <button type="button" class="{{q5_o3.cls}}" onClick="{{q5_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q5_o4.cls}}" onClick="{{q5_o4.pick}}">molarity</button>
+            <button type="button" class="{{q5_o5.cls}}" onClick="{{q5_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q5_o6.cls}}" onClick="{{q5_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q5_o7.cls}}" onClick="{{q5_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q5.check}}">Check</button><button type="button" class="btn2" onClick="{{q5.toggle}}">{{q5.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q5.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q5.okmsg}}</div></sc-if>
+          <sc-if value="{{q5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q5.fb}}</div></sc-if>
+          <sc-if value="{{q5.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: standard solution</strong></span>
+              <span>A standard solution is made carefully with a volumetric flask so its molarity is known exactly.</span><svg viewBox="0 0 610 215" role="img" aria-label="Making a standard solution: weigh the solid, add it to a volumetric flask, add some water and swirl, then fill until the bottom of the meniscus is on the mark." style="display: block; width: 100%; max-width: 610px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="20" y="110" width="110" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="45" y="98" width="60" height="12" fill="#9AA5B1"/><path d="M60,98 l15,-14 l15,14 z" fill="#F5F5F5" stroke="currentColor"/><text x="75" y="132" font-size="12" text-anchor="middle" font-weight="700" fill="currentColor">5.84 g</text><text x="75" y="168" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">1. Weigh the solid</text><path d="M190,20 L190,70 Q155,95 165,135 Q200,150 235,135 Q245,95 210,70 L210,20" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="187" y1="38" x2="213" y2="38" stroke="#D64545" stroke-width="2"/><rect x="180" y="125" width="40" height="8" fill="#F5F5F5" stroke="currentColor" stroke-width="0.6"/><text x="200" y="168" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">2. Add it to a</text><text x="200" y="184" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">volumetric flask</text><path d="M320,20 L320,70 Q285,95 295,135 Q330,150 365,135 Q375,95 340,70 L340,20" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="317" y1="38" x2="343" y2="38" stroke="#D64545" stroke-width="2"/><path d="M290,105 Q330,108 370,105 L365,135 Q330,150 295,135 Z" fill="#6FA8DC" opacity="0.4"/><path d="M305,160 q25,12 50,0" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#c13a5)"/><text x="330" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">3. Add some water</text><text x="330" y="206" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">and swirl</text><path d="M450,20 L450,70 Q415,95 425,135 Q460,150 495,135 Q505,95 470,70 L470,20" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="447" y1="38" x2="473" y2="38" stroke="#D64545" stroke-width="2"/><rect x="452" y="38" width="16" height="32" fill="#6FA8DC" opacity="0.4"/><path d="M450,70 Q415,95 425,135 Q460,150 495,135 Q505,95 470,70 Z" fill="#6FA8DC" opacity="0.4"/><text x="460" y="168" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">4. Fill to the mark</text><circle cx="560" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M528,55 Q560,72 592,55 L592,94 L528,94 Z" fill="#6FA8DC" opacity="0.4"/><path d="M528,55 Q560,72 592,55" fill="none" stroke="currentColor" stroke-width="2"/><line x1="528" y1="64" x2="592" y2="64" stroke="#D64545" stroke-width="2"/><text x="560" y="112" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">bottom of the</text><text x="560" y="126" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">meniscus on</text><text x="560" y="140" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">the mark</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">6.</strong> Adding solvent to lower the concentration</span>
+          <div class="chips">
+            <button type="button" class="{{q6_o0.cls}}" onClick="{{q6_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q6_o1.cls}}" onClick="{{q6_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q6_o2.cls}}" onClick="{{q6_o2.pick}}">dilution</button>
+            <button type="button" class="{{q6_o3.cls}}" onClick="{{q6_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q6_o4.cls}}" onClick="{{q6_o4.pick}}">molarity</button>
+            <button type="button" class="{{q6_o5.cls}}" onClick="{{q6_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q6_o6.cls}}" onClick="{{q6_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q6_o7.cls}}" onClick="{{q6_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q6.check}}">Check</button><button type="button" class="btn2" onClick="{{q6.toggle}}">{{q6.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q6.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q6.okmsg}}</div></sc-if>
+          <sc-if value="{{q6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q6.fb}}</div></sc-if>
+          <sc-if value="{{q6.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: dilution</strong></span>
+              <svg viewBox="0 0 490 232" role="img" aria-label="Dilution: adding water spreads the same solute particles through more volume, so the molarity drops." style="display: block; width: 100%; max-width: 490px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M40,70 L40,160 L150,160 L150,70" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="42" y="100" width="106" height="58" fill="#6FA8DC" opacity="0.35"/><circle cx="58.8" cy="113.6" r="5" fill="#D64545"/><circle cx="78.7" cy="120.9" r="5" fill="#D64545"/><circle cx="98.2" cy="115.0" r="5" fill="#D64545"/><circle cx="117.2" cy="118.9" r="5" fill="#D64545"/><circle cx="135.5" cy="117.3" r="5" fill="#D64545"/><circle cx="59.3" cy="139.4" r="5" fill="#D64545"/><circle cx="76.8" cy="142.8" r="5" fill="#D64545"/><circle cx="94.2" cy="137.3" r="5" fill="#D64545"/><circle cx="111.7" cy="144.3" r="5" fill="#D64545"/><circle cx="129.6" cy="136.4" r="5" fill="#D64545"/><text x="95.0" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">M₁, V₁</text><path d="M300,20 L300,160 L450,160 L450,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="35" width="146" height="123" fill="#6FA8DC" opacity="0.35"/><circle cx="329.3" cy="64.9" r="5" fill="#D64545"/><circle cx="364.2" cy="61.7" r="5" fill="#D64545"/><circle cx="395.2" cy="57.7" r="5" fill="#D64545"/><circle cx="423.8" cy="54.4" r="5" fill="#D64545"/><circle cx="319.4" cy="89.9" r="5" fill="#D64545"/><circle cx="352.6" cy="90.8" r="5" fill="#D64545"/><circle cx="389.7" cy="93.8" r="5" fill="#D64545"/><circle cx="428.1" cy="97.8" r="5" fill="#D64545"/><circle cx="364.1" cy="138.3" r="5" fill="#D64545"/><circle cx="396.7" cy="140.1" r="5" fill="#D64545"/><text x="375.0" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">M₂, V₂</text><line x1="170" y1="110" x2="280" y2="110" stroke="currentColor" stroke-width="2.5" marker-end="url(#c13a6)"/><text x="225" y="98" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">add water</text><text x="245" y="205" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">Same number of solute particles, more volume → lower molarity</text><text x="245" y="224" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">M₁V₁ = M₂V₂</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">7.</strong> Moles of solute per liter of solution</span>
+          <div class="chips">
+            <button type="button" class="{{q7_o0.cls}}" onClick="{{q7_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q7_o1.cls}}" onClick="{{q7_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q7_o2.cls}}" onClick="{{q7_o2.pick}}">dilution</button>
+            <button type="button" class="{{q7_o3.cls}}" onClick="{{q7_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q7_o4.cls}}" onClick="{{q7_o4.pick}}">molarity</button>
+            <button type="button" class="{{q7_o5.cls}}" onClick="{{q7_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q7_o6.cls}}" onClick="{{q7_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q7_o7.cls}}" onClick="{{q7_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q7.check}}">Check</button><button type="button" class="btn2" onClick="{{q7.toggle}}">{{q7.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q7.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q7.okmsg}}</div></sc-if>
+          <sc-if value="{{q7.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q7.fb}}</div></sc-if>
+          <sc-if value="{{q7.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: molarity</strong></span>
+              <span>M = moles of solute ÷ liters of solution.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">8.</strong> Grams of solute ÷ grams of solution × 100</span>
+          <div class="chips">
+            <button type="button" class="{{q8_o0.cls}}" onClick="{{q8_o0.pick}}">concentrated solution</button>
+            <button type="button" class="{{q8_o1.cls}}" onClick="{{q8_o1.pick}}">dilute solution</button>
+            <button type="button" class="{{q8_o2.cls}}" onClick="{{q8_o2.pick}}">dilution</button>
+            <button type="button" class="{{q8_o3.cls}}" onClick="{{q8_o3.pick}}">mass percent</button>
+            <button type="button" class="{{q8_o4.cls}}" onClick="{{q8_o4.pick}}">molarity</button>
+            <button type="button" class="{{q8_o5.cls}}" onClick="{{q8_o5.pick}}">saturated solution</button>
+            <button type="button" class="{{q8_o6.cls}}" onClick="{{q8_o6.pick}}">standard solution</button>
+            <button type="button" class="{{q8_o7.cls}}" onClick="{{q8_o7.pick}}">unsaturated solution</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q8.check}}">Check</button><button type="button" class="btn2" onClick="{{q8.toggle}}">{{q8.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q8.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q8.okmsg}}</div></sc-if>
+          <sc-if value="{{q8.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q8.fb}}</div></sc-if>
+          <sc-if value="{{q8.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: mass percent</strong></span>
+              <svg viewBox="0 0 460 115" role="img" aria-label="Mass percent: the solute mass divided by the whole solution mass (solute plus solvent)." style="display: block; width: 100%; max-width: 460px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="20" y="30" width="105" height="40" fill="#D64545"/><rect x="125" y="30" width="315" height="40" fill="#6FA8DC" opacity="0.6"/><text x="72.5" y="55" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">solute 25 g</text><text x="282.5" y="55" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">water 75 g</text><path d="M20,80 L20,88 L440,88 L440,80" fill="none" stroke="currentColor"/><text x="230" y="106" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">solution = 100 g (solute + solvent)</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 2 – What Dissolves?</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">9</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">What do we mean when we say that “like dissolves like”? Do two molecules have to be identical to be able to form a solution in one another?</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn2" onClick="{{q9.toggle}}">{{q9.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q9.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span>Substances with similar polarities will dissolve in one another. Polar substances dissolve polar substances, and nonpolar substances dissolve nonpolar substances. Molecules do not have to be identical, but they should have similar types of intermolecular forces to dissolve in one another.</span><svg viewBox="0 0 590 215" role="img" aria-label="Like dissolves like: polar with polar and nonpolar with nonpolar mix; oil and water form layers." style="display: block; width: 100%; max-width: 590px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M30,20 L30,150 Q60,170 90,150 L90,20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32,50 L32,150 Q60,168 88,150 L88,50 Z" fill="#6FA8DC" opacity="0.5"/><text x="60" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">polar + polar</text><text x="60" y="208" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2E7D4F">✓ mixes</text><path d="M170,20 L170,150 Q200,170 230,150 L230,20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M172,50 L172,150 Q200,168 228,150 L228,50 Z" fill="#C9A227" opacity="0.5"/><text x="200" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">nonpolar + nonpolar</text><text x="200" y="208" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2E7D4F">✓ mixes</text><path d="M310,20 L310,150 Q340,170 370,150 L370,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="312" y="50" width="56" height="45" fill="#C9A227" opacity="0.6"/><path d="M312,95 L312,150 Q340,168 368,150 L368,95 Z" fill="#6FA8DC" opacity="0.5"/><text x="340" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">oil + water</text><text x="340" y="208" font-size="12.5" text-anchor="middle" font-weight="700" fill="#D64545">✗ layers</text><text x="430" y="70" font-size="13" text-anchor="start" font-weight="700" fill="currentColor">Like dissolves like:</text><text x="430" y="90" font-size="13" text-anchor="start" font-weight="400" fill="currentColor">similar polarity →</text><text x="430" y="108" font-size="13" text-anchor="start" font-weight="400" fill="currentColor">similar IMFs →</text><text x="430" y="126" font-size="13" text-anchor="start" font-weight="400" fill="currentColor">they mix.</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">10</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Which of these substances will dissolve in water? Choose all that apply, then tap Check.</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q10_o0.cls}}" onClick="{{q10_o0.pick}}">NH₃</button>
+            <button type="button" class="{{q10_o1.cls}}" onClick="{{q10_o1.pick}}">CCl₄</button>
+            <button type="button" class="{{q10_o2.cls}}" onClick="{{q10_o2.pick}}">Ca(NO₃)₂</button>
+            <button type="button" class="{{q10_o3.cls}}" onClick="{{q10_o3.pick}}">CH₃OH</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q10.check}}">Check</button><button type="button" class="btn2" onClick="{{q10.toggle}}">{{q10.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q10.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q10.okmsg}}</div></sc-if>
+          <sc-if value="{{q10.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q10.fb}}</div></sc-if>
+          <sc-if value="{{q10.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: NH₃, Ca(NO₃)₂ and CH₃OH</strong></span>
+              <span>NH₃ and CH₃OH are polar (they hydrogen bond with water), and Ca(NO₃)₂ is ionic. CCl₄ is nonpolar, so it does not dissolve in water.</span><svg viewBox="0 0 590 215" role="img" aria-label="Like dissolves like: polar with polar and nonpolar with nonpolar mix; oil and water form layers." style="display: block; width: 100%; max-width: 590px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M30,20 L30,150 Q60,170 90,150 L90,20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32,50 L32,150 Q60,168 88,150 L88,50 Z" fill="#6FA8DC" opacity="0.5"/><text x="60" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">polar + polar</text><text x="60" y="208" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2E7D4F">✓ mixes</text><path d="M170,20 L170,150 Q200,170 230,150 L230,20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M172,50 L172,150 Q200,168 228,150 L228,50 Z" fill="#C9A227" opacity="0.5"/><text x="200" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">nonpolar + nonpolar</text><text x="200" y="208" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2E7D4F">✓ mixes</text><path d="M310,20 L310,150 Q340,170 370,150 L370,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="312" y="50" width="56" height="45" fill="#C9A227" opacity="0.6"/><path d="M312,95 L312,150 Q340,168 368,150 L368,95 Z" fill="#6FA8DC" opacity="0.5"/><text x="340" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">oil + water</text><text x="340" y="208" font-size="12.5" text-anchor="middle" font-weight="700" fill="#D64545">✗ layers</text><text x="430" y="70" font-size="13" text-anchor="start" font-weight="700" fill="currentColor">Like dissolves like:</text><text x="430" y="90" font-size="13" text-anchor="start" font-weight="400" fill="currentColor">similar polarity →</text><text x="430" y="108" font-size="13" text-anchor="start" font-weight="400" fill="currentColor">similar IMFs →</text><text x="430" y="126" font-size="13" text-anchor="start" font-weight="400" fill="currentColor">they mix.</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">11</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Which would be the most soluble in hexane (C₆H₁₄), a nonpolar solvent?</span>
+          <div class="chips">
+            <button type="button" class="{{q11_o0.cls}}" onClick="{{q11_o0.pick}}">water</button>
+            <button type="button" class="{{q11_o1.cls}}" onClick="{{q11_o1.pick}}">sodium chloride</button>
+            <button type="button" class="{{q11_o2.cls}}" onClick="{{q11_o2.pick}}">octane (C₈H₁₈)</button>
+            <button type="button" class="{{q11_o3.cls}}" onClick="{{q11_o3.pick}}">methanol (CH₃OH)</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q11.check}}">Check</button><button type="button" class="btn2" onClick="{{q11.toggle}}">{{q11.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q11.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q11.okmsg}}</div></sc-if>
+          <sc-if value="{{q11.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q11.fb}}</div></sc-if>
+          <sc-if value="{{q11.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: octane (C₈H₁₈)</strong></span>
+              <span>Octane – it is nonpolar like hexane, so like dissolves like. Water, methanol and NaCl are polar or ionic.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">12</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">The structures of vitamin B₆ and vitamin E are given.<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; margin-top: 8px"><div><strong>Vitamin B₆</strong><img src="images/review15-vitamin-b6.png" alt="Vitamin B6 structure: a ring with several –OH groups" style="display: block; max-width: 200px; width: 100%; height: auto; background: #ffffff; border-radius: 6px; padding: 4px"></div><div><strong>Vitamin E</strong><img src="images/review15-vitamin-e.png" alt="Vitamin E structure: a ring with one –OH group and a long hydrocarbon tail" style="display: block; max-width: 460px; width: 100%; height: auto; background: #ffffff; border-radius: 6px; padding: 4px"></div></div></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Which vitamin is water soluble?</span>
+          <div class="chips">
+            <button type="button" class="{{q12a_o0.cls}}" onClick="{{q12a_o0.pick}}">Vitamin B₆</button>
+            <button type="button" class="{{q12a_o1.cls}}" onClick="{{q12a_o1.pick}}">Vitamin E</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q12a.check}}">Check</button><button type="button" class="btn2" onClick="{{q12a.toggle}}">{{q12a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q12a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q12a.okmsg}}</div></sc-if>
+          <sc-if value="{{q12a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q12a.fb}}</div></sc-if>
+          <sc-if value="{{q12a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Vitamin B₆</strong></span>
+              <span>Vitamin B₆ is water soluble since it has multiple –OH groups and is more polar overall, and vitamin E is fat soluble since it is overall more nonpolar and only has 1 –OH group (for the size of the molecule, only 1 –OH group does not make the molecule that polar).</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Which vitamin is fat soluble?</span>
+          <div class="chips">
+            <button type="button" class="{{q12b_o0.cls}}" onClick="{{q12b_o0.pick}}">Vitamin B₆</button>
+            <button type="button" class="{{q12b_o1.cls}}" onClick="{{q12b_o1.pick}}">Vitamin E</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q12b.check}}">Check</button><button type="button" class="btn2" onClick="{{q12b.toggle}}">{{q12b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q12b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q12b.okmsg}}</div></sc-if>
+          <sc-if value="{{q12b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q12b.fb}}</div></sc-if>
+          <sc-if value="{{q12b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Vitamin E</strong></span>
+              <span>Vitamin B₆ is water soluble since it has multiple –OH groups and is more polar overall, and vitamin E is fat soluble since it is overall more nonpolar and only has 1 –OH group (for the size of the molecule, only 1 –OH group does not make the molecule that polar).</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 3 – Concentration</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">13</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many grams of lead(II) carbonate are contained in a solution that is 16.7% by mass lead(II) carbonate? There are 175 grams of the solution.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q13.val}}" onChange="{{q13.onInput}}" onKeyDown="{{q13.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">g</span>
+            <button type="button" class="btn" onClick="{{q13.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q13.toggle}}">{{q13.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q13.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q13.okmsg}}</div></sc-if>
+          <sc-if value="{{q13.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q13.fb}}</div></sc-if>
+          <sc-if value="{{q13.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 29.2 g</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">0.167 × 175 g = <strong>29.2 g</strong></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">14</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">The concentration of magnesium nitrate in a solution prepared by dissolving 74.0 g of magnesium nitrate in 116 g of H₂O is ______% by mass.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q14.val}}" onChange="{{q14.onInput}}" onKeyDown="{{q14.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">%</span>
+            <button type="button" class="btn" onClick="{{q14.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q14.toggle}}">{{q14.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q14.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q14.okmsg}}</div></sc-if>
+          <sc-if value="{{q14.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q14.fb}}</div></sc-if>
+          <sc-if value="{{q14.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 38.9%</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px"><span class="fr"><span>74.0 g</span><span>74.0 g + 116 g</span></span> × 100 = <span class="fr"><span>74.0</span><span>190.0</span></span> × 100 = <strong>38.9%</strong></div><svg viewBox="0 0 460 115" role="img" aria-label="Mass percent: the solute mass divided by the whole solution mass (solute plus solvent)." style="display: block; width: 100%; max-width: 460px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="20" y="30" width="164" height="40" fill="#D64545"/><rect x="184" y="30" width="256" height="40" fill="#6FA8DC" opacity="0.6"/><text x="101.78947368421052" y="55" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">solute 74.0 g</text><text x="311.7894736842105" y="55" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">water 116 g</text><path d="M20,80 L20,88 L440,88 L440,80" fill="none" stroke="currentColor"/><text x="230" y="106" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">solution = 190 g (solute + solvent)</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">15</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Calculate the molarity of a solution that has 721.0 grams of sodium phosphate dissolved in 2.30 liters of solution.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q15.val}}" onChange="{{q15.onInput}}" onKeyDown="{{q15.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">M</span>
+            <button type="button" class="btn" onClick="{{q15.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q15.toggle}}">{{q15.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q15.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q15.okmsg}}</div></sc-if>
+          <sc-if value="{{q15.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15.fb}}</div></sc-if>
+          <sc-if value="{{q15.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 1.91 M</strong></span>
+              <div class="c13flow"><span class="c13box">721.0 g Na₃PO₄</span><span class="c13op"><span>÷ 163.94 g/mol</span><span class="c13arr">→</span></span><span class="c13box">4.398 mol</span><span class="c13op"><span>÷ 2.30 L</span><span class="c13arr">→</span></span><span class="c13box"><strong>1.91 M</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">16</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Calculate the molarity of a solution made by dissolving 12.5 g of potassium nitrate in enough water to make 250.0 mL of solution.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q16.val}}" onChange="{{q16.onInput}}" onKeyDown="{{q16.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">M</span>
+            <button type="button" class="btn" onClick="{{q16.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q16.toggle}}">{{q16.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q16.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q16.okmsg}}</div></sc-if>
+          <sc-if value="{{q16.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q16.fb}}</div></sc-if>
+          <sc-if value="{{q16.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 0.495 M</strong></span>
+              <div class="c13flow"><span class="c13box">12.5 g KNO₃</span><span class="c13op"><span>÷ 101.11 g/mol</span><span class="c13arr">→</span></span><span class="c13box">0.1236 mol</span><span class="c13op"><span>÷ 0.2500 L</span><span class="c13arr">→</span></span><span class="c13box"><strong>0.495 M</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">17</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many grams of sodium chloride are needed to make 500.0 mL of a 0.200 M sodium chloride solution?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q17.val}}" onChange="{{q17.onInput}}" onKeyDown="{{q17.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">g</span>
+            <button type="button" class="btn" onClick="{{q17.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q17.toggle}}">{{q17.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q17.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q17.okmsg}}</div></sc-if>
+          <sc-if value="{{q17.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q17.fb}}</div></sc-if>
+          <sc-if value="{{q17.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 5.84 g</strong></span>
+              <div class="c13flow"><span class="c13box">0.200 mol/L × 0.5000 L</span><span class="c13op"><span>=</span><span class="c13arr">→</span></span><span class="c13box">0.1000 mol NaCl</span><span class="c13op"><span>× 58.44 g/mol</span><span class="c13arr">→</span></span><span class="c13box"><strong>5.84 g</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">18</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Fill in the blanks to describe how to make the standard solution in #17.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="brow">a. Measure out exactly the right mass of the <input type="text" class="blank wide" value="{{q18_b0.val}}" onChange="{{q18_b0.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">.</span><span class="brow">b. Add it to a 500.0 mL <input type="text" class="blank wide" value="{{q18_b1.val}}" onChange="{{q18_b1.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> flask.</span><span class="brow">c. Add some water and <input type="text" class="blank wide" value="{{q18_b2.val}}" onChange="{{q18_b2.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> the flask to dissolve all of the solid.</span><span class="brow">d. Add water until the bottom of the <input type="text" class="blank wide" value="{{q18_b3.val}}" onChange="{{q18_b3.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> lines up with the mark.</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q18.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q18.toggle}}">{{q18.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q18.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q18.okmsg}}</div></sc-if>
+          <sc-if value="{{q18.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q18.fb}}</div></sc-if>
+          <sc-if value="{{q18.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: a. solid (sodium chloride) b. volumetric c. swirl (mix) d. meniscus</strong></span>
+              <svg viewBox="0 0 610 215" role="img" aria-label="Making a standard solution: weigh the solid, add it to a volumetric flask, add some water and swirl, then fill until the bottom of the meniscus is on the mark." style="display: block; width: 100%; max-width: 610px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="20" y="110" width="110" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="45" y="98" width="60" height="12" fill="#9AA5B1"/><path d="M60,98 l15,-14 l15,14 z" fill="#F5F5F5" stroke="currentColor"/><text x="75" y="132" font-size="12" text-anchor="middle" font-weight="700" fill="currentColor">5.84 g</text><text x="75" y="168" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">1. Weigh the solid</text><path d="M190,20 L190,70 Q155,95 165,135 Q200,150 235,135 Q245,95 210,70 L210,20" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="187" y1="38" x2="213" y2="38" stroke="#D64545" stroke-width="2"/><rect x="180" y="125" width="40" height="8" fill="#F5F5F5" stroke="currentColor" stroke-width="0.6"/><text x="200" y="168" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">2. Add it to a</text><text x="200" y="184" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">volumetric flask</text><path d="M320,20 L320,70 Q285,95 295,135 Q330,150 365,135 Q375,95 340,70 L340,20" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="317" y1="38" x2="343" y2="38" stroke="#D64545" stroke-width="2"/><path d="M290,105 Q330,108 370,105 L365,135 Q330,150 295,135 Z" fill="#6FA8DC" opacity="0.4"/><path d="M305,160 q25,12 50,0" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#c13a11)"/><text x="330" y="190" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">3. Add some water</text><text x="330" y="206" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">and swirl</text><path d="M450,20 L450,70 Q415,95 425,135 Q460,150 495,135 Q505,95 470,70 L470,20" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="447" y1="38" x2="473" y2="38" stroke="#D64545" stroke-width="2"/><rect x="452" y="38" width="16" height="32" fill="#6FA8DC" opacity="0.4"/><path d="M450,70 Q415,95 425,135 Q460,150 495,135 Q505,95 470,70 Z" fill="#6FA8DC" opacity="0.4"/><text x="460" y="168" font-size="12.5" text-anchor="middle" font-weight="700" fill="currentColor">4. Fill to the mark</text><circle cx="560" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M528,55 Q560,72 592,55 L592,94 L528,94 Z" fill="#6FA8DC" opacity="0.4"/><path d="M528,55 Q560,72 592,55" fill="none" stroke="currentColor" stroke-width="2"/><line x1="528" y1="64" x2="592" y2="64" stroke="#D64545" stroke-width="2"/><text x="560" y="112" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">bottom of the</text><text x="560" y="126" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">meniscus on</text><text x="560" y="140" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">the mark</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">19</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">A chemist needs some 0.400 M hydrochloric acid. Unfortunately, his lab shelf contains a bottle of 5.50 M solution. How many mL of stock solution would need to be used to produce 3.00 liters of 0.400 M hydrochloric acid?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q19.val}}" onChange="{{q19.onInput}}" onKeyDown="{{q19.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">mL</span>
+            <button type="button" class="btn" onClick="{{q19.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q19.toggle}}">{{q19.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q19.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q19.okmsg}}</div></sc-if>
+          <sc-if value="{{q19.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q19.fb}}</div></sc-if>
+          <sc-if value="{{q19.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 218 mL</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">V₁ = <span class="fr"><span>M₂V₂</span><span>M₁</span></span> = <span class="fr"><span>(0.400 M)(3.00 L)</span><span>5.50 M</span></span> = 0.218 L = <strong>218 mL</strong></div><svg viewBox="0 0 490 232" role="img" aria-label="Dilution: adding water spreads the same solute particles through more volume, so the molarity drops." style="display: block; width: 100%; max-width: 490px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M40,70 L40,160 L150,160 L150,70" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="42" y="100" width="106" height="58" fill="#6FA8DC" opacity="0.35"/><circle cx="58.8" cy="113.6" r="5" fill="#D64545"/><circle cx="78.7" cy="120.9" r="5" fill="#D64545"/><circle cx="98.2" cy="115.0" r="5" fill="#D64545"/><circle cx="117.2" cy="118.9" r="5" fill="#D64545"/><circle cx="135.5" cy="117.3" r="5" fill="#D64545"/><circle cx="59.3" cy="139.4" r="5" fill="#D64545"/><circle cx="76.8" cy="142.8" r="5" fill="#D64545"/><circle cx="94.2" cy="137.3" r="5" fill="#D64545"/><circle cx="111.7" cy="144.3" r="5" fill="#D64545"/><circle cx="129.6" cy="136.4" r="5" fill="#D64545"/><text x="95.0" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">5.50 M, V₁ = ?</text><path d="M300,20 L300,160 L450,160 L450,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="35" width="146" height="123" fill="#6FA8DC" opacity="0.35"/><circle cx="329.3" cy="64.9" r="5" fill="#D64545"/><circle cx="364.2" cy="61.7" r="5" fill="#D64545"/><circle cx="395.2" cy="57.7" r="5" fill="#D64545"/><circle cx="423.8" cy="54.4" r="5" fill="#D64545"/><circle cx="319.4" cy="89.9" r="5" fill="#D64545"/><circle cx="352.6" cy="90.8" r="5" fill="#D64545"/><circle cx="389.7" cy="93.8" r="5" fill="#D64545"/><circle cx="428.1" cy="97.8" r="5" fill="#D64545"/><circle cx="364.1" cy="138.3" r="5" fill="#D64545"/><circle cx="396.7" cy="140.1" r="5" fill="#D64545"/><text x="375.0" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">0.400 M, 3.00 L</text><line x1="170" y1="110" x2="280" y2="110" stroke="currentColor" stroke-width="2.5" marker-end="url(#c13a12)"/><text x="225" y="98" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">add water</text><text x="245" y="205" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">Same number of solute particles, more volume → lower molarity</text><text x="245" y="224" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">M₁V₁ = M₂V₂</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">20</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">When more solvent is added to a solution:</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> What happens to its molarity?</span>
+          <div class="chips">
+            <button type="button" class="{{q20a_o0.cls}}" onClick="{{q20a_o0.pick}}">It increases</button>
+            <button type="button" class="{{q20a_o1.cls}}" onClick="{{q20a_o1.pick}}">It decreases</button>
+            <button type="button" class="{{q20a_o2.cls}}" onClick="{{q20a_o2.pick}}">It stays the same</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q20a.check}}">Check</button><button type="button" class="btn2" onClick="{{q20a.toggle}}">{{q20a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q20a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q20a.okmsg}}</div></sc-if>
+          <sc-if value="{{q20a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q20a.fb}}</div></sc-if>
+          <sc-if value="{{q20a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: It decreases</strong></span>
+              <span>The molarity decreases: the solution becomes more dilute.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> What happens to the number of moles of solute?</span>
+          <div class="chips">
+            <button type="button" class="{{q20b_o0.cls}}" onClick="{{q20b_o0.pick}}">It increases</button>
+            <button type="button" class="{{q20b_o1.cls}}" onClick="{{q20b_o1.pick}}">It decreases</button>
+            <button type="button" class="{{q20b_o2.cls}}" onClick="{{q20b_o2.pick}}">It stays the same</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q20b.check}}">Check</button><button type="button" class="btn2" onClick="{{q20b.toggle}}">{{q20b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q20b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q20b.okmsg}}</div></sc-if>
+          <sc-if value="{{q20b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q20b.fb}}</div></sc-if>
+          <sc-if value="{{q20b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: It stays the same</strong></span>
+              <span>The moles of solute stay the same – the same solute is spread through a larger volume.</span><svg viewBox="0 0 490 232" role="img" aria-label="Dilution: adding water spreads the same solute particles through more volume, so the molarity drops." style="display: block; width: 100%; max-width: 490px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M40,70 L40,160 L150,160 L150,70" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="42" y="100" width="106" height="58" fill="#6FA8DC" opacity="0.35"/><circle cx="58.8" cy="113.6" r="5" fill="#D64545"/><circle cx="78.7" cy="120.9" r="5" fill="#D64545"/><circle cx="98.2" cy="115.0" r="5" fill="#D64545"/><circle cx="117.2" cy="118.9" r="5" fill="#D64545"/><circle cx="135.5" cy="117.3" r="5" fill="#D64545"/><circle cx="59.3" cy="139.4" r="5" fill="#D64545"/><circle cx="76.8" cy="142.8" r="5" fill="#D64545"/><circle cx="94.2" cy="137.3" r="5" fill="#D64545"/><circle cx="111.7" cy="144.3" r="5" fill="#D64545"/><circle cx="129.6" cy="136.4" r="5" fill="#D64545"/><text x="95.0" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">M₁, V₁</text><path d="M300,20 L300,160 L450,160 L450,20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="302" y="35" width="146" height="123" fill="#6FA8DC" opacity="0.35"/><circle cx="329.3" cy="64.9" r="5" fill="#D64545"/><circle cx="364.2" cy="61.7" r="5" fill="#D64545"/><circle cx="395.2" cy="57.7" r="5" fill="#D64545"/><circle cx="423.8" cy="54.4" r="5" fill="#D64545"/><circle cx="319.4" cy="89.9" r="5" fill="#D64545"/><circle cx="352.6" cy="90.8" r="5" fill="#D64545"/><circle cx="389.7" cy="93.8" r="5" fill="#D64545"/><circle cx="428.1" cy="97.8" r="5" fill="#D64545"/><circle cx="364.1" cy="138.3" r="5" fill="#D64545"/><circle cx="396.7" cy="140.1" r="5" fill="#D64545"/><text x="375.0" y="180" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">M₂, V₂</text><line x1="170" y1="110" x2="280" y2="110" stroke="currentColor" stroke-width="2.5" marker-end="url(#c13a13)"/><text x="225" y="98" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">add water</text><text x="245" y="205" font-size="13" text-anchor="middle" font-weight="400" fill="currentColor">Same number of solute particles, more volume → lower molarity</text><text x="245" y="224" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">M₁V₁ = M₂V₂</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">21</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Determine the concentration of each ion in these solutions.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> 0.750 M aluminum sulfate</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="pair">[Al³⁺] = <input type="text" class="blank" value="{{q21a_b0.val}}" onChange="{{q21a_b0.onInput}}" onKeyDown="{{q21a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span><span class="pair">[SO₄²⁻] = <input type="text" class="blank" value="{{q21a_b1.val}}" onChange="{{q21a_b1.onInput}}" onKeyDown="{{q21a.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q21a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q21a.toggle}}">{{q21a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q21a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q21a.okmsg}}</div></sc-if>
+          <sc-if value="{{q21a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q21a.fb}}</div></sc-if>
+          <sc-if value="{{q21a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [Al³⁺] = 1.50 M, [SO₄²⁻] = 2.25 M</strong></span>
+              <svg viewBox="0 0 470 158" role="img" aria-label="Al₂(SO₄)₃ splits into 2 Al³⁺ ions and 3 SO₄²⁻ ions." style="display: block; width: 100%; max-width: 470px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="20" y="30" font-size="16" text-anchor="start" font-weight="700" fill="currentColor">Al₂(SO₄)₃</text><line x1="101" y1="25" x2="141" y2="25" stroke="currentColor" stroke-width="2" marker-end="url(#c13a14)"/><text x="161" y="30" font-size="16" text-anchor="start" font-weight="700" fill="currentColor">2 Al³⁺  +  3 SO₄²⁻</text><circle cx="40" cy="75" r="13" fill="#3B6FD6"/><text x="40" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">+</text><circle cx="74" cy="75" r="13" fill="#3B6FD6"/><text x="74" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">+</text><circle cx="128" cy="75" r="13" fill="#2FA35A"/><text x="128" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">−</text><circle cx="162" cy="75" r="13" fill="#2FA35A"/><text x="162" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">−</text><circle cx="196" cy="75" r="13" fill="#2FA35A"/><text x="196" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">−</text><text x="20" y="122" font-size="15" text-anchor="start" font-weight="700" fill="currentColor">[Al³⁺] = 2 × 0.750 = 1.50 M</text><text x="20" y="146" font-size="15" text-anchor="start" font-weight="700" fill="currentColor">[SO₄²⁻] = 3 × 0.750 = 2.25 M</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> 0.150 M iron(III) chloride</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="pair">[Fe³⁺] = <input type="text" class="blank" value="{{q21b_b0.val}}" onChange="{{q21b_b0.onInput}}" onKeyDown="{{q21b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span><span class="pair">[Cl⁻] = <input type="text" class="blank" value="{{q21b_b1.val}}" onChange="{{q21b_b1.onInput}}" onKeyDown="{{q21b.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q21b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q21b.toggle}}">{{q21b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q21b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q21b.okmsg}}</div></sc-if>
+          <sc-if value="{{q21b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q21b.fb}}</div></sc-if>
+          <sc-if value="{{q21b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [Fe³⁺] = 0.150 M, [Cl⁻] = 0.450 M</strong></span>
+              <svg viewBox="0 0 470 158" role="img" aria-label="FeCl₃ splits into 1 Fe³⁺ ions and 3 Cl⁻ ions." style="display: block; width: 100%; max-width: 470px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="20" y="30" font-size="16" text-anchor="start" font-weight="700" fill="currentColor">FeCl₃</text><line x1="65" y1="25" x2="105" y2="25" stroke="currentColor" stroke-width="2" marker-end="url(#c13a15)"/><text x="125" y="30" font-size="16" text-anchor="start" font-weight="700" fill="currentColor">1 Fe³⁺  +  3 Cl⁻</text><circle cx="40" cy="75" r="13" fill="#3B6FD6"/><text x="40" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">+</text><circle cx="94" cy="75" r="13" fill="#2FA35A"/><text x="94" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">−</text><circle cx="128" cy="75" r="13" fill="#2FA35A"/><text x="128" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">−</text><circle cx="162" cy="75" r="13" fill="#2FA35A"/><text x="162" y="80" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">−</text><text x="20" y="122" font-size="15" text-anchor="start" font-weight="700" fill="currentColor">[Fe³⁺] = 0.150 M</text><text x="20" y="146" font-size="15" text-anchor="start" font-weight="700" fill="currentColor">[Cl⁻] = 3 × 0.150 = 0.450 M</text></svg>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 4 – Reactions in Solution</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">22</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">A solution of 100.0 mL of 0.580 M sodium hydroxide is mixed with a solution of 275.0 mL of 0.440 M copper(II) nitrate.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Write a balanced equation for the process, including phases.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><input type="text" class="blank" value="{{q22a_b0.val}}" onChange="{{q22a_b0.onInput}}" onKeyDown="{{q22a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> NaOH(aq) + Cu(NO₃)₂(aq) → <input type="text" class="blank" value="{{q22a_b1.val}}" onChange="{{q22a_b1.onInput}}" onKeyDown="{{q22a.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> NaNO₃(aq) + Cu(OH)₂(<input type="text" class="blank wide" value="{{q22a_b2.val}}" onChange="{{q22a_b2.onInput}}" onKeyDown="{{q22a.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">)</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q22a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q22a.toggle}}">{{q22a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22a.okmsg}}</div></sc-if>
+          <sc-if value="{{q22a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22a.fb}}</div></sc-if>
+          <sc-if value="{{q22a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 2NaOH(aq) + Cu(NO₃)₂(aq) → 2NaNO₃(aq) + Cu(OH)₂(s)</strong></span>
+              <span>Hydroxides of most metals (like Cu²⁺) are insoluble, so Cu(OH)₂ is the precipitate.</span><svg viewBox="0 0 510 196" role="img" aria-label="Mixing NaOH and Cu(NO₃)₂ solutions forms a solid Cu(OH)₂ precipitate; Na⁺ and NO₃⁻ ions stay in solution." style="display: block; width: 100%; max-width: 510px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif"><defs><marker id="c13a16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path d="M20,30 L20,140 L120,140 L120,30" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="22" y="50" width="96" height="88" fill="#6FA8DC" opacity="0.35"/><circle cx="44.1" cy="64.3" r="5" fill="#3B6FD6"/><circle cx="73.8" cy="72.4" r="5" fill="#3B6FD6"/><circle cx="102.8" cy="65.9" r="5" fill="#3B6FD6"/><circle cx="47.0" cy="95.5" r="5" fill="#3B6FD6"/><circle cx="74.3" cy="93.8" r="5" fill="#3B6FD6"/><circle cx="100.9" cy="92.8" r="5" fill="#3B6FD6"/><circle cx="56.9" cy="121.8" r="5" fill="#3B6FD6"/><circle cx="82.8" cy="115.8" r="5" fill="#3B6FD6"/><text x="70.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">NaOH(aq)</text><path d="M160,30 L160,140 L260,140 L260,30" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="162" y="50" width="96" height="88" fill="#6FA8DC" opacity="0.35"/><circle cx="185.8" cy="72.4" r="5" fill="#2FA35A"/><circle cx="215.0" cy="70.2" r="5" fill="#2FA35A"/><circle cx="240.9" cy="67.4" r="5" fill="#2FA35A"/><circle cx="180.8" cy="90.5" r="5" fill="#2FA35A"/><circle cx="205.5" cy="89.5" r="5" fill="#2FA35A"/><circle cx="233.3" cy="90.1" r="5" fill="#2FA35A"/><circle cx="194.2" cy="117.5" r="5" fill="#2FA35A"/><circle cx="226.4" cy="120.2" r="5" fill="#2FA35A"/><text x="210.0" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Cu(NO₃)₂(aq)</text><line x1="275" y1="90" x2="330" y2="90" stroke="currentColor" stroke-width="2.5" marker-end="url(#c13a16)"/><path d="M345,30 L345,150 L495,150 L495,30" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="347" y="50" width="146" height="98" fill="#6FA8DC" opacity="0.35"/><circle cx="372.5" cy="66.9" r="4.5" fill="#9AA5B1"/><circle cx="396.6" cy="68.7" r="4.5" fill="#9AA5B1"/><circle cx="417.1" cy="74.7" r="4.5" fill="#9AA5B1"/><circle cx="441.6" cy="65.7" r="4.5" fill="#9AA5B1"/><circle cx="472.3" cy="70.6" r="4.5" fill="#9AA5B1"/><circle cx="385.6" cy="101.7" r="4.5" fill="#9AA5B1"/><circle cx="409.4" cy="93.0" r="4.5" fill="#9AA5B1"/><circle cx="429.9" cy="100.4" r="4.5" fill="#9AA5B1"/><circle cx="454.8" cy="100.1" r="4.5" fill="#9AA5B1"/><rect x="352" y="136" width="12" height="9" fill="#3B6FD6"/><rect x="367" y="131" width="12" height="9" fill="#3B6FD6"/><rect x="382" y="136" width="12" height="9" fill="#3B6FD6"/><rect x="397" y="131" width="12" height="9" fill="#3B6FD6"/><rect x="412" y="136" width="12" height="9" fill="#3B6FD6"/><rect x="427" y="131" width="12" height="9" fill="#3B6FD6"/><rect x="442" y="136" width="12" height="9" fill="#3B6FD6"/><rect x="457" y="131" width="12" height="9" fill="#3B6FD6"/><rect x="472" y="136" width="12" height="9" fill="#3B6FD6"/><text x="420" y="172" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">Cu(OH)₂(s) settles out</text><text x="420" y="188" font-size="11.5" text-anchor="middle" font-weight="400" fill="currentColor">spectator ions stay dissolved</text></svg>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> What is the limiting reactant?</span>
+          <div class="chips">
+            <button type="button" class="{{q22b_o0.cls}}" onClick="{{q22b_o0.pick}}">NaOH</button>
+            <button type="button" class="{{q22b_o1.cls}}" onClick="{{q22b_o1.pick}}">Cu(NO₃)₂</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q22b.check}}">Check</button><button type="button" class="btn2" onClick="{{q22b.toggle}}">{{q22b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22b.okmsg}}</div></sc-if>
+          <sc-if value="{{q22b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22b.fb}}</div></sc-if>
+          <sc-if value="{{q22b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: NaOH</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">NaOH: 0.1000 L × 0.580 M = 0.0580 mol &nbsp;&nbsp; Cu(NO₃)₂: 0.2750 L × 0.440 M = 0.121 mol</div><span>0.0580 mol NaOH needs only 0.0290 mol Cu(NO₃)₂, so NaOH runs out first.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> How many grams of precipitate form?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q22c.val}}" onChange="{{q22c.onInput}}" onKeyDown="{{q22c.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">g</span>
+            <button type="button" class="btn" onClick="{{q22c.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q22c.toggle}}">{{q22c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22c.okmsg}}</div></sc-if>
+          <sc-if value="{{q22c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22c.fb}}</div></sc-if>
+          <sc-if value="{{q22c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 2.83 g</strong></span>
+              <div class="c13flow"><span class="c13box">0.0580 mol NaOH</span><span class="c13op"><span>× 1/2</span><span class="c13arr">→</span></span><span class="c13box">0.0290 mol Cu(OH)₂</span><span class="c13op"><span>× 97.56 g/mol</span><span class="c13arr">→</span></span><span class="c13box"><strong>2.83 g</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">d.</strong> What is the concentration of each ion remaining in solution after the reaction occurs?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="pair">[OH⁻] = <input type="text" class="blank" value="{{q22d_b0.val}}" onChange="{{q22d_b0.onInput}}" onKeyDown="{{q22d.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span><span class="pair">[Na⁺] = <input type="text" class="blank" value="{{q22d_b1.val}}" onChange="{{q22d_b1.onInput}}" onKeyDown="{{q22d.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span><span class="pair">[NO₃⁻] = <input type="text" class="blank" value="{{q22d_b2.val}}" onChange="{{q22d_b2.onInput}}" onKeyDown="{{q22d.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span><span class="pair">[Cu²⁺] = <input type="text" class="blank" value="{{q22d_b3.val}}" onChange="{{q22d_b3.onInput}}" onKeyDown="{{q22d.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> M</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q22d.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q22d.toggle}}">{{q22d.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22d.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22d.okmsg}}</div></sc-if>
+          <sc-if value="{{q22d.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22d.fb}}</div></sc-if>
+          <sc-if value="{{q22d.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [OH⁻] = 0, [Na⁺] = 0.155 M, [NO₃⁻] = 0.645 M, [Cu²⁺] = 0.245 M</strong></span>
+              <table style="border-collapse: collapse; font-size: 15px; margin: 6px 0"><th style="border: 1px solid #B7C4D3; padding: 5px 10px">Ion</th><th style="border: 1px solid #B7C4D3; padding: 5px 10px">Moles at start</th><th style="border: 1px solid #B7C4D3; padding: 5px 10px">Moles left</th><th style="border: 1px solid #B7C4D3; padding: 5px 10px">÷ 0.3750 L total</th><tr><td style="border: 1px solid #B7C4D3; padding: 5px 10px">Na⁺</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.0580</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.0580</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.155 M</td></tr><tr><td style="border: 1px solid #B7C4D3; padding: 5px 10px">OH⁻</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.0580</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0 (used up)</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0</td></tr><tr><td style="border: 1px solid #B7C4D3; padding: 5px 10px">Cu²⁺</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.121</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.121 − 0.0290 = 0.092</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.245 M</td></tr><tr><td style="border: 1px solid #B7C4D3; padding: 5px 10px">NO₃⁻</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.242</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.242</td><td style="border: 1px solid #B7C4D3; padding: 5px 10px">0.645 M</td></tr></table><span>Total volume = 100.0 + 275.0 = 375.0 mL = 0.3750 L.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">23</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">There is a solution of 9.03 L of 0.350 M silver nitrate. Sodium carbonate is added to the silver nitrate solution.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Determine the mass of precipitate that could be produced in the reaction.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q23a.val}}" onChange="{{q23a.onInput}}" onKeyDown="{{q23a.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">g</span>
+            <button type="button" class="btn" onClick="{{q23a.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q23a.toggle}}">{{q23a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q23a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q23a.okmsg}}</div></sc-if>
+          <sc-if value="{{q23a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q23a.fb}}</div></sc-if>
+          <sc-if value="{{q23a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 436 g Ag₂CO₃</strong></span>
+              <span>2AgNO₃(aq) + Na₂CO₃(aq) → Ag₂CO₃(s) + 2NaNO₃(aq)</span><div class="c13flow"><span class="c13box">9.03 L × 0.350 M</span><span class="c13op"><span>=</span><span class="c13arr">→</span></span><span class="c13box">3.16 mol AgNO₃</span><span class="c13op"><span>× 1/2</span><span class="c13arr">→</span></span><span class="c13box">1.58 mol Ag₂CO₃</span><span class="c13op"><span>× 275.75 g/mol</span><span class="c13arr">→</span></span><span class="c13box"><strong>436 g</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Calculate the mass of solid sodium carbonate that must be added to the silver nitrate to cause all of it to precipitate.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q23b.val}}" onChange="{{q23b.onInput}}" onKeyDown="{{q23b.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">g</span>
+            <button type="button" class="btn" onClick="{{q23b.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q23b.toggle}}">{{q23b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q23b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q23b.okmsg}}</div></sc-if>
+          <sc-if value="{{q23b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q23b.fb}}</div></sc-if>
+          <sc-if value="{{q23b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 167 g</strong></span>
+              <div class="c13flow"><span class="c13box">3.16 mol AgNO₃</span><span class="c13op"><span>× 1/2</span><span class="c13arr">→</span></span><span class="c13box">1.58 mol Na₂CO₃</span><span class="c13op"><span>× 105.99 g/mol</span><span class="c13arr">→</span></span><span class="c13box"><strong>167 g</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">24</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">How many mL of 0.250 M sodium hydroxide are needed to neutralize 25.0 mL of 0.100 M hydrochloric acid?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q24.val}}" onChange="{{q24.onInput}}" onKeyDown="{{q24.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">mL</span>
+            <button type="button" class="btn" onClick="{{q24.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q24.toggle}}">{{q24.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q24.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q24.okmsg}}</div></sc-if>
+          <sc-if value="{{q24.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q24.fb}}</div></sc-if>
+          <sc-if value="{{q24.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 10.0 mL</strong></span>
+              <span>HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l): 1 HCl reacts with 1 NaOH.</span><div class="c13flow"><span class="c13box">0.0250 L × 0.100 M</span><span class="c13op"><span>=</span><span class="c13arr">→</span></span><span class="c13box">0.00250 mol HCl</span><span class="c13op"><span>1 : 1</span><span class="c13arr">→</span></span><span class="c13box">0.00250 mol NaOH</span><span class="c13op"><span>÷ 0.250 M</span><span class="c13arr">→</span></span><span class="c13box"><strong>0.0100 L = 10.0 mL</strong></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
+        <a href="test-reviews.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all test reviews</a>
+        <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
+      </div>
+  </div>
+
+  <div class="score" role="status" aria-live="polite">Score <strong>{{scoreRight}} / {{scoreTotal}}</strong></div>
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13000}}'>
+const QS = {
+ "q1": {
+  "id": "q1",
+  "kind": "mc",
+  "ans": 0,
+  "fb": [
+   "",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Saturated means it can’t hold any more. Concentrated just means a lot of solute.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q2": {
+  "id": "q2",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "Not that one. Read the description again.",
+   "",
+   "Dilution is the process of adding solvent. The solution with little solute is a dilute solution.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q3": {
+  "id": "q3",
+  "kind": "mc",
+  "ans": 5,
+  "fb": [
+   "Concentrated means a lot of solute, but it might still dissolve more. Saturated means it’s full.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q4": {
+  "id": "q4",
+  "kind": "mc",
+  "ans": 7,
+  "fb": [
+   "Not that one. Read the description again.",
+   "A dilute solution is unsaturated, but the term for “could dissolve more” is unsaturated.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   ""
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q5": {
+  "id": "q5",
+  "kind": "mc",
+  "ans": 6,
+  "fb": [
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q6": {
+  "id": "q6",
+  "kind": "mc",
+  "ans": 2,
+  "fb": [
+   "Not that one. Read the description again.",
+   "That’s the result. The process of adding solvent is dilution.",
+   "",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q7": {
+  "id": "q7",
+  "kind": "mc",
+  "ans": 4,
+  "fb": [
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Mass percent uses grams, not moles and liters.",
+   "",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q8": {
+  "id": "q8",
+  "kind": "mc",
+  "ans": 3,
+  "fb": [
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "",
+   "Molarity uses moles and liters. This one uses grams.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again.",
+   "Not that one. Read the description again."
+  ],
+  "n": 8,
+  "hasHow": true
+ },
+ "q9": {
+  "id": "q9",
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true
+ },
+ "q10": {
+  "id": "q10",
+  "kind": "multi",
+  "ans": [
+   0,
+   2,
+   3
+  ],
+  "fb": [
+   "",
+   "CCl₄ is nonpolar (symmetric tetrahedron), so it won’t dissolve in polar water.",
+   "",
+   ""
+  ],
+  "missmsg": "You found some of them, but not all. There are 3.",
+  "n": 4,
+  "hasHow": true
+ },
+ "q11": {
+  "id": "q11",
+  "kind": "mc",
+  "ans": 2,
+  "fb": [
+   "Water is polar.",
+   "NaCl is ionic.",
+   "",
+   "Methanol is polar (it has an –OH group)."
+  ],
+  "n": 4,
+  "hasHow": true
+ },
+ "q12a": {
+  "id": "q12a",
+  "kind": "mc",
+  "ans": 0,
+  "fb": [
+   "",
+   "Vitamin E has only one –OH group on a long nonpolar tail."
+  ],
+  "n": 2,
+  "hasHow": true
+ },
+ "q12b": {
+  "id": "q12b",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "Vitamin B₆ has several –OH groups, so it’s polar.",
+   ""
+  ],
+  "n": 2,
+  "hasHow": true
+ },
+ "q13": {
+  "id": "q13",
+  "kind": "num",
+  "val": 29.225,
+  "sf": 3,
+  "traps": [
+   [
+    1047.9041916167664,
+    "Multiply: 16.7% of 175 g is 0.167 × 175."
+   ],
+   [
+    2922.5,
+    "Change 16.7% to a decimal (0.167) first."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q14": {
+  "id": "q14",
+  "kind": "num",
+  "val": 38.94736842105263,
+  "sf": 3,
+  "traps": [
+   [
+    63.793103448275865,
+    "Divide by the mass of the whole solution: 74.0 + 116 = 190.0 g."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q15": {
+  "id": "q15",
+  "kind": "num",
+  "val": 1.912152378123492,
+  "sf": 3,
+  "traps": [
+   [
+    313.47826086956525,
+    "Change grams to moles first: Na₃PO₄ is 163.94 g/mol."
+   ],
+   [
+    4.397950469684031,
+    "That’s the moles. Divide by 2.30 L."
+   ],
+   [
+    2.6565954310980104,
+    "Sodium phosphate is Na₃PO₄ (three Na⁺ for one PO₄³⁻): 163.94 g/mol."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q16": {
+  "id": "q16",
+  "kind": "num",
+  "val": 0.4945109286915241,
+  "sf": 3,
+  "traps": [
+   [
+    0.000494510928691524,
+    "Change 250.0 mL to liters (0.2500 L)."
+   ],
+   [
+    50.0,
+    "Change grams to moles first: KNO₃ is 101.11 g/mol."
+   ]
+  ],
+  "p10msg": "Your digits are right. Change 250.0 mL to 0.2500 L.",
+  "hasHow": true
+ },
+ "q17": {
+  "id": "q17",
+  "kind": "num",
+  "val": 5.844,
+  "sf": 3,
+  "traps": [
+   [
+    0.1,
+    "That’s the moles. Multiply by 58.44 g/mol."
+   ],
+   [
+    23.376,
+    "Moles = M × L, not M ÷ L."
+   ]
+  ],
+  "p10msg": "Your digits are right. Change 500.0 mL to 0.5000 L.",
+  "hasHow": true
+ },
+ "q18": {
+  "id": "q18",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "solid",
+     "solute",
+     "sodiumchloride",
+     "nacl",
+     "salt"
+    ],
+    "wide": true,
+    "nomsg": "What are you weighing on the balance?"
+   },
+   {
+    "type": "word",
+    "acc": [
+     "volumetric"
+    ],
+    "wide": true,
+    "nomsg": "This flask has one exact calibration mark."
+   },
+   {
+    "type": "word",
+    "acc": [
+     "swirl",
+     "mix",
+     "shake",
+     "stir",
+     "invert"
+    ],
+    "wide": true,
+    "nomsg": "What do you do so the solid dissolves?"
+   },
+   {
+    "type": "word",
+    "acc": [
+     "meniscus"
+    ],
+    "wide": true,
+    "nomsg": "The curved surface of the liquid."
+   }
+  ],
+  "hasHow": true
+ },
+ "q19": {
+  "id": "q19",
+  "kind": "num",
+  "val": 218.18181818181822,
+  "sf": 3,
+  "traps": [
+   [
+    41250.0,
+    "Check your setup: V₁ = M₂V₂ ÷ M₁ (the stock is the concentrated one)."
+   ]
+  ],
+  "p10msg": "Your digits are right. The question asks for mL: 1 L = 1000 mL.",
+  "hasHow": true
+ },
+ "q20a": {
+  "id": "q20a",
+  "kind": "mc",
+  "ans": 1,
+  "fb": [
+   "More volume spreads the solute out, so it gets more dilute.",
+   "",
+   "The volume changes, so moles ÷ liters changes."
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q20b": {
+  "id": "q20b",
+  "kind": "mc",
+  "ans": 2,
+  "fb": [
+   "You only added solvent, not solute.",
+   "Adding water doesn’t remove any solute.",
+   ""
+  ],
+  "n": 3,
+  "hasHow": true
+ },
+ "q21a": {
+  "id": "q21a",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     1.5
+    ],
+    "traps": [
+     [
+      0.75,
+      "Al₂(SO₄)₃ has 2 Al³⁺ per formula unit: 2 × 0.750."
+     ]
+    ],
+    "nomsg": "Write the formula: Al₂(SO₄)₃."
+   },
+   {
+    "acc": [
+     2.25
+    ],
+    "traps": [
+     [
+      0.75,
+      "Al₂(SO₄)₃ has 3 SO₄²⁻ per formula unit: 3 × 0.750."
+     ],
+     [
+      1.5,
+      "There are 3 sulfates, not 2."
+     ]
+    ],
+    "nomsg": "Al₂(SO₄)₃ has 3 sulfate ions."
+   }
+  ],
+  "hasHow": true
+ },
+ "q21b": {
+  "id": "q21b",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     0.15
+    ],
+    "nomsg": "One Fe³⁺ per FeCl₃."
+   },
+   {
+    "acc": [
+     0.45
+    ],
+    "traps": [
+     [
+      0.15,
+      "FeCl₃ has 3 Cl⁻ ions: 3 × 0.150."
+     ],
+     [
+      0.3,
+      "Iron(III) is Fe³⁺, so it takes 3 Cl⁻."
+     ]
+    ],
+    "nomsg": "FeCl₃ has 3 chloride ions."
+   }
+  ],
+  "hasHow": true
+ },
+ "q22a": {
+  "id": "q22a",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     2
+    ],
+    "nomsg": "Cu(OH)₂ has 2 OH, so you need 2 NaOH."
+   },
+   {
+    "acc": [
+     2
+    ],
+    "nomsg": "2 Na on the left → 2 NaNO₃."
+   },
+   {
+    "type": "word",
+    "acc": [
+     "s",
+     "solid"
+    ],
+    "wide": true,
+    "traps": [
+     [
+      "aq",
+      "Cu(OH)₂ is the precipitate: a solid."
+     ]
+    ],
+    "nomsg": "This product is the precipitate."
+   }
+  ],
+  "hasHow": true
+ },
+ "q22b": {
+  "id": "q22b",
+  "kind": "mc",
+  "ans": 0,
+  "fb": [
+   "",
+   "There are more moles of Cu(NO₃)₂, but NaOH is used 2 to 1. Compare: 0.0580 mol NaOH needs only 0.0290 mol Cu(NO₃)₂."
+  ],
+  "n": 2,
+  "hasHow": true
+ },
+ "q22c": {
+  "id": "q22c",
+  "kind": "num",
+  "val": 2.82924,
+  "sf": 3,
+  "traps": [
+   [
+    5.65848,
+    "Use the mole ratio: 2 NaOH make 1 Cu(OH)₂."
+   ],
+   [
+    11.804760000000002,
+    "Start from the limiting reactant (NaOH), not Cu(NO₃)₂."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q22d": {
+  "id": "q22d",
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     0
+    ],
+    "nomsg": "OH⁻ came from the limiting reactant. Is any left?"
+   },
+   {
+    "acc": [
+     0.155,
+     0.1547
+    ],
+    "traps": [
+     [
+      0.58,
+      "Divide the moles of Na⁺ by the TOTAL volume: 0.3750 L."
+     ]
+    ],
+    "nomsg": "Na⁺ is a spectator ion: 0.0580 mol ÷ 0.3750 L."
+   },
+   {
+    "acc": [
+     0.645,
+     0.6453
+    ],
+    "traps": [
+     [
+      0.88,
+      "Divide by the TOTAL volume after mixing: 0.3750 L."
+     ]
+    ],
+    "nomsg": "NO₃⁻ is a spectator ion: 0.242 mol ÷ 0.3750 L."
+   },
+   {
+    "acc": [
+     0.245,
+     0.2453
+    ],
+    "traps": [
+     [
+      0.323,
+      "Subtract the Cu²⁺ used up (0.0290 mol) first."
+     ],
+     [
+      0.44,
+      "Some Cu²⁺ was used up, and the volume changed."
+     ]
+    ],
+    "nomsg": "Cu²⁺ left = 0.121 − 0.0290 mol, then ÷ 0.3750 L."
+   }
+  ],
+  "hasHow": true
+ },
+ "q23a": {
+  "id": "q23a",
+  "kind": "num",
+  "val": 435.7539374999999,
+  "sf": 3,
+  "traps": [
+   [
+    871.5078749999998,
+    "Use the ratio: 2 AgNO₃ make 1 Ag₂CO₃."
+   ],
+   [
+    536.8741349999999,
+    "The precipitate is Ag₂CO₃, not AgNO₃."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q23b": {
+  "id": "q23b",
+  "kind": "num",
+  "val": 167.49069749999995,
+  "sf": 3,
+  "traps": [
+   [
+    334.9813949999999,
+    "Use the ratio: 2 AgNO₃ react with 1 Na₂CO₃."
+   ]
+  ],
+  "hasHow": true
+ },
+ "q24": {
+  "id": "q24",
+  "kind": "num",
+  "val": 10.0,
+  "sf": 3,
+  "traps": [
+   [
+    62.5,
+    "Check your setup: moles of HCl = 0.0250 L × 0.100 M, then ÷ 0.250 M."
+   ]
+  ],
+  "p10msg": "Your digits are right. The question asks for mL: 1 L = 1000 mL.",
+  "hasHow": true
+ }
+};
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function pnum(raw) {
+  let s = String(raw || '').trim().toLowerCase();
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-').replace(/[\s,]/g, '');
+  s = s.replace(/(×|x|\*)10(\^|\*\*)?/g, 'e');
+  const m = s.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/);
+  return m ? m[0] : '';
+}
+function pval(raw, frac) {
+  let s = String(raw || '').trim().replace(/½/g, ' 1/2').replace(/[⁄∕]/g, '/').replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+  if (frac) {
+    let m = s.match(/^(\d+) (\d+)\/(\d+)$/);
+    if (m) return +m[1] + (+m[2]) / (+m[3]);
+    m = s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
+    if (m) return (+m[1]) / (+m[2]);
+  }
+  const t = pnum(s);
+  return t ? parseFloat(t) : NaN;
+}
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function gradeNum(q, raw) {
+  const t = pnum(raw);
+  if (!t) return String(raw || '').trim() ? 'Type a number.' : '';
+  const v = parseFloat(t);
+  if (close(v, q.val, 0.006) || (q.alts || []).some(a => close(v, a, 0.006))) {
+    if (q.sf && sigFigs(t) !== q.sf) return q.sfmsg || ('Right number! Now round it to ' + q.sf + ' sig figs.');
+    return 'ok';
+  }
+  const tr = (q.traps || []).find(x => close(v, x[0], 0.006));
+  if (tr) return tr[1];
+  if (close(-v, q.val, 0.03)) return q.signmsg || 'Right size, wrong sign. Is energy released (−) or absorbed (+)?';
+  if (close(v, q.val, 0.03)) return 'Very close! Check your rounding and the values you used. The answer has ' + q.sf + ' sig figs.';
+  if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return q.p10msg || 'Your digits are right, but the decimal point is off. Check your unit conversions.'; }
+  return q.nomsg || 'Not yet. Check your setup and try again, or tap Show work.';
+}
+function gradeBlanks(q, vals) {
+  const v = q.blanks.map((b, k) => pval(vals[k], b.frac));
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  if (v.some(x => isNaN(x))) return 'Type a number in each blank.';
+  for (const c of (q.combos || [])) {
+    if (c[0].every((x, k) => x === null || close(v[k], x, 0.001))) return c[1];
+  }
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    if (b.acc.some(a => close(v[k], a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v[k], x[0], 0.001));
+    if (tr) return tr[1];
+    if (b.signmsg && b.acc.some(a => close(-v[k], a, 0.001))) return b.signmsg;
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  return 'ok';
+}
+function gradeMulti(q, sel) {
+  const bad = sel.filter(k => q.ans.indexOf(k) < 0);
+  if (bad.length) return q.fb[bad[0]] || 'One of your choices is not endothermic.';
+  if (sel.length < q.ans.length) return q.missmsg || 'You found some, but not all.';
+  return 'ok';
+}
+
+const CORE = { he: 2, ne: 10, ar: 18, kr: 36, xe: 54, rn: 86 };
+const CAP = { s: 2, p: 6, d: 10, f: 14 };
+function normCfg(raw) {
+  return String(raw || '').toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => SUP[c]).replace(/[\s^,.;]/g, '');
+}
+function parseCfg(raw) {
+  let s = normCfg(raw);
+  if (!s) return null;
+  let core = '';
+  const m = s.match(/^\[(he|ne|ar|kr|xe|rn)\]/);
+  if (m) { core = m[1]; s = s.slice(m[0].length); }
+  const out = [];
+  function go(i) {
+    if (i === s.length) return true;
+    const n = s[i], l = s[i + 1];
+    if (!/[1-7]/.test(n || '') || !/[spdf]/.test(l || '')) return false;
+    for (const len of [1, 2]) {
+      const t = s.slice(i + 2, i + 2 + len);
+      if (t.length < len || !/^\d+$/.test(t) || (len === 2 && t[0] === '0')) continue;
+      out.push([+n, l, +t]);
+      if (go(i + 2 + len)) return true;
+      out.pop();
+    }
+    return false;
+  }
+  if (!go(0)) return null;
+  return { core, subs: out.slice() };
+}
+function cfgKey(p) { return (p.core ? '[' + p.core + ']' : '') + p.subs.map(x => x.join('')).join(''); }
+function gradeCfg(q, raw) {
+  if (!String(raw || '').trim()) return '';
+  const p = parseCfg(raw);
+  if (!p) return 'Write it like 1s2 2s2 2p6, with the number of electrons after each letter.';
+  const key = cfgKey(p);
+  const answers = q.ans.map(a => parseCfg(a));
+  if (answers.some(a => a && cfgKey(a) === key)) return 'ok';
+  const tr = (q.traps || []).find(t => { const tp = parseCfg(t[0]); return tp && cfgKey(tp) === key; });
+  if (tr) return tr[1];
+  if (q.core && !p.core) return 'Use the noble gas abbreviation: start with the noble gas from the row before, in brackets.';
+  if (!q.core && p.core) return 'Write the complete configuration, without a noble gas in brackets.';
+  if (q.core && !answers.some(a => a.core === p.core)) return 'Use the noble gas from the row before the element: [' + answers[0].core.charAt(0).toUpperCase() + answers[0].core.slice(1) + '].';
+  const over = p.subs.find(x => x[2] > CAP[x[1]]);
+  if (over) return (over[1] === 's' || over[1] === 'f' ? 'An ' : 'A ') + over[1] + ' sublevel holds at most ' + CAP[over[1]] + ' electrons.';
+  const total = (CORE[p.core] || 0) + p.subs.reduce((a, x) => a + x[2], 0);
+  if (total !== q.e) return 'You have ' + total + ' electrons. ' + q.who + ' has ' + q.e + '.';
+  const sortK = (pp) => pp.subs.map(x => x.join('')).sort().join('|');
+  if (answers.some(a => a.core === p.core && sortK(a) === sortK(p))) return 'Right electrons, but write the sublevels in filling order. Follow your periodic table.';
+  return 'Check the filling order on your periodic table. Fill each sublevel before moving to the next.';
+}
+function gradeOrder(q, raw) {
+  const s = String(raw || '').toLowerCase();
+  if (!s.trim()) return '';
+  const items = q.items.slice().sort((a, b) => b.length - a.length);
+  const re = new RegExp(items.join('|'), 'g');
+  const got = s.match(re) || [];
+  if (got.length !== q.items.length || q.items.some(x => got.indexOf(x) < 0)) return 'List all ' + q.items.length + ' of them, each one once.';
+  if (got.join() === q.ordans.join()) return 'ok';
+  if (got.join() === q.ordans.slice().reverse().join()) return q.revmsg;
+  return q.nomsg;
+}
+function gradeBlanks(q, vals) {
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    const raw = String(vals[k] || '').trim();
+    if (b.type === 'word') {
+      const w = raw.toLowerCase().replace(/[\s.]/g, '');
+      if (b.acc.indexOf(w) >= 0) continue;
+      const tr = (b.traps || []).find(x => x[0] === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    if (b.type === 'set') {
+      const w = (raw.toLowerCase().match(/[a-z]/g) || []).sort().join('');
+      if (w === b.acc.split('').sort().join('')) continue;
+      const tr = (b.traps || []).find(x => x[0].split('').sort().join('') === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    const v = pval(raw, b.frac);
+    if (isNaN(v)) return 'Type a number in blank ' + (k + 1) + '.';
+    if (b.acc.some(a => close(v, a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v, x[0], 0.001));
+    if (tr) return tr[1];
+    if (b.signmsg && b.acc.some(a => close(-v, a, 0.001))) return b.signmsg;
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  return 'ok';
+}
+
+function squeeze(x) { return String(x || '').toLowerCase().replace(/[₀-₉]/g, c => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c))).replace(/[\s.\-–—_,']/g, ''); }
+function gradeBlanks(q, vals) {
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    const raw = String(vals[k] || '').trim();
+    if (b.type === 'word') {
+      const w = squeeze(raw);
+      if (b.acc.indexOf(w) >= 0) continue;
+      const tr = (b.traps || []).find(x => x[0] === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    const v = pval(raw, b.frac);
+    if (isNaN(v)) return 'Type a number in blank ' + (k + 1) + '.';
+    if (b.acc.some(a => close(v, a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v, x[0], 0.001));
+    if (tr) return tr[1];
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  if (q.distinct) { const nums = q.distinct.map(k => pval(vals[k])); if (nums[0] === nums[1]) return 'The two angles should be different.'; }
+  return 'ok';
+}
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { vals: {}, exps: {}, res: {}, shown: {}, sel: {} };
+  }
+  setOne(group, key, v, rid) {
+    const patch = { [group]: Object.assign({}, this.state[group], { [key]: v }) };
+    if (rid) patch.res = Object.assign({}, this.state.res, { [rid]: '' });
+    this.setState(patch);
+  }
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const st = this.state;
+    const out = {};
+    Object.keys(QS).forEach(id => {
+      const q = QS[id];
+      const r = st.res[id] || '';
+      const setRes = (x) => this.setState({ res: Object.assign({}, this.state.res, { [id]: x }) });
+      const check = () => {
+        const s = this.state;
+        if (q.kind === 'num' || q.kind === 'cfg' || q.kind === 'order') {
+          const v = String(s.vals[id] || '').trim();
+          const x = String(s.exps[id] || '').trim().replace(/[−–—]/g, '-');
+          setRes(q.kind === 'cfg' ? gradeCfg(q, v) : q.kind === 'order' ? gradeOrder(q, v) : gradeNum(q, (q.hasExp && x && v) ? v + 'e' + x : v));
+        } else if (q.kind === 'blanks') {
+          setRes(gradeBlanks(q, q.blanks.map((b, k) => s.vals[id + '_' + k] || '')));
+        } else if (q.kind === 'multi') {
+          setRes(gradeMulti(q, s.sel[id] || []));
+        } else if (q.kind === 'mc') {
+          const p = s.sel[id];
+          if (p === undefined || p === null) setRes('Pick an answer first, then tap Check.');
+          else setRes(p === q.ans ? 'ok' : ((q.fb || [])[p] || 'Try again.'));
+        }
+      };
+      out[id] = {
+        val: st.vals[id] || '', exp: st.exps[id] || '',
+        onInput: (e) => this.setOne('vals', id, e.target.value, id),
+        onExp: (e) => this.setOne('exps', id, e.target.value, id),
+        onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+        check,
+        toggle: () => this.setOne('shown', id, !this.state.shown[id]),
+        toggleLabel: st.shown[id] ? (q.kind === 'num' || q.kind === 'blanks' || q.kind === 'cfg' || q.kind === 'order' ? 'Hide work' : 'Hide answer') : (q.kind === 'write' ? q.btn : (q.kind === 'num' || q.kind === 'blanks' || q.kind === 'cfg' || q.kind === 'order') ? 'Show work' : 'Show answer'),
+        shown: !!st.shown[id],
+        ok: r === 'ok', no: r !== '' && r !== 'ok', fb: r === 'ok' ? '' : r,
+        okmsg: q.okmsg || '✓ Correct!'
+      };
+      if (q.kind === 'blanks') {
+        q.blanks.forEach((b, k) => {
+          out[id + '_b' + k] = { val: st.vals[id + '_' + k] || '', onInput: (e) => this.setOne('vals', id + '_' + k, e.target.value, id) };
+        });
+      }
+      if (q.kind === 'mc' || q.kind === 'multi') {
+        for (let k = 0; k < q.n; k++) {
+          let cls = 'opt';
+          if (q.kind === 'mc') {
+            if (st.sel[id] === k) cls += (r === '' ? ' opt-on' : (r === 'ok' ? ' opt-ok' : ' opt-no'));
+          } else {
+            const on = (st.sel[id] || []).indexOf(k) >= 0;
+            if (on) cls += (r === 'ok' ? ' opt-ok' : ' opt-on');
+          }
+          const pick = () => {
+            if (q.kind === 'mc') {
+              this.setState({ sel: Object.assign({}, this.state.sel, { [id]: k }), res: Object.assign({}, this.state.res, { [id]: '' }) });
+            } else {
+              const cur = (this.state.sel[id] || []).slice();
+              const at = cur.indexOf(k);
+              if (at >= 0) cur.splice(at, 1); else cur.push(k);
+              this.setState({ sel: Object.assign({}, this.state.sel, { [id]: cur }), res: Object.assign({}, this.state.res, { [id]: '' }) });
+            }
+          };
+          out[id + '_o' + k] = { cls, pick };
+        }
+      }
+    });
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
+    out.scoreTotal = graded.length;
+    out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
+    return {
+      toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', ...out };
+  }
+}
+</script>
+</body>
+</html>
