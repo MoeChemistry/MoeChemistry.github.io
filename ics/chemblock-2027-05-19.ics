@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MoeChemistry//Chemistry Help//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chemblock-2027-05-19@moechemistry.github.io
+DTSTAMP:20261223T000000Z
+DTSTART:20270519T173000Z
+DTEND:20270519T183000Z
+SUMMARY:ChemBlock: EOY Dimensional Analysis
+LOCATION:M-block
+DESCRIPTION:ChemBlock with Mrs. Miller\, 1:30-2:30 during M-block. Topic: 
+ EOY Dimensional Analysis. A short mini-lesson\, then practice with her he
+ lp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ChemBlock: EOY Dimensional Analysis
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

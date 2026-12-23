@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MoeChemistry//Chemistry Help//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chemblock-2027-02-08@moechemistry.github.io
+DTSTAMP:20261223T000000Z
+DTSTART:20270208T183000Z
+DTEND:20270208T193000Z
+SUMMARY:ChemBlock: Electron Configurations
+LOCATION:M-block
+DESCRIPTION:ChemBlock with Mrs. Miller\, 1:30-2:30 during M-block. Topic: 
+ Electron Configurations. A short mini-lesson\, then practice with her hel
+ p.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ChemBlock: Electron Configurations
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
