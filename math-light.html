@@ -141,7 +141,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       </div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Your turn: practice</h2>
       <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Use c = 3.0 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s. Convert MHz, nm and kJ first with conversion factors, and write Hz as s⁻¹. In Problems 1 and 2, the keys are shown for you. Type what your calculator shows and tap <strong>Check</strong>.</p>
-      <div style="padding: 14px 18px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">Answer in scientific notation?</strong> Type the number in the big box and the exponent in the small box after "× 10". For 2.37 × 10³, type <strong>2.37</strong> and <strong>3</strong>. For 3.5 × 10⁻², type <strong>3.5</strong> and <strong>-2</strong>. Not in scientific notation? Leave the small box empty.</div>
+      <div style="padding: 14px 18px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">Answer in scientific notation?</strong> When the answer is in scientific notation, you’ll see a small box after "× 10". Type the number in the big box and the exponent in the small box. For 2.37 × 10³, type <strong>2.37</strong> and <strong>3</strong>. For 3.5 × 10⁻², type <strong>3.5</strong> and <strong>-2</strong>. No small box? Just type a regular number.</div>
       <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border-radius: 12px; background: #F3F5F8">
         <span style="font-size: 16px; font-weight: 600; color: #3A4756">Which calculator are you using?</span>
         <sc-if value="{{is30}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{use30}}">TI-30XIIS</button><button type="button" class="btn2" onClick="{{use84}}">TI-84 Plus CE</button></sc-if>
@@ -157,7 +157,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t0.val}}" onChange="{{t0.onInput}}" onKeyDown="{{t0.onKey}}" placeholder="Calculator shows" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t0.exp}}" onChange="{{t0.onExp}}" onKeyDown="{{t0.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t0.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t0.exp}}" onChange="{{t0.onExp}}" onKeyDown="{{t0.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t0.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t0.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t0.toggle}}">{{t0.toggleLabel}}</button>
           </div>
@@ -179,7 +179,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t1.val}}" onChange="{{t1.onInput}}" onKeyDown="{{t1.onKey}}" placeholder="Calculator shows" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t1.exp}}" onChange="{{t1.onExp}}" onKeyDown="{{t1.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t1.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t1.exp}}" onChange="{{t1.onExp}}" onKeyDown="{{t1.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t1.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t1.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t1.toggle}}">{{t1.toggleLabel}}</button>
           </div>
@@ -197,7 +197,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           <div style="font-size: 20px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; white-space: nowrap; overflow-x: auto; padding: 6px 2px 10px">An FM station broadcasts at 101.1 MHz. What is its wavelength in meters?</div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t2.val}}" onChange="{{t2.onInput}}" onKeyDown="{{t2.onKey}}" placeholder="Meters" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t2.exp}}" onChange="{{t2.onExp}}" onKeyDown="{{t2.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t2.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t2.exp}}" onChange="{{t2.onExp}}" onKeyDown="{{t2.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t2.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t2.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t2.toggle}}">{{t2.toggleLabel}}</button>
           </div>
@@ -215,7 +215,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           <div style="font-size: 20px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; white-space: nowrap; overflow-x: auto; padding: 6px 2px 10px">A photon has 3.20 × 10⁻²² kJ of energy. What is its frequency in Hz?</div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t3.val}}" onChange="{{t3.onInput}}" onKeyDown="{{t3.onKey}}" placeholder="Hz" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t3.exp}}" onChange="{{t3.onExp}}" onKeyDown="{{t3.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t3.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t3.exp}}" onChange="{{t3.onExp}}" onKeyDown="{{t3.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t3.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t3.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t3.toggle}}">{{t3.toggleLabel}}</button>
           </div>
@@ -233,7 +233,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           <div style="font-size: 20px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; white-space: nowrap; overflow-x: auto; padding: 6px 2px 10px">Violet light has λ = 420 nm. What is the energy of one photon in joules?</div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t4.val}}" onChange="{{t4.onInput}}" onKeyDown="{{t4.onKey}}" placeholder="Joules" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t4.exp}}" onChange="{{t4.onExp}}" onKeyDown="{{t4.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t4.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t4.exp}}" onChange="{{t4.onExp}}" onKeyDown="{{t4.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t4.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t4.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t4.toggle}}">{{t4.toggleLabel}}</button>
           </div>
@@ -251,7 +251,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           <div style="font-size: 20px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; white-space: nowrap; overflow-x: auto; padding: 6px 2px 10px">A photon has 2.50 × 10⁻¹⁹ J of energy. What is its wavelength in nm?</div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t5.val}}" onChange="{{t5.onInput}}" onKeyDown="{{t5.onKey}}" placeholder="nm" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t5.exp}}" onChange="{{t5.onExp}}" onKeyDown="{{t5.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t5.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t5.exp}}" onChange="{{t5.onExp}}" onKeyDown="{{t5.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t5.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t5.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t5.toggle}}">{{t5.toggleLabel}}</button>
           </div>
@@ -269,7 +269,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
           <div style="font-size: 20px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; white-space: nowrap; overflow-x: auto; padding: 6px 2px 10px">A microwave oven uses 2450 MHz microwaves. What is the energy of one photon in joules?</div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <input type="text" class="ans" value="{{t6.val}}" onChange="{{t6.onInput}}" onKeyDown="{{t6.onKey}}" placeholder="Joules" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-            <span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t6.exp}}" onChange="{{t6.onExp}}" onKeyDown="{{t6.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span>
+            <sc-if value="{{t6.hasExp}}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{t6.exp}}" onChange="{{t6.onExp}}" onKeyDown="{{t6.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{t6.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
             <button type="button" class="btn" onClick="{{t6.check}}">Check</button>
             <button type="button" class="btn2" onClick="{{t6.toggle}}">{{t6.toggleLabel}}</button>
           </div>
@@ -508,7 +508,8 @@ class Component extends DCLogic {
     const st = this.state;
     const mk = (q, k) => {
       const r = st.res[q.id] || '';
-      const hasExp = q.mode !== 'int' && !q.noExp;
+      const hasExp = q.mode !== 'int' && !q.noExp && (!!q.sci || /^[^(]*× 10/.test(q.answer || ''));
+      const expOpt = hasExp && !q.sci && /\bor\b|=/.test(q.answer || '');
       const check = () => {
         const v = String(this.state.vals[q.id] || '').trim();
         const x = String(this.state.exps[q.id] || '').trim().replace(/[−–—]/g, '-');
@@ -516,7 +517,7 @@ class Component extends DCLogic {
         this.setState({ res: Object.assign({}, this.state.res, { [q.id]: grade(q, raw) }) });
       };
       return {
-        num: (k + 1) + '.', prompt: q.prompt, hasExp,
+        num: (k + 1) + '.', prompt: q.prompt, hasExp, expOpt,
         val: st.vals[q.id] || '', exp: st.exps[q.id] || '',
         onInput: (e) => this.setState({ vals: Object.assign({}, this.state.vals, { [q.id]: e.target.value }), res: Object.assign({}, this.state.res, { [q.id]: '' }) }),
         onExp: (e) => this.setState({ exps: Object.assign({}, this.state.exps, { [q.id]: e.target.value }), res: Object.assign({}, this.state.res, { [q.id]: '' }) }),

@@ -167,7 +167,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       </div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Your turn: practice</h2>
       <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Type your answer and tap <strong>Check</strong>. Stuck? Tap <strong>Show answer</strong> to see how it's done.</p>
-      <div style="padding: 14px 18px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">Answer in scientific notation?</strong> Type the number in the big box and the exponent in the small box after "× 10". For 2.37 × 10³, type <strong>2.37</strong> and <strong>3</strong>. For 3.5 × 10⁻², type <strong>3.5</strong> and <strong>-2</strong>. Not in scientific notation? Leave the small box empty.</div>
+      <div style="padding: 14px 18px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">Answer in scientific notation?</strong> When the answer is in scientific notation, you’ll see a small box after "× 10". Type the number in the big box and the exponent in the small box. For 2.37 × 10³, type <strong>2.37</strong> and <strong>3</strong>. For 3.5 × 10⁻², type <strong>3.5</strong> and <strong>-2</strong>. No small box? Just type a regular number.</div>
       <div style="display: flex; flex-direction: column; gap: 14px">
         <sc-for list="{{qs}}" as="q" hint-placeholder-count="3">
           <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 10px; gap: 14px">
@@ -177,7 +177,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
               <input type="text" class="ans" value="{{q.val}}" onChange="{{q.onInput}}" onKeyDown="{{q.onKey}}" placeholder="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
-              <sc-if value="{{q.hasExp}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{q.exp}}" onChange="{{q.onExp}}" onKeyDown="{{q.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if>
+              <sc-if value="{{q.hasExp}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{q.exp}}" onChange="{{q.onExp}}" onKeyDown="{{q.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></sc-if><sc-if value="{{q.expOpt}}"><span style="font-size: 13px; color: #4A5868; align-self: center">(× 10 is optional)</span></sc-if>
               <button type="button" class="btn" onClick="{{q.check}}">Check</button>
               <button type="button" class="btn2" onClick="{{q.toggle}}">{{q.toggleLabel}}</button>
               
@@ -408,7 +408,8 @@ class Component extends DCLogic {
     const st = this.state;
     const mk = (q, k) => {
       const r = st.res[q.id] || '';
-      const hasExp = q.mode !== 'int' && !q.noExp;
+      const hasExp = q.mode !== 'int' && !q.noExp && (!!q.sci || /^[^(]*× 10/.test(q.answer || ''));
+      const expOpt = hasExp && !q.sci && /\bor\b|=/.test(q.answer || '');
       const check = () => {
         const v = String(this.state.vals[q.id] || '').trim();
         const x = String(this.state.exps[q.id] || '').trim().replace(/[−–—]/g, '-');
@@ -416,7 +417,7 @@ class Component extends DCLogic {
         this.setState({ res: Object.assign({}, this.state.res, { [q.id]: grade(q, raw) }) });
       };
       return {
-        num: (k + 1) + '.', prompt: q.prompt, hasExp,
+        num: (k + 1) + '.', prompt: q.prompt, hasExp, expOpt,
         val: st.vals[q.id] || '', exp: st.exps[q.id] || '',
         onInput: (e) => this.setState({ vals: Object.assign({}, this.state.vals, { [q.id]: e.target.value }), res: Object.assign({}, this.state.res, { [q.id]: '' }) }),
         onExp: (e) => this.setState({ exps: Object.assign({}, this.state.exps, { [q.id]: e.target.value }), res: Object.assign({}, this.state.res, { [q.id]: '' }) }),
