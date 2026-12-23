@@ -51,7 +51,7 @@ html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
 .mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
-.calbtn{padding:9px 14px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.calbtn-on{background:#0B233C;border-color:#0B233C;color:#ffffff}html.dark .calbtn{background:#17212C;border-color:#3B4D61;color:#E6EDF5}html.dark .calbtn-on{background:#E2C46A;border-color:#E2C46A;color:#0B233C}</style>
+.calbtn{padding:9px 14px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.calbtn-on{background:#0B233C;border-color:#0B233C;color:#ffffff}html.dark .calbtn{background:#17212C;border-color:#3B4D61;color:#E6EDF5}html.dark .calbtn-on{background:#E2C46A;border-color:#E2C46A;color:#0B233C}.calhelp{background:#FFF6D6;border:1.5px solid #E2C46A;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-width:760px}.calhelp ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5;color:#1B2733}html.dark .calhelp{background:#2A2412;border-color:#B8962F}html.dark .calhelp ol{color:#E6EDF5}html.dark .calhelp h3{color:#F0D27A!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -91,7 +91,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       <div style="display: flex; flex-direction: column; gap: 4px">
         <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Who it's for</span>
         <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #0B233C">CP1 Chemistry</span>
-        <span style="font-size: 15px; color: #4A5868">Practice one specific topic</span>
+        <span style="font-size: 15px; color: #4A5868">Practice a specific topic</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 4px">
         <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">When</span>
@@ -109,8 +109,8 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
   <section style="max-width: 1180px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 24px">
     <div style="display: flex; flex-direction: column; gap: 10px">
       <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 40px; font-weight: 700; color: #0B233C">Dates &amp; topics</h2>
-      <p style="margin: 0; max-width: 680px; font-size: 17px; line-height: 1.55; color: #4A5868">Each ChemBlock covers one topic. Please accept the ChemBlocks in Outlook. Want a reminder? Click <strong style="color: #0B233C">Add to Outlook</strong>, then click <strong style="color: #0B233C">Save</strong>.</p>
-      <div role="group" aria-label="How to add dates to your calendar" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #3A4756">Add dates with:</span><button type="button" class="{{cal.appCls}}" onClick="{{cal.useApp}}" aria-pressed="{{cal.appOn}}">Outlook app</button><button type="button" class="{{cal.webCls}}" onClick="{{cal.useWeb}}" aria-pressed="{{cal.webOn}}">Outlook on the web</button><span style="flex-basis: 100%; font-size: 14px; color: #4A5868">{{cal.tip}}</span></div>
+      <p style="margin: 0; max-width: 680px; font-size: 17px; line-height: 1.55; color: #4A5868">Each ChemBlock covers one topic. Please accept the ChemBlocks in Outlook. Want a reminder? Add any ChemBlock to your calendar with the steps below.</p>
+      <div class="calhelp" role="region" aria-label="How to add a date to your calendar"><h3 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; font-weight: 700; color: #6B4E00">📅 How to add a date to your calendar</h3><div role="group" aria-label="Choose how to add dates" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #3A4756">I use:</span><button type="button" class="{{cal.appCls}}" onClick="{{cal.useApp}}" aria-pressed="{{cal.appOn}}">Outlook app</button><button type="button" class="{{cal.webCls}}" onClick="{{cal.useWeb}}" aria-pressed="{{cal.webOn}}">Outlook on the web</button></div><sc-if value="{{cal.isApp}}"><ol><li>Click <strong>Add to Outlook</strong> next to a topic below. A calendar file downloads.</li><li>Open the file: click it in your browser’s downloads (the ⬇ button at the top right in Chrome or Edge), or find it in your <strong>Downloads</strong> folder.</li><li>Outlook opens the event. Click <strong>Save &amp; Close</strong>.</li></ol><span style="font-size: 14px; color: #4A5868">No Outlook app, like on a Chromebook? Choose <strong>Outlook on the web</strong> above.</span></sc-if><sc-if value="{{cal.isWeb}}"><ol><li>Click <strong>Add to Outlook</strong> next to a topic below. Outlook opens in a new tab.</li><li>Sign in with your school account if it asks.</li><li>Click <strong>Save</strong>.</li></ol></sc-if></div>
     </div>
     <div style="max-width: 900px; width: 100%; overflow-x: auto; border: 1px solid #D5DDE6; border-radius: 12px">
       <table class="t" style="width: 100%; font-size: 16px">
@@ -189,7 +189,7 @@ class Component extends DCLogic {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     if (!this.__cm) this.__cm = calMode();
     const web = this.__cm === 'web';
-    const cal = { tg: web ? '_blank' : '_self', appOn: web ? 'false' : 'true', webOn: web ? 'true' : 'false',
+    const cal = { isApp: !web, isWeb: web, tg: web ? '_blank' : '_self', appOn: web ? 'false' : 'true', webOn: web ? 'true' : 'false',
       appCls: web ? 'calbtn' : 'calbtn calbtn-on', webCls: web ? 'calbtn calbtn-on' : 'calbtn',
       tip: web ? 'Opens Outlook in your browser. Sign in with your school account if it asks.' : 'Opens a calendar file in the Outlook app on your computer. No Outlook app (like on a Chromebook)? Choose Outlook on the web.',
       useApp: () => { this.__cm = calMode('app'); this.setState({ __cal: 'app' }); },
