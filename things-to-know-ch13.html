@@ -43,7 +43,10 @@ html.dark .tk-on .bx{background:#1E7A46;border-color:#4CC07A}
 html.dark .tk-grid td,html.dark .tk-grid th{border-color:#2F4052}
 html.dark .tk-grid th{background:#1A2B3D;color:#E6EDF5}
 html.dark .tk-bar{background:#2F4052}
-@media print{.tk{border:none;padding:4px 0}}
+.score{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#0B233C;color:#ffffff;font-size:15px;box-shadow:0 4px 14px rgba(11,35,60,0.25)}
+html.dark .score{background:#E2C46A;color:#0B233C}
+footer{padding-bottom:64px}
+@media print{.tk{border:none;padding:4px 0}.score{display:none}}
 /*mch-dark-v3*/
 html.dark body{background:#101820!important}
 html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
@@ -137,6 +140,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       <button type="button" class="{{k15.cls}}" onClick="{{k15.toggle}}" aria-pressed="{{k15.pressed}}"><span class="bx">{{k15.mark}}</span><span class="tx">I can apply what I learned in this chapter’s labs.</span></button>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px"></div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px"><a href="test-reviews.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← All test reviews</a><a href="review-ch13-cp1.html" style="padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Practice online – CP1</a><button type="button" class="btn2" onClick="{{clearAll}}">Clear my checks</button></div>
+      <div class="score" aria-hidden="true">✓ <strong>{{done}} / {{total}}</strong>&nbsp;known</div>
   </div>
   <footer style="border-top: 1px solid #E1E6EC">
     <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
