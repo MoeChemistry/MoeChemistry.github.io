@@ -94,7 +94,7 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
       <a href="index.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All help options</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chemistry help</p>
       <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5.5vw, 56px); line-height: 1.05">Flashcards &amp; Crosswords</h1>
-      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.55; color: #D3DCE6">Pick a deck below: things to memorize all year, or each chapter's test vocabulary. Read the front, answer in your head, then tap the card to check yourself. Want to print something? The gold ✎ crosswords are next to the decks they go with.</p>
+      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.55; color: #D3DCE6">Everything for each chapter is in one place: the test vocabulary, the things to memorize and the gold ✎ crosswords. Read the front, answer in your head, then tap the card to check yourself.</p>
     </div>
   </section>
 </sc-if>
@@ -111,17 +111,17 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
   <section style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 28px">
 
 <sc-if value="{{inList}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; padding: 16px 20px; border-radius: 10px; background: #F3F5F8; font-size: 16px; line-height: 1.5; color: #3A4756"><strong style="color: #0B233C">Everything to memorize is here:</strong> test vocabulary for Chapters 2–18, plus the metric prefixes, English ↔ metric conversions, the 55 elements, the polyatomic ions, the Type III prefixes, the first 10 hydrocarbons, the Honors Latin names and solubility rules, electron configurations, VSEPR geometries and the gas laws. Vocabulary uses the exact definitions you'll see on the test. Decks marked Honors or CP1 are only for that class. Tap a deck to start studying.</p>
+<p style="margin: 0; padding: 16px 20px; border-radius: 10px; background: #F3F5F8; font-size: 16px; line-height: 1.5; color: #3A4756"><strong style="color: #0B233C">Everything is sorted by semester and chapter.</strong> Each chapter has its test vocabulary, the things to memorize, and any crosswords (✎). Vocabulary uses the exact definitions you'll see on the test. Decks marked Honors or CP1 are only for that class. Tap a deck to start studying.</p>
 
     <div style="display: flex; flex-direction: column; gap: 0; border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff">
-      <div style="padding: 24px 24px 22px">
-      <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="padding: 24px 24px 22px;">
+      <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; flex-direction: column; gap: 2px">
-          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Memorize</h2>
-          <span style="font-size: 15px; color: #4A5868">Things you need to know all year, sorted by the chapter where they first come up</span>
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">First Semester</h2>
+          <span style="font-size: 15px; color: #4A5868">Chapters 2–9</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 16px">
-          <sc-for list="{{memGroups}}" as="grp" hint-placeholder-count="4">
+          <sc-for list="{{sem1Groups}}" as="grp" hint-placeholder-count="4">
             <div style="display: flex; flex-direction: column; gap: 8px">
               <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6D1F">{{grp.label}}</span>
               <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -140,25 +140,6 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
             </div>
           </sc-for>
         </div>
-        <sc-if value="{{hasPdfMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 16px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 15px; color: #3A3320">{{pdfMsg}}</p></sc-if>
-      </div>
-      </div>
-      <div style="padding: 22px 24px; border-top: 1px solid #E1E6EC">
-      <div style="display: flex; flex-direction: column; gap: 12px">
-        <div style="display: flex; flex-direction: column; gap: 2px">
-          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">First Semester Vocabulary</h2>
-          <span style="font-size: 15px; color: #4A5868">Chapters 2–9</span>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <sc-for list="{{chips1}}" as="chip" hint-placeholder-count="3">
-            <sc-if value="{{chip.active}}" hint-placeholder-val="{{ false }}">
-              <button type="button" onClick="{{chip.pick}}" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{chip.name}}</button>
-            </sc-if>
-            <sc-if value="{{chip.inactive}}" hint-placeholder-val="{{ true }}">
-              <button type="button" class="chip" onClick="{{chip.pick}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{chip.name}}</button>
-            </sc-if>
-          </sc-for>
-        </div>
         <!-- comic slot 1: one comic shows per month, rotating through this list -->
         <sc-if value="{{c1_0}}" hint-placeholder-val="{{ true }}">
           <figure style="margin: 8px 0 0; align-self: center; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px">
@@ -167,20 +148,30 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
         </sc-if>
       </div>
       </div>
-      <div style="padding: 22px 24px 24px; border-top: 1px solid #E1E6EC">
-      <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="padding: 22px 24px 24px; border-top: 1px solid #E1E6EC;">
+      <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; flex-direction: column; gap: 2px">
-          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Second Semester Vocabulary</h2>
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Second Semester</h2>
           <span style="font-size: 15px; color: #4A5868">Chapters 10–18</span>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <sc-for list="{{chips2}}" as="chip" hint-placeholder-count="3">
-            <sc-if value="{{chip.active}}" hint-placeholder-val="{{ false }}">
-              <button type="button" onClick="{{chip.pick}}" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{chip.name}}</button>
-            </sc-if>
-            <sc-if value="{{chip.inactive}}" hint-placeholder-val="{{ true }}">
-              <button type="button" class="chip" onClick="{{chip.pick}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{chip.name}}</button>
-            </sc-if>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <sc-for list="{{sem2Groups}}" as="grp" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6D1F">{{grp.label}}</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <sc-for list="{{grp.chips}}" as="chip" hint-placeholder-count="3">
+                <sc-if value="{{chip.active}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{chip.pick}}" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+                </sc-if>
+                <sc-if value="{{chip.inactive}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="chip" onClick="{{chip.pick}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{chip.name}}</button>
+                </sc-if>
+              </sc-for>
+              <sc-for list="{{grp.puzzles}}" as="pz" hint-placeholder-count="1">
+                <button type="button" onClick="{{pz.get}}" style="font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1.5px dashed #C9A227; background: #FFF9E8; color: #6B5313; font-size: 15px; font-weight: 600; text-decoration: none">✎ {{pz.name}}</button>
+              </sc-for>
+              </div>
+            </div>
           </sc-for>
         </div>
         <!-- comic slot 2: one comic shows per month, rotating through this list -->
@@ -194,7 +185,7 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
       <div style="padding: 22px 24px 24px; border-top: 1px solid #E1E6EC">
       <div style="display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; flex-direction: column; gap: 2px">
-          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Vocabulary Crosswords</h2>
+          <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Whole-Year Vocabulary Crosswords</h2>
           <span style="font-size: 15px; color: #4A5868">Test vocabulary from the whole year. Print it out and solve it.</span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -388,6 +379,14 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
         <img src="images/crossword-gases-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
       </figure>
     </sc-if>
+<sc-if value="{{pz10}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-liquids-solids-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-liquids-solids-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
 </sc-if>
   </section>
 
@@ -403,7 +402,7 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
 // VOCABULARY: one deck per chapter. Each card is { term, def }.
 const DECKS = [
  {
-  "name": "Chapter 2",
+  "name": "Chapter 2 Vocabulary",
   "cards": [
    {
     "term": "Measurement",
@@ -453,7 +452,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapters 3–4",
+  "name": "Chapters 3–4 Vocabulary",
   "cards": [
    {
     "term": "Matter",
@@ -619,7 +618,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 5",
+  "name": "Chapter 5 Vocabulary",
   "cards": [
    {
     "term": "Acid",
@@ -649,7 +648,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapters 6–7",
+  "name": "Chapters 6–7 Vocabulary",
   "cards": [
    {
     "term": "Chemical reaction",
@@ -719,7 +718,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapters 8–9 (Honors)",
+  "name": "Chapters 8–9 Vocabulary – Honors",
   "cards": [
    {
     "term": "Atomic mass unit (amu)",
@@ -781,7 +780,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 8 (CP1)",
+  "name": "Chapter 8 Vocabulary – CP1",
   "cards": [
    {
     "term": "Atomic mass unit (amu)",
@@ -823,7 +822,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 9 (CP1)",
+  "name": "Chapter 9 Vocabulary – CP1",
   "cards": [
    {
     "term": "Limiting reactant",
@@ -853,7 +852,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 10",
+  "name": "Chapter 10 Vocabulary",
   "cards": [
    {
     "term": "Energy",
@@ -923,7 +922,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 11",
+  "name": "Chapter 11 Vocabulary",
   "cards": [
    {
     "term": "Electromagnetic radiation",
@@ -993,7 +992,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 12",
+  "name": "Chapter 12 Vocabulary",
   "cards": [
    {
     "term": "Bond",
@@ -1075,7 +1074,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 13",
+  "name": "Chapter 13 Vocabulary",
   "cards": [
    {
     "term": "Barometer",
@@ -1149,7 +1148,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 14",
+  "name": "Chapter 14 Vocabulary",
   "cards": [
    {
     "term": "Alloy",
@@ -1235,7 +1234,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapter 15",
+  "name": "Chapter 15 Vocabulary",
   "cards": [
    {
     "term": "Aqueous solution",
@@ -1297,7 +1296,7 @@ const DECKS = [
   "big": false
  },
  {
-  "name": "Chapters 16–18 (Honors)",
+  "name": "Chapters 16–18 Vocabulary – Honors",
   "cards": [
    {
     "term": "Acid",
@@ -2938,8 +2937,8 @@ const DECKS = [
 ];
 
 const COMIC_SLOTS = [1, 1];
-const PZ_KEYS = ["images/crossword-elements-1.png|images/crossword-elements-2.png", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png", "images/crossword-naming-1.png|images/crossword-naming-2.png", "images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png", "images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png", "images/sudoku-1.png", "images/crossword-electrons-1.png|images/crossword-electrons-2.png", "images/crossword-bonding-1.png|images/crossword-bonding-2.png", "images/crossword-gases-1.png|images/crossword-gases-2.png"];
-const MEM_GROUPS = [["Chapter 2", ["Metric Prefixes (12)", "English ↔ Metric (3)"], []], ["Chapters 3 & 4", ["Elements (55)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], ["Chapter 5", ["Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], ["Chapters 6 & 7", ["Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], ["Chapter 11", ["Electron Configurations (55)"], [["Crossword: Electron Configurations", "images/crossword-electrons-1.png|images/crossword-electrons-2.png"]]], ["Chapter 12", ["Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], [["Crossword: Chemical Bonding", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"]]], ["Chapter 13", ["Gas Laws (20)"], [["Crossword: Gases", "images/crossword-gases-1.png|images/crossword-gases-2.png"]]], ["Chapter 14", ["Intermolecular Forces & Solids (44)"], []]];
+const PZ_KEYS = ["images/crossword-elements-1.png|images/crossword-elements-2.png", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png", "images/crossword-naming-1.png|images/crossword-naming-2.png", "images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png", "images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png", "images/sudoku-1.png", "images/crossword-electrons-1.png|images/crossword-electrons-2.png", "images/crossword-bonding-1.png|images/crossword-bonding-2.png", "images/crossword-gases-1.png|images/crossword-gases-2.png", "images/crossword-liquids-solids-1.png|images/crossword-liquids-solids-2.png"];
+const MEM_GROUPS = [[1, "Chapter 2", ["Chapter 2 Vocabulary", "Metric Prefixes (12)", "English ↔ Metric (3)"], []], [1, "Chapters 3 & 4", ["Chapters 3–4 Vocabulary", "Elements (55)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], [1, "Chapter 5", ["Chapter 5 Vocabulary", "Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], [1, "Chapters 6 & 7", ["Chapters 6–7 Vocabulary", "Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], [1, "Chapters 8 & 9", ["Chapters 8–9 Vocabulary – Honors", "Chapter 8 Vocabulary – CP1", "Chapter 9 Vocabulary – CP1"], []], [2, "Chapter 10", ["Chapter 10 Vocabulary"], []], [2, "Chapter 11", ["Chapter 11 Vocabulary", "Electron Configurations (55)"], [["Crossword: Electron Configurations", "images/crossword-electrons-1.png|images/crossword-electrons-2.png"]]], [2, "Chapter 12", ["Chapter 12 Vocabulary", "Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], [["Crossword: Chemical Bonding", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"]]], [2, "Chapter 13", ["Chapter 13 Vocabulary", "Gas Laws (20)"], [["Crossword: Gases", "images/crossword-gases-1.png|images/crossword-gases-2.png"]]], [2, "Chapter 14", ["Chapter 14 Vocabulary", "Intermolecular Forces & Solids (44)"], [["Crossword: Liquids & Solids – CP1 & Honors", "images/crossword-liquids-solids-1.png|images/crossword-liquids-solids-2.png"]]], [2, "Chapter 15", ["Chapter 15 Vocabulary"], []], [2, "Chapters 16–18", ["Chapters 16–18 Vocabulary – Honors"], []]];
 
 function __mchDark(set) {
   let on;
@@ -2969,7 +2968,7 @@ class Component extends DCLogic {
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   getPdf(urls, name) {
-    this.setState({ view: 'puzzle', pzName: name.replace(/^Crossword: /, '') + ' Crossword', pzImgs: urls.split('|') });
+    this.setState({ view: 'puzzle', pzName: (() => { const n = name.replace(/^Crossword: /, ''); const k = n.indexOf(' – '); return k < 0 ? n + ' Crossword' : n.slice(0, k) + ' Crossword' + n.slice(k); })(), pzImgs: urls.split('|') });
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   goList() {
@@ -2986,7 +2985,7 @@ class Component extends DCLogic {
     const i = Math.min(this.state.i, Math.max(n - 1, 0));
     const card = deck.cards[order[i]] || { term: '', def: '' };
     const setKnown = (list) => this.saveKnown(Object.assign({}, this.state.known || {}, { [deck.name]: list }));
-    const grpOf = (d) => { if (d.sem === 1) return 'First semester vocabulary'; if (d.sem === 2) return 'Second semester vocabulary'; const g = MEM_GROUPS.find(g => g[1].indexOf(d.name) >= 0); return g ? 'Memorize · ' + g[0] : 'Memorize'; };
+    const grpOf = (d) => { const g = MEM_GROUPS.find(g => g[2].indexOf(d.name) >= 0); return g ? (g[0] === 1 ? 'First semester' : 'Second semester') + ' · ' + g[1] : 'Flashcards'; };
     return {
       toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark',
       inList: this.state.view !== 'study' && this.state.view !== 'puzzle',
@@ -3008,7 +3007,7 @@ class Component extends DCLogic {
       hasPdfMsg: !!this.state.pdfMsg,
       pdfMsg: this.state.pdfMsg || '',
       deckGroup: grpOf(deck),
-      memGroups: MEM_GROUPS.map(([label, names, puzzles]) => ({
+      ...Object.fromEntries([1, 2].map(sem => ['sem' + sem + 'Groups', MEM_GROUPS.filter(g => g[0] === sem).map(([gs, label, names, puzzles]) => ({
         label,
         puzzles: (puzzles || []).map(([name, url]) => ({ name, url, get: () => this.getPdf(url, name) })),
         chips: names.map(nm => DECKS.findIndex(d => d.name === nm)).filter(k => k >= 0).map(k => ({
@@ -3017,7 +3016,7 @@ class Component extends DCLogic {
           inactive: k !== this.state.deck,
           pick: () => this.open(k)
         }))
-      })),
+      }))])),
       chips0: DECKS.map((d, k) => ({
         name: d.name,
         active: k === this.state.deck,
