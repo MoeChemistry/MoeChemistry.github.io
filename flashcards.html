@@ -379,6 +379,14 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
         <img src="images/crossword-bonding-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
       </figure>
     </sc-if>
+<sc-if value="{{pz9}}" hint-placeholder-val="{{ false }}">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <figcaption style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 1 · Puzzle</figcaption>
+        <img src="images/crossword-gases-1.png" alt="Crossword grid" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+        <figcaption style="align-self: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Page 2 · Clues</figcaption>
+        <img src="images/crossword-gases-2.png" alt="Crossword clues" style="width: 100%; max-width: 850px; height: auto; border: 1px solid #DCE3EB; border-radius: 8px; background: #ffffff">
+      </figure>
+    </sc-if>
 </sc-if>
   </section>
 
@@ -2740,8 +2748,8 @@ const DECKS = [
 ];
 
 const COMIC_SLOTS = [1, 1];
-const PZ_KEYS = ["images/crossword-elements-1.png|images/crossword-elements-2.png", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png", "images/crossword-naming-1.png|images/crossword-naming-2.png", "images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png", "images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png", "images/sudoku-1.png", "images/crossword-electrons-1.png|images/crossword-electrons-2.png", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"];
-const MEM_GROUPS = [["Chapter 2", ["Metric Prefixes (12)", "English ↔ Metric (3)"], []], ["Chapters 3 & 4", ["Elements (55)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], ["Chapter 5", ["Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], ["Chapters 6 & 7", ["Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], ["Chapter 11", ["Electron Configurations (55)"], [["Crossword: Electron Configurations", "images/crossword-electrons-1.png|images/crossword-electrons-2.png"]]], ["Chapter 12", ["Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], [["Crossword: Chemical Bonding", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"]]], ["Chapter 13", ["Gas Laws (20)"], []]];
+const PZ_KEYS = ["images/crossword-elements-1.png|images/crossword-elements-2.png", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png", "images/crossword-naming-1.png|images/crossword-naming-2.png", "images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png", "images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png", "images/sudoku-1.png", "images/crossword-electrons-1.png|images/crossword-electrons-2.png", "images/crossword-bonding-1.png|images/crossword-bonding-2.png", "images/crossword-gases-1.png|images/crossword-gases-2.png"];
+const MEM_GROUPS = [["Chapter 2", ["Metric Prefixes (12)", "English ↔ Metric (3)"], []], ["Chapters 3 & 4", ["Elements (55)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], ["Chapter 5", ["Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], ["Chapters 6 & 7", ["Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], ["Chapter 11", ["Electron Configurations (55)"], [["Crossword: Electron Configurations", "images/crossword-electrons-1.png|images/crossword-electrons-2.png"]]], ["Chapter 12", ["Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], [["Crossword: Chemical Bonding", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"]]], ["Chapter 13", ["Gas Laws (20)"], [["Crossword: Gases", "images/crossword-gases-1.png|images/crossword-gases-2.png"]]]];
 
 function __mchDark(set) {
   let on;
