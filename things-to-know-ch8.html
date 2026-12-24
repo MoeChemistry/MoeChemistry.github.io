@@ -137,8 +137,9 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       <button type="button" class="{{k8.cls}}" onClick="{{k8.toggle}}" aria-pressed="{{k8.pressed}}"><span class="bx">{{k8.mark}}</span><span class="tx">I can write the <strong>empirical formula</strong> from a molecular formula.</span></button>
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Before the test</h2>
       <button type="button" class="{{k9.cls}}" onClick="{{k9.toggle}}" aria-pressed="{{k9.pressed}}"><span class="bx">{{k9.mark}}</span><span class="tx">I know all of the chapter vocabulary.</span></button>
-      <button type="button" class="{{k10.cls}}" onClick="{{k10.toggle}}" aria-pressed="{{k10.pressed}}"><span class="bx">{{k10.mark}}</span><span class="tx">I remember what I learned before: naming and formulas, polyatomic ions, diatomic elements, significant figures and balancing equations.</span></button>
-      <button type="button" class="{{k11.cls}}" onClick="{{k11.toggle}}" aria-pressed="{{k11.pressed}}"><span class="bx">{{k11.mark}}</span><span class="tx">I can apply what I learned in this chapter’s labs.</span></button>
+      <button type="button" class="{{k10.cls}}" onClick="{{k10.toggle}}" aria-pressed="{{k10.pressed}}"><span class="bx">{{k10.mark}}</span><span class="tx">I understand the homework questions and the in-class practice problems.</span></button>
+      <button type="button" class="{{k11.cls}}" onClick="{{k11.toggle}}" aria-pressed="{{k11.pressed}}"><span class="bx">{{k11.mark}}</span><span class="tx">I remember what I learned before: naming and formulas, polyatomic ions, diatomic elements, significant figures and balancing equations.</span></button>
+      <button type="button" class="{{k12.cls}}" onClick="{{k12.toggle}}" aria-pressed="{{k12.pressed}}"><span class="bx">{{k12.mark}}</span><span class="tx">I can apply what I learned in this chapter’s labs.</span></button>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px"></div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px"><a href="test-reviews.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← All test reviews</a><a href="review-ch8-cp1.html" style="padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Work the Online Test Review</a><button type="button" class="btn2" onClick="{{clearAll}}">Clear my checks</button></div>
       <div class="score" aria-hidden="true">✓ <strong>{{done}} / {{total}}</strong>&nbsp;known</div>
@@ -153,7 +154,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
 
-const IDS = ["k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8", "k9", "k10", "k11"];
+const IDS = ["k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8", "k9", "k10", "k11", "k12"];
 const KEY = "mch-ttk-Ch8";
 function __mchDark(set) {
   let on;
