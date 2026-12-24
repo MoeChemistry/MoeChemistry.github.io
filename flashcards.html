@@ -258,6 +258,7 @@ html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
         <button type="button" class="fc" onClick="{{flip}}" aria-label="Flashcard showing the word. Tap to flip back." style="width: 100%; min-height: 280px; padding: 40px 32px; border-radius: 18px; border: 1.5px solid #0B233C; background: #0B233C; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
           <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">{{backAsk}}</span>
           <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: {{termSize}}; font-weight: 700; line-height: 1.25; color: #ffffff">{{term}}</span>
+          <sc-if value="{{hasPic}}" hint-placeholder-val="{{ false }}"><img data-dc-src="{{pic}}" alt="Diagram" style="display: block; width: 100%; max-width: 480px; height: auto; border-radius: 12px; background: #ffffff"></sc-if>
           <sc-if value="{{hasFull}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Complete</span><span style="font-size: 21px; font-weight: 600; line-height: 1.5; color: #ffffff">{{full}}</span></span></sc-if>
           <span style="font-size: 14px; color: #C3CEDA">Tap to flip back</span>
         </button>
@@ -2758,71 +2759,71 @@ const DECKS = [
   "cards": [
    {
     "def": "Intermolecular forces — what are they?",
-    "term": "Weak attractions between molecules"
+    "term": "Weak attractions between molecules", "pic": "images/imf-intra.png"
    },
    {
     "def": "Intramolecular forces — what are they?",
-    "term": "The chemical bonds that hold the atoms of a molecule together"
+    "term": "The chemical bonds that hold the atoms of a molecule together", "pic": "images/imf-intra.png"
    },
    {
     "def": "Which are stronger: intermolecular or intramolecular forces?",
-    "term": "Intramolecular forces (the bonds within a molecule)"
+    "term": "Intramolecular forces (the bonds within a molecule)", "pic": "images/imf-intra.png"
    },
    {
     "def": "When water boils, which forces are broken?",
-    "term": "Intermolecular forces — the H₂O molecules stay together"
+    "term": "Intermolecular forces — the H₂O molecules stay together", "pic": "images/imf-boil.png"
    },
    {
     "def": "The three intermolecular forces, weakest to strongest",
-    "term": "London dispersion forces < dipole-dipole < hydrogen bonding"
+    "term": "London dispersion forces < dipole-dipole < hydrogen bonding", "pic": "images/imf-order.png"
    },
    {
     "def": "Which molecules have London dispersion forces (LDF)?",
-    "term": "All of them — it is the only force in nonpolar molecules and noble gases"
+    "term": "All of them — it is the only force in nonpolar molecules and noble gases", "pic": "images/imf-ldf.png"
    },
    {
     "def": "Which molecules have dipole-dipole forces?",
-    "term": "Polar molecules"
+    "term": "Polar molecules", "pic": "images/imf-dipole.png"
    },
    {
     "def": "Which molecules have hydrogen bonding?",
-    "term": "Molecules with H bonded directly to N, O or F"
+    "term": "Molecules with H bonded directly to N, O or F", "pic": "images/imf-hbond.png"
    },
    {
     "def": "Strongest IMF in CH₄",
-    "term": "London dispersion forces (CH₄ is nonpolar)"
+    "term": "London dispersion forces (CH₄ is nonpolar)", "pic": "images/imf-ldf.png"
    },
    {
     "def": "Strongest IMF in CO₂",
-    "term": "London dispersion forces (CO₂ is nonpolar)"
+    "term": "London dispersion forces (CO₂ is nonpolar)", "pic": "images/imf-ldf.png"
    },
    {
     "def": "Strongest IMF in HCl",
-    "term": "Dipole-dipole (HCl is polar)"
+    "term": "Dipole-dipole (HCl is polar)", "pic": "images/imf-dipole.png"
    },
    {
     "def": "Strongest IMF in H₂O",
-    "term": "Hydrogen bonding (H bonded to O)"
+    "term": "Hydrogen bonding (H bonded to O)", "pic": "images/imf-hbond.png"
    },
    {
     "def": "Strongest IMF in NH₃",
-    "term": "Hydrogen bonding (H bonded to N)"
+    "term": "Hydrogen bonding (H bonded to N)", "pic": "images/imf-hbond.png"
    },
    {
     "def": "High vapor pressure means the IMFs are…",
-    "term": "Weak"
+    "term": "Weak", "pic": "images/imf-vp.png"
    },
    {
     "def": "Low vapor pressure means the IMFs are…",
-    "term": "Strong"
+    "term": "Strong", "pic": "images/imf-vp.png"
    },
    {
     "def": "Stronger IMFs — does the boiling point go up or down?",
-    "term": "Up — stronger IMFs mean a higher boiling point"
+    "term": "Up — stronger IMFs mean a higher boiling point", "pic": "images/imf-vp.png"
    },
    {
     "def": "A volatile liquid (evaporates easily) has strong or weak IMFs?",
-    "term": "Weak IMFs — high vapor pressure and low boiling point"
+    "term": "Weak IMFs — high vapor pressure and low boiling point", "pic": "images/imf-vp.png"
    },
    {
     "def": "Stronger IMFs — higher or lower surface tension?",
@@ -2830,107 +2831,107 @@ const DECKS = [
    },
    {
     "def": "Two substances with only LDF: one has more electrons. Which has the higher boiling point?",
-    "term": "The one with more electrons — its LDF are stronger"
+    "term": "The one with more electrons — its LDF are stronger", "pic": "images/imf-size.png"
    },
    {
     "def": "F₂ or I₂ — which has the higher boiling point?",
-    "term": "I₂ — more electrons, so stronger LDF"
+    "term": "I₂ — more electrons, so stronger LDF", "pic": "images/imf-size.png"
    },
    {
     "def": "CH₄ or C₈H₁₈ — which has the lower vapor pressure?",
-    "term": "C₈H₁₈ — more electrons, so stronger LDF"
+    "term": "C₈H₁₈ — more electrons, so stronger LDF", "pic": "images/imf-size.png"
    },
    {
     "def": "H₂O or H₂S — which has the higher boiling point?",
-    "term": "H₂O — it has hydrogen bonding; H₂S does not"
+    "term": "H₂O — it has hydrogen bonding; H₂S does not", "pic": "images/imf-hbond.png"
    },
    {
     "def": "Two molecules about the same size, one polar and one nonpolar. Which has the higher boiling point?",
-    "term": "The polar one — it has dipole-dipole forces on top of LDF"
+    "term": "The polar one — it has dipole-dipole forces on top of LDF", "pic": "images/imf-dipole.png"
    },
    {
     "def": "Crystalline solid vs. amorphous solid",
-    "term": "Crystalline: a regular, repeating arrangement. Amorphous: no regular arrangement"
+    "term": "Crystalline: a regular, repeating arrangement. Amorphous: no regular arrangement", "pic": "images/imf-cryst.png"
    },
    {
     "def": "Example of an amorphous solid",
-    "term": "Glass (plastic and rubber too)"
+    "term": "Glass (plastic and rubber too)", "pic": "images/imf-cryst.png"
    },
    {
     "def": "The four types of crystalline solids",
-    "term": "Ionic, molecular, metallic and covalent network"
+    "term": "Ionic, molecular, metallic and covalent network", "pic": "images/imf-four.png"
    },
    {
     "def": "Type of solid: NaCl",
-    "term": "Ionic solid"
+    "term": "Ionic solid", "pic": "images/imf-ionic.png"
    },
    {
     "def": "Type of solid: CaCO₃ (chalk)",
-    "term": "Ionic solid"
+    "term": "Ionic solid", "pic": "images/imf-ionic.png"
    },
    {
     "def": "Ionic solid — what holds it together?",
-    "term": "Attractions between cations and anions (ionic bonds)"
+    "term": "Attractions between cations and anions (ionic bonds)", "pic": "images/imf-ionic.png"
    },
    {
     "def": "Ionic solid — properties",
-    "term": "High melting point; hard but brittle; conducts electricity only when melted or dissolved in water"
+    "term": "High melting point; hard but brittle; conducts electricity only when melted or dissolved in water", "pic": "images/imf-ionic.png"
    },
    {
     "def": "Type of solid: ice, H₂O(s)",
-    "term": "Molecular solid"
+    "term": "Molecular solid", "pic": "images/imf-molec.png"
    },
    {
     "def": "Type of solid: dry ice, CO₂(s)",
-    "term": "Molecular solid"
+    "term": "Molecular solid", "pic": "images/imf-molec.png"
    },
    {
     "def": "Type of solid: sugar, C₁₂H₂₂O₁₁",
-    "term": "Molecular solid"
+    "term": "Molecular solid", "pic": "images/imf-molec.png"
    },
    {
     "def": "Molecular solid — what holds it together?",
-    "term": "Intermolecular forces (LDF, dipole-dipole, hydrogen bonding)"
+    "term": "Intermolecular forces (LDF, dipole-dipole, hydrogen bonding)", "pic": "images/imf-molec.png"
    },
    {
     "def": "Molecular solid — properties",
-    "term": "Low melting point; soft; does not conduct electricity"
+    "term": "Low melting point; soft; does not conduct electricity", "pic": "images/imf-molec.png"
    },
    {
     "def": "Type of solid: copper, Cu",
-    "term": "Metallic solid"
+    "term": "Metallic solid", "pic": "images/imf-metal.png"
    },
    {
     "def": "Metallic solid — what holds it together?",
-    "term": "Metal atoms in a “sea” of valence electrons (electron sea model)"
+    "term": "Metal atoms in a “sea” of valence electrons (electron sea model)", "pic": "images/imf-metal.png"
    },
    {
     "def": "Metallic solid — properties",
-    "term": "Conducts electricity as a solid; malleable, ductile and shiny"
+    "term": "Conducts electricity as a solid; malleable, ductile and shiny", "pic": "images/imf-metal.png"
    },
    {
     "def": "Type of solid: brass (copper and zinc)",
-    "term": "Metallic solid — a substitutional alloy"
+    "term": "Metallic solid — a substitutional alloy", "pic": "images/imf-subst.png"
    },
    {
     "def": "Type of solid: steel (iron with carbon)",
-    "term": "Metallic solid — an interstitial alloy"
+    "term": "Metallic solid — an interstitial alloy", "pic": "images/imf-inter.png"
    },
    {
     "def": "Type of solid: diamond, C",
-    "term": "Covalent network solid"
+    "term": "Covalent network solid", "pic": "images/imf-network.png"
    },
    {
     "def": "Type of solid: quartz, SiO₂",
-    "term": "Covalent network solid"
+    "term": "Covalent network solid", "pic": "images/imf-network.png"
    },
    {
     "def": "Covalent network solid — what holds it together?",
-    "term": "Covalent bonds in one giant network (no separate molecules)"
+    "term": "Covalent bonds in one giant network (no separate molecules)", "pic": "images/imf-network.png"
    },
    {
     "def": "Covalent network solid — properties",
-    "term": "Very high melting point; very hard; does not conduct (graphite is the exception)"
+    "term": "Very high melting point; very hard; does not conduct (graphite is the exception)", "pic": "images/imf-network.png"
    }
   ]
  }
@@ -3069,6 +3070,8 @@ class Component extends DCLogic {
       resetKnown: () => { setKnown([]); this.setState({ i: 0, flipped: false }); },
       undoKnown: () => { if (!knownList.length) return; const last = knownList[knownList.length - 1]; setKnown(knownList.slice(0, -1)); const full = (this.state.order || deck.cards.map((_, j) => j)).filter(j => j === last || !knownSet.has(j)); this.setState({ i: Math.max(full.indexOf(last), 0), flipped: false }); },
       term: card.term,
+      hasPic: !!card.pic,
+      pic: card.pic || '',
       full: card.full || '',
       hasFull: !!card.full,
       backAsk: deck.kind === 'econfig' ? (card.full ? 'Noble gas abbreviated' : 'Configuration') : 'The ' + (deck.termLabel || 'Word').toLowerCase() + ' is',
