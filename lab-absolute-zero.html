@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Absolute Zero Lab · MoeChemistry</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MoeChemistry">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+<script data-goatcounter="https://moechemistry.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d69ee9510814f6ba2b5a4efa7ed0b2e"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+.chip{padding:8px 12px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;line-height:1.3}
+.chipon{border-color:#0B233C;background:#0B233C;color:#ffffff}
+.sel{padding:10px 12px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;background:#ffffff;max-width:100%}
+.flick{transform-origin:50% 100%;animation:flk .18s ease-in-out infinite alternate}
+@keyframes flk{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.06) scaleX(.97)}}
+html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
+html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
+        <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <a href="lab-skills.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Lab Skills</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="lab-skills.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All lab skills</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Virtual lab</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Absolute Zero Lab</h1>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Measure the pressure of a sealed flask of air at five temperatures, graph your data, and extend the line to find the temperature where the pressure would be zero.</p>
+    </div>
+  </section>
+  <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Pick a water bath.</strong> The flask is sealed, so the amount of air and its volume stay the same. Only the temperature changes.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Put the flask in the bath.</strong> The temperature and pressure readings change as the air in the flask heats up or cools down.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Wait until the readings are steady.</strong> Then record the temperature (°C) and pressure (kPa) exactly as shown.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Do all five baths.</strong> Your points appear on the graph as you record them.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Draw the best-fit line.</strong> Extend it to the left until the pressure reaches zero. The temperature there is your value for absolute zero.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Calculate your percent error.</strong> Percent error = |experimental − accepted| ÷ |accepted| × 100. The accepted value of absolute zero is −273 °C.</li></ol><div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320"><strong>Safety:</strong> in a real lab, use tongs or heat-resistant gloves near boiling water, and never heat a sealed container that has no way to release pressure. The pressure gauge is part of a closed setup built for this.</div></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The lab</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 16px; font-weight: 700; color: #4A5868; margin-right: 4px">Put the flask in:</span><button type="button" class="{{chips.c0.cls}}" onClick="{{chips.c0.pick}}">Ice + salt water<sc-if value="{{chips.c0.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c1.cls}}" onClick="{{chips.c1.pick}}">Ice water<sc-if value="{{chips.c1.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c2.cls}}" onClick="{{chips.c2.pick}}">Room-temperature water<sc-if value="{{chips.c2.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c3.cls}}" onClick="{{chips.c3.pick}}">Warm water<sc-if value="{{chips.c3.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c4.cls}}" onClick="{{chips.c4.pick}}">Boiling water<sc-if value="{{chips.c4.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button></div>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">{{L.where}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px">
+<div style="display: flex; gap: 10px"><div style="flex: 1 1 140px; padding: 10px 14px; border-radius: 10px; background: #1F2A36; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #AFC3D6">TEMPERATURE</span><span class="lcd" style="font-family: 'Courier New', ui-monospace, monospace; font-size: 28px; font-weight: 700; color: #7CFC9A">{{L.T}} <span style="font-size: 16px">°C</span></span></div><div style="flex: 1 1 140px; padding: 10px 14px; border-radius: 10px; background: #1F2A36; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #AFC3D6">PRESSURE</span><span class="lcd" style="font-family: 'Courier New', ui-monospace, monospace; font-size: 28px; font-weight: 700; color: #7CFC9A">{{L.P}} <span style="font-size: 16px">kPa</span></span></div></div>
+<span style="font-size: 15px; font-weight: 700; color: {{L.statusCol}}">{{L.status}}</span>
+<div style="border-radius: 12px; overflow: hidden"><sc-if value="{{L.scAir}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" style="width: 100%; max-width: 320px; height: auto; display: block" role="img" aria-label="flask in a water bath"><rect x="0" y="0" width="320" height="300" rx="12" fill="#EEF2F6"/><rect x="0" y="276" width="320" height="24" fill="#C9B79C"/><path d="M150,128 L150,190 A42,42 0 1 0 170,190 L170,128" fill="rgba(255,255,255,0.35)" stroke="#555" stroke-width="3"/><rect x="146" y="116" width="28" height="16" rx="3" fill="#8B5A2B"/><path d="M160,116 L160,88 L300,88" fill="none" stroke="#6F7C89" stroke-width="4"/><text x="296" y="80" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="end">to pressure gauge</text><text x="160" y="296" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B233C" text-anchor="middle">Flask of air on the bench</text></svg></sc-if><sc-if value="{{L.sc0}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" style="width: 100%; max-width: 320px; height: auto; display: block" role="img" aria-label="flask in a water bath"><rect x="0" y="0" width="320" height="300" rx="12" fill="#EEF2F6"/><rect x="0" y="276" width="320" height="24" fill="#C9B79C"/><rect x="44" y="120" width="232" height="154" fill="none"/><rect x="47" y="140" width="226" height="132" fill="#DCEAF6"/><line x1="47" y1="140" x2="273" y2="140" stroke="#7FA6C9" stroke-width="1.5"/><rect x="70" y="146" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="220" y="150" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="240" y="180" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="78" y="190" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="200" y="220" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="92" y="236" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><circle cx="105" cy="162" r="1.3" fill="#8A96A3"/><circle cx="227" cy="213" r="1.3" fill="#8A96A3"/><circle cx="78" cy="216" r="1.3" fill="#8A96A3"/><circle cx="177" cy="173" r="1.3" fill="#8A96A3"/><circle cx="156" cy="226" r="1.3" fill="#8A96A3"/><circle cx="177" cy="160" r="1.3" fill="#8A96A3"/><circle cx="85" cy="223" r="1.3" fill="#8A96A3"/><circle cx="165" cy="184" r="1.3" fill="#8A96A3"/><circle cx="167" cy="247" r="1.3" fill="#8A96A3"/><circle cx="130" cy="213" r="1.3" fill="#8A96A3"/><circle cx="197" cy="187" r="1.3" fill="#8A96A3"/><circle cx="237" cy="157" r="1.3" fill="#8A96A3"/><circle cx="268" cy="197" r="1.3" fill="#8A96A3"/><circle cx="157" cy="176" r="1.3" fill="#8A96A3"/><circle cx="237" cy="156" r="1.3" fill="#8A96A3"/><circle cx="90" cy="182" r="1.3" fill="#8A96A3"/><circle cx="173" cy="187" r="1.3" fill="#8A96A3"/><circle cx="168" cy="190" r="1.3" fill="#8A96A3"/><circle cx="218" cy="164" r="1.3" fill="#8A96A3"/><circle cx="123" cy="219" r="1.3" fill="#8A96A3"/><circle cx="177" cy="224" r="1.3" fill="#8A96A3"/><circle cx="181" cy="171" r="1.3" fill="#8A96A3"/><circle cx="94" cy="148" r="1.3" fill="#8A96A3"/><circle cx="269" cy="179" r="1.3" fill="#8A96A3"/><circle cx="210" cy="182" r="1.3" fill="#8A96A3"/><circle cx="263" cy="204" r="1.3" fill="#8A96A3"/><circle cx="206" cy="239" r="1.3" fill="#8A96A3"/><circle cx="60" cy="171" r="1.3" fill="#8A96A3"/><circle cx="262" cy="249" r="1.3" fill="#8A96A3"/><circle cx="106" cy="178" r="1.3" fill="#8A96A3"/><circle cx="192" cy="145" r="1.3" fill="#8A96A3"/><circle cx="234" cy="171" r="1.3" fill="#8A96A3"/><circle cx="82" cy="226" r="1.3" fill="#8A96A3"/><circle cx="76" cy="201" r="1.3" fill="#8A96A3"/><circle cx="59" cy="181" r="1.3" fill="#8A96A3"/><circle cx="90" cy="225" r="1.3" fill="#8A96A3"/><circle cx="249" cy="226" r="1.3" fill="#8A96A3"/><circle cx="58" cy="238" r="1.3" fill="#8A96A3"/><circle cx="150" cy="248" r="1.3" fill="#8A96A3"/><circle cx="123" cy="146" r="1.3" fill="#8A96A3"/><path d="M150,124 L150,186 A42,42 0 1 0 170,186 L170,124" fill="rgba(255,255,255,0.35)" stroke="#555" stroke-width="3"/><rect x="146" y="112" width="28" height="16" rx="3" fill="#8B5A2B"/><path d="M160,112 L160,84 L300,84" fill="none" stroke="#6F7C89" stroke-width="4"/><text x="296" y="76" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="end">to pressure gauge</text><line x1="70" y1="40" x2="70" y2="230" stroke="#3A4756" stroke-width="5" stroke-linecap="round"/><text x="70" y="32" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="middle">thermometer probe</text><path d="M44,118 L47,122 L47,274 L273,274 L273,122 L276,118" fill="none" stroke="#555" stroke-width="3"/><text x="160" y="296" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B233C" text-anchor="middle">Ice + salt water</text></svg></sc-if><sc-if value="{{L.sc1}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" style="width: 100%; max-width: 320px; height: auto; display: block" role="img" aria-label="flask in a water bath"><rect x="0" y="0" width="320" height="300" rx="12" fill="#EEF2F6"/><rect x="0" y="276" width="320" height="24" fill="#C9B79C"/><rect x="44" y="120" width="232" height="154" fill="none"/><rect x="47" y="140" width="226" height="132" fill="#DCEAF6"/><line x1="47" y1="140" x2="273" y2="140" stroke="#7FA6C9" stroke-width="1.5"/><rect x="70" y="146" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="220" y="150" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="240" y="180" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="78" y="190" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="200" y="220" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><rect x="92" y="236" width="22" height="20" rx="4" fill="#FFFFFF" stroke="#9DB6D1" stroke-width="1.5" opacity="0.9"/><path d="M150,124 L150,186 A42,42 0 1 0 170,186 L170,124" fill="rgba(255,255,255,0.35)" stroke="#555" stroke-width="3"/><rect x="146" y="112" width="28" height="16" rx="3" fill="#8B5A2B"/><path d="M160,112 L160,84 L300,84" fill="none" stroke="#6F7C89" stroke-width="4"/><text x="296" y="76" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="end">to pressure gauge</text><line x1="70" y1="40" x2="70" y2="230" stroke="#3A4756" stroke-width="5" stroke-linecap="round"/><text x="70" y="32" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="middle">thermometer probe</text><path d="M44,118 L47,122 L47,274 L273,274 L273,122 L276,118" fill="none" stroke="#555" stroke-width="3"/><text x="160" y="296" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B233C" text-anchor="middle">Ice water</text></svg></sc-if><sc-if value="{{L.sc2}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" style="width: 100%; max-width: 320px; height: auto; display: block" role="img" aria-label="flask in a water bath"><rect x="0" y="0" width="320" height="300" rx="12" fill="#EEF2F6"/><rect x="0" y="276" width="320" height="24" fill="#C9B79C"/><rect x="44" y="120" width="232" height="154" fill="none"/><rect x="47" y="140" width="226" height="132" fill="#CFE3F5"/><line x1="47" y1="140" x2="273" y2="140" stroke="#7FA6C9" stroke-width="1.5"/><path d="M150,124 L150,186 A42,42 0 1 0 170,186 L170,124" fill="rgba(255,255,255,0.35)" stroke="#555" stroke-width="3"/><rect x="146" y="112" width="28" height="16" rx="3" fill="#8B5A2B"/><path d="M160,112 L160,84 L300,84" fill="none" stroke="#6F7C89" stroke-width="4"/><text x="296" y="76" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="end">to pressure gauge</text><line x1="70" y1="40" x2="70" y2="230" stroke="#3A4756" stroke-width="5" stroke-linecap="round"/><text x="70" y="32" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="middle">thermometer probe</text><path d="M44,118 L47,122 L47,274 L273,274 L273,122 L276,118" fill="none" stroke="#555" stroke-width="3"/><text x="160" y="296" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B233C" text-anchor="middle">Room-temperature water</text></svg></sc-if><sc-if value="{{L.sc3}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" style="width: 100%; max-width: 320px; height: auto; display: block" role="img" aria-label="flask in a water bath"><rect x="0" y="0" width="320" height="300" rx="12" fill="#EEF2F6"/><rect x="0" y="276" width="320" height="24" fill="#C9B79C"/><rect x="34" y="262" width="252" height="14" rx="3" fill="#5E6873"/><rect x="60" y="258" width="200" height="5" fill="#E2553B"/><rect x="44" y="120" width="232" height="138" fill="none"/><rect x="47" y="140" width="226" height="116" fill="#F3DCCB"/><line x1="47" y1="140" x2="273" y2="140" stroke="#7FA6C9" stroke-width="1.5"/><path d="M150,108 L150,170 A42,42 0 1 0 170,170 L170,108" fill="rgba(255,255,255,0.35)" stroke="#555" stroke-width="3"/><rect x="146" y="96" width="28" height="16" rx="3" fill="#8B5A2B"/><path d="M160,96 L160,68 L300,68" fill="none" stroke="#6F7C89" stroke-width="4"/><text x="296" y="60" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="end">to pressure gauge</text><line x1="70" y1="40" x2="70" y2="230" stroke="#3A4756" stroke-width="5" stroke-linecap="round"/><text x="70" y="32" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="middle">thermometer probe</text><path d="M44,118 L47,122 L47,258 L273,258 L273,122 L276,118" fill="none" stroke="#555" stroke-width="3"/><text x="160" y="296" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B233C" text-anchor="middle">Warm water</text></svg></sc-if><sc-if value="{{L.sc4}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" style="width: 100%; max-width: 320px; height: auto; display: block" role="img" aria-label="flask in a water bath"><rect x="0" y="0" width="320" height="300" rx="12" fill="#EEF2F6"/><rect x="0" y="276" width="320" height="24" fill="#C9B79C"/><rect x="34" y="262" width="252" height="14" rx="3" fill="#5E6873"/><rect x="60" y="258" width="200" height="5" fill="#E2553B"/><rect x="44" y="120" width="232" height="138" fill="none"/><rect x="47" y="140" width="226" height="116" fill="#F1D2C2"/><line x1="47" y1="140" x2="273" y2="140" stroke="#7FA6C9" stroke-width="1.5"/><path d="M150,108 L150,170 A42,42 0 1 0 170,170 L170,108" fill="rgba(255,255,255,0.35)" stroke="#555" stroke-width="3"/><rect x="146" y="96" width="28" height="16" rx="3" fill="#8B5A2B"/><path d="M160,96 L160,68 L300,68" fill="none" stroke="#6F7C89" stroke-width="4"/><text x="296" y="60" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="end">to pressure gauge</text><circle cx="104" cy="251" r="3.2" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="251" to="144" dur="0.94s" begin="-0.57s" repeatCount="indefinite"/></circle><circle cx="193" cy="216" r="3.3" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="216" to="144" dur="1.60s" begin="-1.33s" repeatCount="indefinite"/></circle><circle cx="174" cy="223" r="3.3" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="223" to="144" dur="1.46s" begin="-0.66s" repeatCount="indefinite"/></circle><circle cx="252" cy="237" r="4.9" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="237" to="144" dur="1.41s" begin="-0.70s" repeatCount="indefinite"/></circle><circle cx="260" cy="249" r="5.0" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="249" to="144" dur="1.36s" begin="-0.43s" repeatCount="indefinite"/></circle><circle cx="69" cy="223" r="3.2" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="223" to="144" dur="1.38s" begin="-1.24s" repeatCount="indefinite"/></circle><circle cx="99" cy="217" r="5.0" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="217" to="144" dur="1.50s" begin="-0.28s" repeatCount="indefinite"/></circle><circle cx="92" cy="194" r="4.5" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="194" to="144" dur="1.65s" begin="-0.38s" repeatCount="indefinite"/></circle><circle cx="258" cy="199" r="2.7" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="199" to="144" dur="1.30s" begin="-0.76s" repeatCount="indefinite"/></circle><circle cx="189" cy="207" r="4.9" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="207" to="144" dur="1.20s" begin="-1.09s" repeatCount="indefinite"/></circle><circle cx="160" cy="203" r="5.0" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="203" to="144" dur="1.65s" begin="-0.60s" repeatCount="indefinite"/></circle><circle cx="75" cy="232" r="3.0" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="232" to="144" dur="1.51s" begin="-0.64s" repeatCount="indefinite"/></circle><circle cx="197" cy="210" r="2.9" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="210" to="144" dur="1.63s" begin="-1.43s" repeatCount="indefinite"/></circle><circle cx="62" cy="235" r="4.9" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="235" to="144" dur="1.30s" begin="-0.64s" repeatCount="indefinite"/></circle><circle cx="131" cy="245" r="2.8" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="245" to="144" dur="1.31s" begin="-0.75s" repeatCount="indefinite"/></circle><circle cx="98" cy="231" r="2.2" fill="#FFFFFF" stroke="#C9A58F" stroke-width="1"><animate attributeName="cy" from="231" to="144" dur="1.80s" begin="-1.69s" repeatCount="indefinite"/></circle><path d="M90,128 q8,-14 0,-28 q-8,-14 0,-28 M150,126 q8,-14 0,-28 M228,128 q8,-14 0,-28 q-8,-14 0,-28" fill="none" stroke="#B8C2CC" stroke-width="3" opacity="0.8"/><line x1="70" y1="40" x2="70" y2="230" stroke="#3A4756" stroke-width="5" stroke-linecap="round"/><text x="70" y="32" font-family="Inter, system-ui, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A5868" text-anchor="middle">thermometer probe</text><path d="M44,118 L47,122 L47,258 L273,258 L273,122 L276,118" fill="none" stroke="#555" stroke-width="3"/><text x="160" y="296" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B233C" text-anchor="middle">Boiling water</text></svg></sc-if></div>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column">
+<sc-if value="{{L.noBath}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; border-radius: 10px; background: #F3F5F8; font-size: 16px; color: #3A4756">Pick a water bath above to put the flask in.</div></sc-if>
+<sc-if value="{{L.inBath}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 180px; font-size: 17px; font-weight: 700; color: #0B233C">Temperature (°C)</span>
+<sc-if value="{{L.rT.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.rT.val}}" onChange="{{L.rT.onInput}}" onKeyDown="{{L.rT.onKey}}" placeholder="°C" aria-label="Temperature" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.rT.check}}">Check</button></sc-if>
+<sc-if value="{{L.rT.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{L.rT.acc}}</span></sc-if>
+<sc-if value="{{L.rT.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.rT.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.rT.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.rT.msg}}</div></sc-if>
+<sc-if value="{{L.rT.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.rT.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 180px; font-size: 17px; font-weight: 700; color: #0B233C">Pressure (kPa)</span>
+<sc-if value="{{L.rP.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.rP.val}}" onChange="{{L.rP.onInput}}" onKeyDown="{{L.rP.onKey}}" placeholder="kPa" aria-label="Pressure" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.rP.check}}">Check</button></sc-if>
+<sc-if value="{{L.rP.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{L.rP.acc}}</span></sc-if>
+<sc-if value="{{L.rP.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.rP.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.rP.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.rP.msg}}</div></sc-if>
+<sc-if value="{{L.rP.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.rP.msg}}</div></sc-if>
+</div></sc-if>
+</div></div></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Data table</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff; overflow-x: auto"><table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px"><thead><tr><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Water bath</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Temperature (°C)</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Pressure (kPa)</th></tr></thead><tbody><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>Ice + salt water</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c0.T}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c0.P}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>Ice water</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c1.T}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c1.P}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>Room-temperature water</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c2.T}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c2.P}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>Warm water</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c3.T}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c3.P}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>Boiling water</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c4.T}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.c4.P}}</td></tr></tbody></table></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Graph</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Each point is one water bath. The flask’s volume stayed the same, so this shows how pressure depends on temperature (Gay-Lussac’s law).</p>
+<div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" style="width: 100%; height: auto; display: block" role="img" aria-label="graph of pressure versus temperature"><rect x="0" y="0" width="660" height="380" fill="#ffffff"/><line x1="64.0" y1="26" x2="64.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="64.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">−300</text><line x1="77.3" y1="26" x2="77.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="90.7" y1="26" x2="90.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="104.0" y1="26" x2="104.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="117.3" y1="26" x2="117.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="130.7" y1="26" x2="130.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="144.0" y1="26" x2="144.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="144.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">−240</text><line x1="157.3" y1="26" x2="157.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="170.7" y1="26" x2="170.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="184.0" y1="26" x2="184.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="197.3" y1="26" x2="197.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="210.7" y1="26" x2="210.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="224.0" y1="26" x2="224.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="224.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">−180</text><line x1="237.3" y1="26" x2="237.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="250.7" y1="26" x2="250.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="264.0" y1="26" x2="264.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="277.3" y1="26" x2="277.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="290.7" y1="26" x2="290.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="304.0" y1="26" x2="304.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="304.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">−120</text><line x1="317.3" y1="26" x2="317.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="330.7" y1="26" x2="330.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="344.0" y1="26" x2="344.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="357.3" y1="26" x2="357.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="370.7" y1="26" x2="370.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="384.0" y1="26" x2="384.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="384.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">−60</text><line x1="397.3" y1="26" x2="397.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="410.7" y1="26" x2="410.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="424.0" y1="26" x2="424.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="437.3" y1="26" x2="437.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="450.7" y1="26" x2="450.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="464.0" y1="26" x2="464.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="464.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">0</text><line x1="477.3" y1="26" x2="477.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="490.7" y1="26" x2="490.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="504.0" y1="26" x2="504.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="517.3" y1="26" x2="517.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="530.7" y1="26" x2="530.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="544.0" y1="26" x2="544.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="544.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">60</text><line x1="557.3" y1="26" x2="557.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="570.7" y1="26" x2="570.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="584.0" y1="26" x2="584.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><line x1="597.3" y1="26" x2="597.3" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="610.7" y1="26" x2="610.7" y2="336" stroke="#EEF1F4" stroke-width="1"/><line x1="624.0" y1="26" x2="624.0" y2="336" stroke="#C9D3DD" stroke-width="1"/><text x="624.0" y="354" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="middle">120</text><line x1="64" y1="336.0" x2="624" y2="336.0" stroke="#C9D3DD" stroke-width="1"/><text x="56" y="340.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="end">0</text><line x1="64" y1="315.3" x2="624" y2="315.3" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="294.7" x2="624" y2="294.7" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="274.0" x2="624" y2="274.0" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="253.3" x2="624" y2="253.3" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="232.7" x2="624" y2="232.7" stroke="#C9D3DD" stroke-width="1"/><text x="56" y="236.66666666666669" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="end">50</text><line x1="64" y1="212.0" x2="624" y2="212.0" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="191.3" x2="624" y2="191.3" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="170.7" x2="624" y2="170.7" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="150.0" x2="624" y2="150.0" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="129.3" x2="624" y2="129.3" stroke="#C9D3DD" stroke-width="1"/><text x="56" y="133.33333333333334" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="end">100</text><line x1="64" y1="108.7" x2="624" y2="108.7" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="88.0" x2="624" y2="88.0" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="67.3" x2="624" y2="67.3" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="46.7" x2="624" y2="46.7" stroke="#EEF1F4" stroke-width="1"/><line x1="64" y1="26.0" x2="624" y2="26.0" stroke="#C9D3DD" stroke-width="1"/><text x="56" y="30.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="12" font-weight="600" fill="#3A4756" text-anchor="end">150</text><line x1="64" y1="336" x2="624" y2="336" stroke="#0B233C" stroke-width="2"/><line x1="464.0" y1="26" x2="464.0" y2="336" stroke="#8A96A3" stroke-width="1.5"/><text x="344.0" y="374" font-family="Inter, system-ui, Arial, sans-serif" font-size="13" font-weight="700" fill="#0B233C" text-anchor="middle">Temperature (°C)</text><text x="16" y="181.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="13" font-weight="700" fill="#0B233C" text-anchor="middle" transform="rotate(-90 16 181.0)">Pressure (kPa)</text><sc-if value="{{G.line}}" hint-placeholder-val="{{ false }}"><line x1="101.2" y1="336.0" x2="448.0" y2="151.1" stroke="#C0392B" stroke-width="2.5" stroke-dasharray="7 5"/><line x1="448.0" y1="151.1" x2="624.0" y2="57.2" stroke="#C0392B" stroke-width="2.5"/><circle cx="101.2" cy="336.0" r="6" fill="#C0392B"/></sc-if><sc-if value="{{G.pt0}}" hint-placeholder-val="{{ false }}"><circle cx="448.0" cy="151.4" r="5.5" fill="#2E5C8A" stroke="#ffffff" stroke-width="1.5"/></sc-if><sc-if value="{{G.pt1}}" hint-placeholder-val="{{ false }}"><circle cx="464.0" cy="142.6" r="5.5" fill="#2E5C8A" stroke="#ffffff" stroke-width="1.5"/></sc-if><sc-if value="{{G.pt2}}" hint-placeholder-val="{{ false }}"><circle cx="493.3" cy="126.6" r="5.5" fill="#2E5C8A" stroke="#ffffff" stroke-width="1.5"/></sc-if><sc-if value="{{G.pt3}}" hint-placeholder-val="{{ false }}"><circle cx="530.7" cy="106.4" r="5.5" fill="#2E5C8A" stroke="#ffffff" stroke-width="1.5"/></sc-if><sc-if value="{{G.pt4}}" hint-placeholder-val="{{ false }}"><circle cx="596.8" cy="72.1" r="5.5" fill="#2E5C8A" stroke="#ffffff" stroke-width="1.5"/></sc-if></svg></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-if value="{{G.canLine}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{G.draw}}">Draw the best-fit line and extend it to zero pressure</button></sc-if>
+<sc-if value="{{G.lineLocked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 Record all five water baths first.</span></sc-if>
+<sc-if value="{{G.line}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #3A4756">The <strong style="color: #C0392B">solid</strong> part covers your data. The <strong style="color: #C0392B">dashed</strong> part is extended (extrapolated) to zero pressure.</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 300px; font-size: 17px; font-weight: 700; color: #0B233C">1. Where does the line cross zero pressure? (°C)</span>
+<sc-if value="{{A.x0.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.x0.val}}" onChange="{{A.x0.onInput}}" onKeyDown="{{A.x0.onKey}}" placeholder="°C" aria-label="Absolute zero from graph" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.x0.check}}">Check</button></sc-if>
+<sc-if value="{{A.x0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.x0.acc}}</span></sc-if>
+<sc-if value="{{A.x0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.x0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.x0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.x0.msg}}</div></sc-if>
+<sc-if value="{{A.x0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.x0.msg}}</div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 300px; font-size: 17px; font-weight: 700; color: #0B233C">2. Percent error (accepted value −273 °C)</span>
+<sc-if value="{{A.pe.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.pe.val}}" onChange="{{A.pe.onInput}}" onKeyDown="{{A.pe.onKey}}" placeholder="%" aria-label="Percent error" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.pe.check}}">Check</button></sc-if>
+<sc-if value="{{A.pe.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.pe.acc}}</span></sc-if>
+<sc-if value="{{A.pe.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.pe.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.pe.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.pe.msg}}</div></sc-if>
+<sc-if value="{{A.pe.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.pe.msg}}</div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 300px; font-size: 17px; font-weight: 700; color: #0B233C">3. Convert room temperature, 22.0 °C, to kelvin (K = °C + 273)</span>
+<sc-if value="{{A.k.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.k.val}}" onChange="{{A.k.onInput}}" onKeyDown="{{A.k.onKey}}" placeholder="K" aria-label="Kelvin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.k.check}}">Check</button></sc-if>
+<sc-if value="{{A.k.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.k.acc}}</span></sc-if>
+<sc-if value="{{A.k.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.k.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.k.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.k.msg}}</div></sc-if>
+<sc-if value="{{A.k.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.k.msg}}</div></sc-if>
+</div>
+</div></div>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Analysis questions</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">4. As the temperature went up, what happened to the pressure of the air in the flask?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q1.val}}" onChange="{{Q.q1.onInput}}" aria-label="As the temperature went up, what happened to the pressure of the air in the flask?"><option value="">Choose…</option><option value="a">It went up.</option><option value="b">It went down.</option><option value="c">It stayed the same.</option></select><button type="button" class="btn" onClick="{{Q.q1.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q1.acc}}</span></sc-if>
+<sc-if value="{{Q.q1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q1.msg}}</div></sc-if>
+<sc-if value="{{Q.q1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q1.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">5. What would gas particles be like at absolute zero?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q2.val}}" onChange="{{Q.q2.onInput}}" aria-label="What would gas particles be like at absolute zero?"><option value="">Choose…</option><option value="a">Moving as fast as possible</option><option value="b">Having the lowest possible energy, with almost no motion</option><option value="c">Turned into a liquid with more pressure</option></select><button type="button" class="btn" onClick="{{Q.q2.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q2.acc}}</span></sc-if>
+<sc-if value="{{Q.q2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q2.msg}}</div></sc-if>
+<sc-if value="{{Q.q2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q2.msg}}</div></sc-if>
+</div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Extending your line found absolute zero without ever getting that cold. That temperature is 0 on the Kelvin scale, which is why gas law problems always use kelvin.</div></sc-if></div>
+      <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all lab skills</a>
+  </div>
+
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+const QS = [];
+const TQ = [];
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function norm(s) {
+  let t = String(s || '').trim().toLowerCase();
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-');
+  t = t.replace(/[a-df-z]+\.?$/g, '').replace(/[\s,]/g, '');
+  t = t.replace(/(\*|×|x)10(\^|\*\*)?/g, 'e');
+  return t;
+}
+function toNum(t) { if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(t)) return NaN; return parseFloat(t); }
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function decPlaces(t) { const m = t.split('e')[0]; const i = m.indexOf('.'); return i < 0 ? 0 : m.length - i - 1; }
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function grade(q, raw) {
+  const t = norm(raw);
+  if (!t) return '';
+  if (q.mode === 'exact') {
+    if (q.ans.map(norm).indexOf(t) >= 0) return 'ok';
+    const v = toNum(t), a = toNum(norm(q.ans[0]));
+    return (!isNaN(v) && close(v, a, 0.01)) ? 'close' : 'no';
+  }
+  const v = toNum(t);
+  if (isNaN(v)) return 'no';
+  if (q.mode === 'num') {
+    if (close(v, q.val, 0.005) || (q.alts || []).some(a => close(v, a, 0.005))) return 'ok';
+    const tr = (q.traps || []).findIndex(t => close(v, t[0], 0.005));
+    if (tr >= 0) return 'trap:' + tr;
+    if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return 'pow10'; }
+    return 'no';
+  }
+  if (q.mode === 'read') {
+    const near = Math.abs(v - q.val) <= q.tol + 1e-9;
+    if (near && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    const tr = (q.traps || []).findIndex(x => Math.abs(v - x[0]) <= q.tol + 1e-9);
+    if (tr >= 0) return 'trap:' + tr;
+    if (near) return 'rdp';
+    const dpt = decPlaces(t);
+    if (dpt !== q.dp && Math.abs(v - Number(q.val.toFixed(dpt))) < 1e-9) return 'rdp';
+    if (Math.abs(v - q.val) <= 3 * q.tol + 1e-9) return 'rclose';
+    return 'no';
+  }
+  if (q.mode === 'int') return v === q.val ? 'ok' : 'no';
+  if (q.mode === 'dp') {
+    if (close(v, q.val, 1e-9) && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    return close(v, q.val, 0.02) ? 'close' : 'no';
+  }
+  if (q.mode === 'sf') {
+    if (q.sci && t.indexOf('e') < 0 && close(v, q.val, 0.03)) return 'sci';
+    if (close(v, q.val, 1e-9) && sigFigs(t) === q.sf) return 'ok';
+    return close(v, q.val, 0.03) ? 'close' : 'no';
+  }
+  return 'no';
+}
+
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+
+function cleanNum(raw) {
+  let t = String(raw || '').trim().toLowerCase().replace(/[−–—]/g, '-').replace(/,/g, '');
+  t = t.replace(/\s*(°\s*c|degrees?\s*c?|kpa|k|%|percent)\s*$/, '').trim();
+  return t;
+}
+function field(self, id, open, lockmsg, checker) {
+  const f = (self.state.f[id]) || {};
+  const res = f.res;
+  const check = () => {
+    const v = String(((self.state.f[id]) || {}).val || '');
+    const o = checker(v);
+    self.setF(id, x => { x.res = o; if (o.ok) x.acc = o.acc; });
+  };
+  return {
+    open: open && f.acc === undefined, done: f.acc !== undefined, locked: !open && f.acc === undefined, lockmsg,
+    acc: f.acc || '', val: f.val || '',
+    onInput: (e) => { const v = e.target.value; self.setF(id, x => { x.val = v; x.res = null; }); },
+    onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+    check, no: !!(res && !res.ok), okmsg: !!(res && res.ok), msg: res ? res.msg : ''
+  };
+}
+
+const B = [{"k": "salt", "name": "Ice + salt water", "T": -12.0, "P": 89.3, "col": "#DCEAF6", "ice": true, "salt": true}, {"k": "ice", "name": "Ice water", "T": 0.0, "P": 93.6, "col": "#DCEAF6", "ice": true}, {"k": "room", "name": "Room-temperature water", "T": 22.0, "P": 101.3, "col": "#CFE3F5"}, {"k": "warm", "name": "Warm water", "T": 50.0, "P": 111.1, "col": "#F3DCCB", "heat": true}, {"k": "boil", "name": "Boiling water", "T": 99.6, "P": 127.7, "col": "#F1D2C2", "heat": true, "boil": true}];
+const AIR = [22.0, 101.3];
+const X0 = -272.0744857422645, E = -272, PE = 0.3663003663003663;
+const Q = [{"k": "q1", "q": "As the temperature went up, what happened to the pressure of the air in the flask?", "opts": [["a", "It went up."], ["b", "It went down."], ["c", "It stayed the same."]], "a": "a", "why": "Pressure and kelvin temperature are directly proportional at constant volume (Gay-Lussac’s law). Hotter particles move faster and hit the walls harder and more often.", "fb": {"b": "Look at your data table: compare the pressure in ice water with boiling water.", "c": "Look at your data table: compare the pressure in ice water with boiling water."}}, {"k": "q2", "q": "What would gas particles be like at absolute zero?", "opts": [["a", "Moving as fast as possible"], ["b", "Having the lowest possible energy, with almost no motion"], ["c", "Turned into a liquid with more pressure"]], "a": "b", "why": "Absolute zero (0 K, −273 °C) is the lowest possible temperature. Particles would have the least possible kinetic energy, so they would exert no pressure. (Real gases condense before they get there, which is why you extend the line instead of measuring it.)", "fb": {"a": "Lower temperature means slower particles. Absolute zero is the lowest temperature possible.", "c": "Look at the graph: at absolute zero the pressure is zero, not higher."}}];
+function f1(v) { const s = (Math.round(v * 10) / 10).toFixed(1); return s === '-0.0' ? '0.0' : s; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { bath: -1, T: AIR[0], P: AIR[1], settling: false, inter: B.map(() => []), line: false, f: {} }; }
+
+  setF(id, fn) { const f = JSON.parse(JSON.stringify(this.state.f)); f[id] = f[id] || {}; fn(f[id]); this.setState({ f }); }
+
+  pick(i) {
+    if (this.state.settling) return;
+    const k = (this.__run = (this.__run || 0) + 1);
+    const T0 = this.state.T, P0 = this.state.P, T1 = B[i].T, P1 = B[i].P, N = 6;
+    const inter = this.state.inter.map(a => a.slice()); inter[i] = [];
+    this.setState({ bath: i, settling: true, inter });
+    for (let s = 1; s <= N; s++) {
+      setTimeout(() => {
+        if (this.__run !== k) return;
+        const u = s / N, T = s === N ? T1 : T0 + (T1 - T0) * (1 - Math.pow(1 - u, 2)), P = s === N ? P1 : P0 + (P1 - P0) * (1 - Math.pow(1 - u, 2));
+        const inter2 = this.state.inter.map(a => a.slice());
+        if (s < N) inter2[i].push([Number(f1(T)), Number(f1(P))]);
+        this.setState({ T: Number(f1(T)), P: Number(f1(P)), settling: s < N, inter: inter2 });
+      }, s * 450);
+    }
+  }
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const st = this.state, i = st.bath, self = this;
+    const fv = (id) => (st.f[id] || {}).acc;
+    const recChk = (which) => (v) => {
+      const t = cleanNum(v), x = toNum(t);
+      if (!t) return { ok: false, msg: 'Type the reading first.' };
+      if (isNaN(x)) return { ok: false, msg: 'Type just the number, like 22.0.' };
+      if (self.state.settling) return { ok: false, msg: 'The readings are still changing. Wait until they are steady, then record them.' };
+      const target = B[i][which];
+      if (Math.abs(x - target) < 1e-6) return decPlaces(t) === 1 ? { ok: true, acc: f1(target) + (which === 'T' ? ' °C' : ' kPa'), msg: '✓ Recorded.' } : { ok: false, msg: 'Copy the reading exactly, including the digit after the decimal point.' };
+      if ((self.state.inter[i] || []).some(p => Math.abs(p[which === 'T' ? 0 : 1] - x) < 1e-6)) return { ok: false, msg: 'That reading was taken while it was still changing. Record it once the readings are steady.' };
+      return { ok: false, msg: 'Copy the ' + (which === 'T' ? 'temperature' : 'pressure') + ' exactly as the display shows it now.' };
+    };
+    const inBath = i >= 0;
+    const L = {
+      where: inBath ? 'Flask in: ' + B[i].name : 'Flask on the bench (room air)',
+      T: f1(st.T), P: f1(st.P),
+      status: inBath ? (st.settling ? 'Readings changing… wait' : '✓ Readings steady') : 'Room air', statusCol: st.settling ? '#B45309' : '#14532D',
+      noBath: !inBath, inBath,
+      rT: inBath ? field(this, 'T' + i, true, '', recChk('T')) : {},
+      rP: inBath ? field(this, 'P' + i, true, '', recChk('P')) : {},
+      scAir: !inBath
+    };
+    B.forEach((b, k) => { L['sc' + k] = k === i; });
+    const rec = (k) => fv('T' + k) !== undefined && fv('P' + k) !== undefined;
+    const all = B.every((b, k) => rec(k));
+    const G = { line: st.line, canLine: all && !st.line, lineLocked: !all, draw: () => self.setState({ line: true }) };
+    B.forEach((b, k) => { G['pt' + k] = rec(k); });
+    const A = {
+      x0: field(this, 'x0', st.line, 'Draw the best-fit line first.', (v) => {
+        const t = cleanNum(v), x = toNum(t);
+        if (!t || isNaN(x)) return { ok: false, msg: 'Type a temperature in °C, like −250.' };
+        if (x > 0) return { ok: false, msg: 'Absolute zero is far below 0 °C. Remember the negative sign.' };
+        if (Math.abs(x - X0) <= 6) return { ok: true, acc: t.replace('-', '−') + ' °C', msg: '✓ The best-fit line crosses zero pressure at about ' + String(E).replace('-', '−') + ' °C. Use ' + String(E).replace('-', '−') + ' °C as your experimental value for absolute zero.' };
+        return { ok: false, msg: 'Follow the dashed line down to the red dot where the pressure is 0, then read the temperature below it. Each small grid box is 10 °C.' };
+      }),
+      pe: field(this, 'pe', fv('x0') !== undefined, 'Answer question 1 first.', (v) => {
+        const t = cleanNum(v), x = toNum(t);
+        if (!t || isNaN(x)) return { ok: false, msg: 'Type the percent error as a number, like 1.5.' };
+        if (Math.abs(x - PE) <= 0.006) return { ok: true, acc: t + '%', msg: '✓ |' + String(E).replace('-', '−') + ' − (−273)| ÷ 273 × 100 = ' + PE.toFixed(2) + '%. That’s very close!' };
+        if (Math.abs(x - PE / 100) < 0.0001) return { ok: false, msg: 'Don’t forget to multiply by 100 to make it a percent.' };
+        if (Math.abs(x - Math.round(PE * 10) / 10) < 1e-9) return { ok: false, msg: 'Close! Round to 2 sig figs.' };
+        return { ok: false, msg: 'Percent error = |experimental − accepted| ÷ |accepted| × 100 = |' + String(E).replace('-', '−') + ' − (−273)| ÷ 273 × 100.' };
+      }),
+      k: field(this, 'k', fv('pe') !== undefined, 'Answer question 2 first.', (v) => {
+        const t = cleanNum(v), x = toNum(t);
+        if (!t || isNaN(x)) return { ok: false, msg: 'Type the temperature in kelvin, like 300.0.' };
+        if ([295, 295.0, 295.15, 295.2].some(a => Math.abs(x - a) < 1e-9)) return { ok: true, acc: t + ' K', msg: '✓ 22.0 + 273 = 295.0 K.' };
+        if (Math.abs(x - (22 - 273)) < 1e-9) return { ok: false, msg: 'Add 273, don’t subtract: K = °C + 273.' };
+        return { ok: false, msg: 'K = °C + 273 = 22.0 + 273.' };
+      })
+    };
+    const chips = {}, sum = {};
+    B.forEach((b, k) => {
+      chips['c' + k] = { cls: 'chip' + (k === i ? ' chipon' : ''), pick: () => self.pick(k), done: rec(k) };
+      sum['c' + k] = { T: fv('T' + k) || '—', P: fv('P' + k) || '—' };
+    });
+    const Qv = {};
+    Q.forEach(q => {
+      Qv[q.k] = field(this, q.k, true, '', (v) => {
+        if (!v) return { ok: false, msg: 'Choose an answer first.' };
+        if (v === q.a) return { ok: true, acc: q.opts.find(o => o[0] === v)[1], msg: '✓ ' + q.why };
+        return { ok: false, msg: q.fb[v] || 'Try again.' };
+      });
+    });
+    return { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', L, G, A, chips, sum, Q: Qv, allDone: all && fv('k') !== undefined && Q.every(q => fv(q.k) !== undefined) };
+  }
+}
+</script>
+</body>
+</html>
