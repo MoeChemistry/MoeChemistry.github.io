@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build an Atom Lab · MoeChemistry</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MoeChemistry">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+<script data-goatcounter="https://moechemistry.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d69ee9510814f6ba2b5a4efa7ed0b2e"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+.chip{padding:8px 12px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;line-height:1.3}
+.chipon{border-color:#0B233C;background:#0B233C;color:#ffffff}
+.sel{padding:10px 12px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;background:#ffffff;max-width:100%}
+.flick{transform-origin:50% 100%;animation:flk .18s ease-in-out infinite alternate}
+@keyframes flk{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.06) scaleX(.97)}}
+html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
+html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
+        <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <a href="lab-skills.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Labs</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="lab-skills.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All labs</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Virtual lab</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Build an Atom Lab</h1>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Use the PhET Build an Atom simulation to build atoms and ions from protons, neutrons and electrons.</p>
+    </div>
+  </section>
+  <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Use the simulation below.</strong> Start on the <strong>Atom</strong> screen. Drag protons and neutrons into the nucleus and electrons into the shells. On a small screen, tap <strong>Open full screen</strong> and keep this page open in another tab.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Open the boxes in the sim.</strong> Open <strong>Element</strong>, <strong>Net Charge</strong> and <strong>Mass Number</strong> so you can check your atom as you build.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Build each atom or ion below.</strong> Record the number of protons, neutrons and electrons. Each one opens when the one before it is right.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Try the Symbol and Game screens.</strong> When you finish, use the home button in the sim to try them.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Answer the analysis questions.</strong> They are at the bottom of the page.</li></ol></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The simulation</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">PhET: Build an Atom</span><a href="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html" target="_blank" rel="noopener" class="btn" style="text-decoration: none">Open full screen ↗</a></div>
+<div style="position: relative; width: 100%; aspect-ratio: 1024 / 618; border-radius: 12px; overflow: hidden; border: 1px solid #DCE3EB; background: #000000">
+<iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html" title="PhET Build an Atom simulation" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allowfullscreen="true" loading="lazy"></iframe></div>
+<span style="font-size: 13px; color: #4A5868">Build an Atom by PhET Interactive Simulations, University of Colorado Boulder, used under CC BY 4.0.</span>
+</div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Build these</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Build each one in the sim, then record what you used.</p><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 1: a hydrogen-1 atom (neutral)</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p0.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p0.val}}" onChange="{{A.p0.onInput}}" onKeyDown="{{A.p0.onKey}}" placeholder="#" aria-label="Build 1 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p0.check}}">Check</button></sc-if>
+<sc-if value="{{A.p0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p0.acc}}</span></sc-if>
+<sc-if value="{{A.p0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p0.msg}}</div></sc-if>
+<sc-if value="{{A.p0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p0.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n0.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n0.val}}" onChange="{{A.n0.onInput}}" onKeyDown="{{A.n0.onKey}}" placeholder="#" aria-label="Build 1 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n0.check}}">Check</button></sc-if>
+<sc-if value="{{A.n0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n0.acc}}</span></sc-if>
+<sc-if value="{{A.n0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n0.msg}}</div></sc-if>
+<sc-if value="{{A.n0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n0.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e0.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e0.val}}" onChange="{{A.e0.onInput}}" onKeyDown="{{A.e0.onKey}}" placeholder="#" aria-label="Build 1 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e0.check}}">Check</button></sc-if>
+<sc-if value="{{A.e0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e0.acc}}</span></sc-if>
+<sc-if value="{{A.e0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e0.msg}}</div></sc-if>
+<sc-if value="{{A.e0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e0.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 2: a helium-4 atom (neutral)</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p1.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p1.val}}" onChange="{{A.p1.onInput}}" onKeyDown="{{A.p1.onKey}}" placeholder="#" aria-label="Build 2 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p1.check}}">Check</button></sc-if>
+<sc-if value="{{A.p1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p1.acc}}</span></sc-if>
+<sc-if value="{{A.p1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p1.msg}}</div></sc-if>
+<sc-if value="{{A.p1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p1.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n1.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n1.val}}" onChange="{{A.n1.onInput}}" onKeyDown="{{A.n1.onKey}}" placeholder="#" aria-label="Build 2 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n1.check}}">Check</button></sc-if>
+<sc-if value="{{A.n1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n1.acc}}</span></sc-if>
+<sc-if value="{{A.n1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n1.msg}}</div></sc-if>
+<sc-if value="{{A.n1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n1.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e1.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e1.val}}" onChange="{{A.e1.onInput}}" onKeyDown="{{A.e1.onKey}}" placeholder="#" aria-label="Build 2 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e1.check}}">Check</button></sc-if>
+<sc-if value="{{A.e1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e1.acc}}</span></sc-if>
+<sc-if value="{{A.e1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e1.msg}}</div></sc-if>
+<sc-if value="{{A.e1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e1.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 3: a carbon-12 atom (neutral)</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p2.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p2.val}}" onChange="{{A.p2.onInput}}" onKeyDown="{{A.p2.onKey}}" placeholder="#" aria-label="Build 3 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p2.check}}">Check</button></sc-if>
+<sc-if value="{{A.p2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p2.acc}}</span></sc-if>
+<sc-if value="{{A.p2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p2.msg}}</div></sc-if>
+<sc-if value="{{A.p2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p2.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n2.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n2.val}}" onChange="{{A.n2.onInput}}" onKeyDown="{{A.n2.onKey}}" placeholder="#" aria-label="Build 3 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n2.check}}">Check</button></sc-if>
+<sc-if value="{{A.n2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n2.acc}}</span></sc-if>
+<sc-if value="{{A.n2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n2.msg}}</div></sc-if>
+<sc-if value="{{A.n2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n2.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e2.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e2.val}}" onChange="{{A.e2.onInput}}" onKeyDown="{{A.e2.onKey}}" placeholder="#" aria-label="Build 3 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e2.check}}">Check</button></sc-if>
+<sc-if value="{{A.e2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e2.acc}}</span></sc-if>
+<sc-if value="{{A.e2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e2.msg}}</div></sc-if>
+<sc-if value="{{A.e2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e2.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 4: a carbon-13 atom (neutral)</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p3.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p3.val}}" onChange="{{A.p3.onInput}}" onKeyDown="{{A.p3.onKey}}" placeholder="#" aria-label="Build 4 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p3.check}}">Check</button></sc-if>
+<sc-if value="{{A.p3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p3.acc}}</span></sc-if>
+<sc-if value="{{A.p3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p3.msg}}</div></sc-if>
+<sc-if value="{{A.p3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p3.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n3.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n3.val}}" onChange="{{A.n3.onInput}}" onKeyDown="{{A.n3.onKey}}" placeholder="#" aria-label="Build 4 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n3.check}}">Check</button></sc-if>
+<sc-if value="{{A.n3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n3.acc}}</span></sc-if>
+<sc-if value="{{A.n3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n3.msg}}</div></sc-if>
+<sc-if value="{{A.n3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n3.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e3.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e3.val}}" onChange="{{A.e3.onInput}}" onKeyDown="{{A.e3.onKey}}" placeholder="#" aria-label="Build 4 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e3.check}}">Check</button></sc-if>
+<sc-if value="{{A.e3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e3.acc}}</span></sc-if>
+<sc-if value="{{A.e3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e3.msg}}</div></sc-if>
+<sc-if value="{{A.e3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e3.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 5: a lithium-7 ion with a 1+ charge</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p4.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p4.val}}" onChange="{{A.p4.onInput}}" onKeyDown="{{A.p4.onKey}}" placeholder="#" aria-label="Build 5 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p4.check}}">Check</button></sc-if>
+<sc-if value="{{A.p4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p4.acc}}</span></sc-if>
+<sc-if value="{{A.p4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p4.msg}}</div></sc-if>
+<sc-if value="{{A.p4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p4.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n4.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n4.val}}" onChange="{{A.n4.onInput}}" onKeyDown="{{A.n4.onKey}}" placeholder="#" aria-label="Build 5 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n4.check}}">Check</button></sc-if>
+<sc-if value="{{A.n4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n4.acc}}</span></sc-if>
+<sc-if value="{{A.n4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n4.msg}}</div></sc-if>
+<sc-if value="{{A.n4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n4.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e4.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e4.val}}" onChange="{{A.e4.onInput}}" onKeyDown="{{A.e4.onKey}}" placeholder="#" aria-label="Build 5 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e4.check}}">Check</button></sc-if>
+<sc-if value="{{A.e4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e4.acc}}</span></sc-if>
+<sc-if value="{{A.e4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e4.msg}}</div></sc-if>
+<sc-if value="{{A.e4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e4.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 6: an oxygen-16 ion with a 2− charge</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p5.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p5.val}}" onChange="{{A.p5.onInput}}" onKeyDown="{{A.p5.onKey}}" placeholder="#" aria-label="Build 6 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p5.check}}">Check</button></sc-if>
+<sc-if value="{{A.p5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p5.acc}}</span></sc-if>
+<sc-if value="{{A.p5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p5.msg}}</div></sc-if>
+<sc-if value="{{A.p5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p5.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n5.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n5.val}}" onChange="{{A.n5.onInput}}" onKeyDown="{{A.n5.onKey}}" placeholder="#" aria-label="Build 6 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n5.check}}">Check</button></sc-if>
+<sc-if value="{{A.n5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n5.acc}}</span></sc-if>
+<sc-if value="{{A.n5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n5.msg}}</div></sc-if>
+<sc-if value="{{A.n5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n5.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e5.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e5.val}}" onChange="{{A.e5.onInput}}" onKeyDown="{{A.e5.onKey}}" placeholder="#" aria-label="Build 6 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e5.check}}">Check</button></sc-if>
+<sc-if value="{{A.e5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e5.acc}}</span></sc-if>
+<sc-if value="{{A.e5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e5.msg}}</div></sc-if>
+<sc-if value="{{A.e5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e5.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 7: a fluorine-19 atom (neutral)</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Protons</span>
+<sc-if value="{{A.p6.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.p6.val}}" onChange="{{A.p6.onInput}}" onKeyDown="{{A.p6.onKey}}" placeholder="#" aria-label="Build 7 protons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.p6.check}}">Check</button></sc-if>
+<sc-if value="{{A.p6.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.p6.acc}}</span></sc-if>
+<sc-if value="{{A.p6.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.p6.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.p6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.p6.msg}}</div></sc-if>
+<sc-if value="{{A.p6.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.p6.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Neutrons</span>
+<sc-if value="{{A.n6.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.n6.val}}" onChange="{{A.n6.onInput}}" onKeyDown="{{A.n6.onKey}}" placeholder="#" aria-label="Build 7 neutrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.n6.check}}">Check</button></sc-if>
+<sc-if value="{{A.n6.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.n6.acc}}</span></sc-if>
+<sc-if value="{{A.n6.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.n6.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.n6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.n6.msg}}</div></sc-if>
+<sc-if value="{{A.n6.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.n6.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 140px; font-size: 17px; font-weight: 700; color: #0B233C">Electrons</span>
+<sc-if value="{{A.e6.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.e6.val}}" onChange="{{A.e6.onInput}}" onKeyDown="{{A.e6.onKey}}" placeholder="#" aria-label="Build 7 electrons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.e6.check}}">Check</button></sc-if>
+<sc-if value="{{A.e6.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e6.acc}}</span></sc-if>
+<sc-if value="{{A.e6.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e6.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e6.msg}}</div></sc-if>
+<sc-if value="{{A.e6.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e6.msg}}</div></sc-if>
+</div></div></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Analysis questions</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">1. What decides which element an atom is?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q1.val}}" onChange="{{Q.q1.onInput}}" aria-label="What decides which element an atom is?"><option value="">Choose…</option><option value="a">The number of neutrons</option><option value="b">The number of protons</option><option value="c">The number of electrons</option></select><button type="button" class="btn" onClick="{{Q.q1.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q1.acc}}</span></sc-if>
+<sc-if value="{{Q.q1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q1.msg}}</div></sc-if>
+<sc-if value="{{Q.q1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q1.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">2. When you add a neutron to an atom, what changes?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q2.val}}" onChange="{{Q.q2.onInput}}" aria-label="When you add a neutron to an atom, what changes?"><option value="">Choose…</option><option value="a">The element</option><option value="b">The charge</option><option value="c">The mass number: you made an isotope</option></select><button type="button" class="btn" onClick="{{Q.q2.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q2.acc}}</span></sc-if>
+<sc-if value="{{Q.q2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q2.msg}}</div></sc-if>
+<sc-if value="{{Q.q2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q2.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">3. When you add an electron to a neutral atom, what happens?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q3.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q3.val}}" onChange="{{Q.q3.onInput}}" aria-label="When you add an electron to a neutral atom, what happens?"><option value="">Choose…</option><option value="a">It becomes a negative ion</option><option value="b">It becomes a positive ion</option><option value="c">Its mass number goes up by 1</option></select><button type="button" class="btn" onClick="{{Q.q3.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q3.acc}}</span></sc-if>
+<sc-if value="{{Q.q3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q3.msg}}</div></sc-if>
+<sc-if value="{{Q.q3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q3.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">4. Which particles are in the nucleus?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q4.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q4.val}}" onChange="{{Q.q4.onInput}}" aria-label="Which particles are in the nucleus?"><option value="">Choose…</option><option value="a">Protons and neutrons</option><option value="b">Protons and electrons</option><option value="c">Neutrons and electrons</option></select><button type="button" class="btn" onClick="{{Q.q4.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q4.acc}}</span></sc-if>
+<sc-if value="{{Q.q4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q4.msg}}</div></sc-if>
+<sc-if value="{{Q.q4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q4.msg}}</div></sc-if>
+</div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Protons decide the element, neutrons decide the isotope, and electrons decide the charge.</div></sc-if></div>
+      <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
+  </div>
+
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  
+  <div class="crt" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #7A8794">© 2026 Kevin Conlon. All rights reserved.</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+const QS = [];
+const TQ = [];
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function norm(s) {
+  let t = String(s || '').trim().toLowerCase();
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-');
+  t = t.replace(/[a-df-z]+\.?$/g, '').replace(/[\s,]/g, '');
+  t = t.replace(/(\*|×|x)10(\^|\*\*)?/g, 'e');
+  return t;
+}
+function toNum(t) { if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(t)) return NaN; return parseFloat(t); }
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function decPlaces(t) { const m = t.split('e')[0]; const i = m.indexOf('.'); return i < 0 ? 0 : m.length - i - 1; }
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function grade(q, raw) {
+  const t = norm(raw);
+  if (!t) return '';
+  if (q.mode === 'exact') {
+    if (q.ans.map(norm).indexOf(t) >= 0) return 'ok';
+    const v = toNum(t), a = toNum(norm(q.ans[0]));
+    return (!isNaN(v) && close(v, a, 0.01)) ? 'close' : 'no';
+  }
+  const v = toNum(t);
+  if (isNaN(v)) return 'no';
+  if (q.mode === 'num') {
+    if (close(v, q.val, 0.005) || (q.alts || []).some(a => close(v, a, 0.005))) return 'ok';
+    const tr = (q.traps || []).findIndex(t => close(v, t[0], 0.005));
+    if (tr >= 0) return 'trap:' + tr;
+    if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return 'pow10'; }
+    return 'no';
+  }
+  if (q.mode === 'read') {
+    const near = Math.abs(v - q.val) <= q.tol + 1e-9;
+    if (near && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    const tr = (q.traps || []).findIndex(x => Math.abs(v - x[0]) <= q.tol + 1e-9);
+    if (tr >= 0) return 'trap:' + tr;
+    if (near) return 'rdp';
+    const dpt = decPlaces(t);
+    if (dpt !== q.dp && Math.abs(v - Number(q.val.toFixed(dpt))) < 1e-9) return 'rdp';
+    if (Math.abs(v - q.val) <= 3 * q.tol + 1e-9) return 'rclose';
+    return 'no';
+  }
+  if (q.mode === 'int') return v === q.val ? 'ok' : 'no';
+  if (q.mode === 'dp') {
+    if (close(v, q.val, 1e-9) && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    return close(v, q.val, 0.02) ? 'close' : 'no';
+  }
+  if (q.mode === 'sf') {
+    if (q.sci && t.indexOf('e') < 0 && close(v, q.val, 0.03)) return 'sci';
+    if (close(v, q.val, 1e-9) && sigFigs(t) === q.sf) return 'ok';
+    return close(v, q.val, 0.03) ? 'close' : 'no';
+  }
+  return 'no';
+}
+
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+
+function cleanNum(raw) {
+  let t = String(raw || '').trim().toLowerCase().replace(/[−–—]/g, '-').replace(/,/g, '');
+  t = t.replace(/\s*(°\s*c|degrees?\s*c?|kpa|k|%|percent)\s*$/, '').trim();
+  return t;
+}
+function field(self, id, open, lockmsg, checker) {
+  const f = (self.state.f[id]) || {};
+  const res = f.res;
+  const check = () => {
+    const v = String(((self.state.f[id]) || {}).val || '');
+    const o = checker(v);
+    self.setF(id, x => { x.res = o; if (o.ok) x.acc = o.acc; });
+  };
+  return {
+    open: open && f.acc === undefined, done: f.acc !== undefined, locked: !open && f.acc === undefined, lockmsg,
+    acc: f.acc || '', val: f.val || '',
+    onInput: (e) => { const v = e.target.value; self.setF(id, x => { x.val = v; x.res = null; }); },
+    onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+    check, no: !!(res && !res.ok), okmsg: !!(res && res.ok), msg: res ? res.msg : ''
+  };
+}
+
+const T = [["a hydrogen-1 atom (neutral)", 1, 0, 1, "Hydrogen-1 is the only atom with no neutrons."], ["a helium-4 atom (neutral)", 2, 2, 2, "Mass number 4 = 2 protons + 2 neutrons."], ["a carbon-12 atom (neutral)", 6, 6, 6, "6 protons make it carbon. 12 − 6 = 6 neutrons."], ["a carbon-13 atom (neutral)", 6, 7, 6, "Same element, one more neutron: carbon-13 is an isotope of carbon-12."], ["a lithium-7 ion with a 1+ charge", 3, 4, 2, "Losing one electron gives 3 protons and 2 electrons: a 1+ charge."], ["an oxygen-16 ion with a 2− charge", 8, 8, 10, "Gaining two electrons gives 8 protons and 10 electrons: a 2− charge."], ["a fluorine-19 atom (neutral)", 9, 10, 9, "19 − 9 = 10 neutrons."]], Q = [{"k": "q1", "q": "What decides which element an atom is?", "opts": [["a", "The number of neutrons"], ["b", "The number of protons"], ["c", "The number of electrons"]], "a": "b", "why": "The number of protons (the atomic number) decides the element. Change the protons and you change the element.", "fb": {"a": "Carbon-12 and carbon-13 have different numbers of neutrons, but both are carbon.", "c": "An oxygen ion has 10 electrons and is still oxygen."}}, {"k": "q2", "q": "When you add a neutron to an atom, what changes?", "opts": [["a", "The element"], ["b", "The charge"], ["c", "The mass number: you made an isotope"]], "a": "c", "why": "Neutrons add mass but no charge. Same element, new mass number: an isotope, like carbon-12 → carbon-13.", "fb": {"a": "Watch the element name in the sim. Only protons change it.", "b": "Neutrons are neutral: they have no charge."}}, {"k": "q3", "q": "When you add an electron to a neutral atom, what happens?", "opts": [["a", "It becomes a negative ion"], ["b", "It becomes a positive ion"], ["c", "Its mass number goes up by 1"]], "a": "a", "why": "More electrons than protons means a negative charge. Losing electrons makes a positive ion.", "fb": {"b": "Electrons are negative. More of them makes the charge more negative.", "c": "Electrons are so light that they don’t count in the mass number."}}, {"k": "q4", "q": "Which particles are in the nucleus?", "opts": [["a", "Protons and neutrons"], ["b", "Protons and electrons"], ["c", "Neutrons and electrons"]], "a": "a", "why": "Protons and neutrons are in the nucleus. Electrons are outside it, in the electron cloud (or shells).", "fb": {"b": "Where did you put the electrons in the sim?", "c": "Where did you put the electrons in the sim?"}}];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: {} }; }
+
+  setF(id, fn) { const f = JSON.parse(JSON.stringify(this.state.f)); f[id] = f[id] || {}; fn(f[id]); this.setState({ f }); }
+
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const st = this.state, self = this;
+    const fv = (id) => (st.f[id] || {}).acc;
+    const A = {};
+    T.forEach((t, i) => {
+      const [lab, p, n, e, note] = t;
+      const mk = (id, want, what, open, lock) => field(this, id, open, lock, (v) => {
+        const s = cleanNum(v), x = toNum(s);
+        if (!s || isNaN(x)) return { ok: false, msg: 'Type a whole number.' };
+        if (x === want) return { ok: true, acc: String(want), msg: what === 'e' ? '✓ ' + note : '✓' };
+        if (what === 'p') return { ok: false, msg: 'The element’s atomic number is its number of protons. Check the Element box in the sim.' };
+        if (what === 'n') return { ok: false, msg: x === p + n ? 'That’s the mass number. Neutrons = mass number − protons.' : 'Neutrons = mass number − protons.' };
+        if (x === p && e !== p) return { ok: false, msg: 'That would be a neutral atom. This one is an ion: check the charge.' };
+        return { ok: false, msg: 'A neutral atom has as many electrons as protons. A positive ion has fewer electrons; a negative ion has more.' };
+      });
+      const prev = i === 0 ? true : fv('e' + (i - 1)) !== undefined;
+      A['p' + i] = mk('p' + i, p, 'p', prev, 'Finish the build above first.');
+      A['n' + i] = mk('n' + i, n, 'n', fv('p' + i) !== undefined, 'Record the protons first.');
+      A['e' + i] = mk('e' + i, e, 'e', fv('n' + i) !== undefined, 'Record the neutrons first.');
+    });
+    const built = fv('e' + (T.length - 1)) !== undefined;
+    const QOPEN = built, QLOCK = 'Finish the builds first.';
+
+    const Qv = {};
+    Q.forEach(q => {
+      Qv[q.k] = field(this, q.k, QOPEN, QLOCK, (v) => {
+        if (!v) return { ok: false, msg: 'Choose an answer first.' };
+        if (v === q.a) return { ok: true, acc: q.opts.find(o => o[0] === v)[1], msg: '✓ ' + q.why };
+        return { ok: false, msg: q.fb[v] || 'Try again.' };
+      });
+    });
+
+    return { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', A, Q: Qv, allDone: built && Q.every(q => fv(q.k) !== undefined) };
+  }
+}
+</script>
+</body>
+</html>
