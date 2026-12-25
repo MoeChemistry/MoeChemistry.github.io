@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Density Lab · MoeChemistry</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MoeChemistry">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+<script data-goatcounter="https://moechemistry.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d69ee9510814f6ba2b5a4efa7ed0b2e"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+.lcd{font-family:"Courier New",ui-monospace,monospace;font-weight:700}
+.tab{padding:10px 16px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabon{border-color:#0B233C;background:#0B233C;color:#ffffff}
+.sel{padding:10px 12px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;background:#ffffff;min-width:190px}
+.mv{transition:left .6s ease, bottom 1.1s ease}
+.wat{transition:height 1.1s ease .15s}
+html.dark .tab{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .tabon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
+html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene .sub{color:#4A5868!important}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
+        <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="index.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Home</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Virtual lab</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Density Lab</h1>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Weigh three mystery blocks, find each one’s volume by water displacement, calculate its density and figure out what metal it is.</p>
+    </div>
+  </section>
+  <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Pick a block.</strong> Start with Block A. You will test Blocks A, B and C the same way.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Zero the balance.</strong> Press <strong>Zero</strong> so the balance reads 0.00 g with <strong>nothing</strong> on it.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Find the mass.</strong> Put the block on the balance and record every digit on the display (two decimal places). Always weigh the block <strong>before</strong> it goes in the water. A wet block weighs more.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Read the initial volume.</strong> Read the water in the 100-mL graduated cylinder. Get at eye level and read the bottom of the meniscus. The marks are every 1 mL, so read to 0.1 mL.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Add the block.</strong> <strong>Tilt</strong> the cylinder and gently <strong>slide</strong> the block in. Never drop it straight in: it can crack the glass and splash water out. Make sure the block is completely underwater.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Read the final volume.</strong> The water rises. Read the new level the same way.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Find the volume of the block.</strong> Volume of block = final volume − initial volume. The block pushed aside (displaced) exactly its own volume of water.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Calculate the density.</strong> Density = <span class="fr"><span>mass</span><span>volume</span></span> in g/mL. Round to the sig figs of the measurement with the fewest sig figs (usually the volume).</li><li style="padding-left: 6px"><strong style="color: #0B233C">Identify the metal.</strong> Find the metal in the density table whose density is closest to yours.</li></ol>
+<div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320">Since <strong>1 mL = 1 cm³</strong>, a density in g/mL is the same number in g/cm³.</div>
+</div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The lab</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="font-size: 16px; font-weight: 700; color: #4A5868; margin-right: 4px">Testing:</span><button type="button" class="{{tabs.A.cls}}" onClick="{{tabs.A.pick}}"><span style="display: inline-block; width: 16px; height: 16px; border-radius: 3px; background: #C9CED6; border: 1.5px solid #7D8794"></span>Block A<sc-if value="{{tabs.A.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{tabs.B.cls}}" onClick="{{tabs.B.pick}}"><span style="display: inline-block; width: 16px; height: 16px; border-radius: 3px; background: #C47A4B; border: 1.5px solid #7E4422"></span>Block B<sc-if value="{{tabs.B.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{tabs.C.cls}}" onClick="{{tabs.C.pick}}"><span style="display: inline-block; width: 16px; height: 16px; border-radius: 3px; background: #6E737B; border: 1.5px solid #3B3F45"></span>Block C<sc-if value="{{tabs.C.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Station 1: Balance</span><div class="scene" style="position: relative; width: 290px; height: 300px; background: #EEF2F6; border-radius: 12px; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #C9B79C"></div>
+<div style="position: absolute; left: 10px; bottom: 16px; width: 230px; height: 140px; background: #E3E8EE; border: 2px solid #8A96A3; border-radius: 14px; box-sizing: border-box"></div>
+<div style="position: absolute; left: 112px; bottom: 156px; width: 26px; height: 16px; background: #8A96A3"></div>
+<div style="position: absolute; left: 40px; bottom: 170px; width: 170px; height: 12px; background: #B8C2CC; border: 2px solid #6F7C89; border-radius: 4px; box-sizing: border-box"></div>
+<div class="lcd" style="position: absolute; left: 30px; bottom: 70px; width: 150px; height: 52px; background: #C7DDB3; border: 3px solid #4B5A48; border-radius: 6px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 30px; color: #1B2416">{{L.display}}<span style="font-size: 18px; margin-left: 6px">g</span></div>
+<button type="button" onClick="{{L.zero}}" style="position: absolute; left: 30px; bottom: 28px; padding: 6px 16px; border-radius: 8px; border: 2px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; font-family: inherit; cursor: pointer">ZERO</button>
+<span style="position: absolute; left: 132px; bottom: 34px; font-size: 12px; font-weight: 700; color: #4A5868; letter-spacing: 0.06em">BALANCE</span>
+<sc-if value="{{L.on_A}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; width: 50px; height: 66px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #C9CED6; border: 2px solid #7D8794; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: 90px; bottom: 182px">A</div></sc-if><sc-if value="{{L.tbl_A}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; width: 50px; height: 66px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #C9CED6; border: 2px solid #7D8794; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: 234px; bottom: 16px">A</div></sc-if><sc-if value="{{L.on_B}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; width: 50px; height: 42px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #C47A4B; border: 2px solid #7E4422; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: 90px; bottom: 182px">B</div></sc-if><sc-if value="{{L.tbl_B}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; width: 50px; height: 42px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #C47A4B; border: 2px solid #7E4422; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: 234px; bottom: 16px">B</div></sc-if><sc-if value="{{L.on_C}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; width: 50px; height: 52px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #6E737B; border: 2px solid #3B3F45; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: 90px; bottom: 182px">C</div></sc-if><sc-if value="{{L.tbl_C}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; width: 50px; height: 52px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #6E737B; border: 2px solid #3B3F45; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: 234px; bottom: 16px">C</div></sc-if>
+</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{L.canOn}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{L.putOn}}">Put the block on the balance</button></sc-if>
+<sc-if value="{{L.canOff}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn2" onClick="{{L.takeOff}}">Take the block off</button></sc-if>
+<sc-if value="{{L.wetNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #4A5868">The block is in the cylinder now.</span></sc-if>
+</div></div>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Station 2: Graduated cylinder</span><div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start"><div class="scene" style="position: relative; width: 290px; height: 480px; background: #EEF2F6; border-radius: 12px; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #C9B79C"></div>
+<div style="position: absolute; left: 30px; bottom: 16px; width: 130px; height: 12px; background: #B8C2CC; border: 2px solid #6F7C89; border-radius: 4px; box-sizing: border-box"></div>
+<div style="position: absolute; left: 57px; bottom: 28px; width: 76px; height: 15px; border-left: 3px solid #555; border-right: 3px solid #555; border-bottom: 3px solid #555; box-sizing: border-box; background: rgba(110, 165, 225, 0.55)"></div>
+<sc-if value="{{L.cy_A}}" hint-placeholder-val="{{ false }}"><div class="mv" style="position: absolute; width: 50px; height: 66px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #C9CED6; border: 2px solid #7D8794; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: {{L.bx}}; bottom: {{L.by}}">A</div></sc-if><sc-if value="{{L.cy_B}}" hint-placeholder-val="{{ false }}"><div class="mv" style="position: absolute; width: 50px; height: 42px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #C47A4B; border: 2px solid #7E4422; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: {{L.bx}}; bottom: {{L.by}}">B</div></sc-if><sc-if value="{{L.cy_C}}" hint-placeholder-val="{{ false }}"><div class="mv" style="position: absolute; width: 50px; height: 52px; background: linear-gradient(135deg, #ffffff55, transparent 45%), #6E737B; border: 2px solid #3B3F45; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #1B2733; left: {{L.bx}}; bottom: {{L.by}}">C</div></sc-if>
+<div class="wat" style="position: absolute; left: 60px; bottom: 40px; width: 70px; height: {{L.wh}}; background: rgba(110, 165, 225, 0.55); border-top: 3px solid #5E8FC4; box-sizing: border-box"></div>
+<div style="position: absolute; left: 57px; bottom: 40px; width: 76px; height: 332px; border-left: 3px solid #555; border-right: 3px solid #555; box-sizing: border-box"></div>
+<div style="position: absolute; left: 60px; bottom: 40px; width: 18px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 55px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 70px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 62px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">10</span><div style="position: absolute; left: 60px; bottom: 85px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 100px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 92px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">20</span><div style="position: absolute; left: 60px; bottom: 115px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 130px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 122px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">30</span><div style="position: absolute; left: 60px; bottom: 145px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 160px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 152px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">40</span><div style="position: absolute; left: 60px; bottom: 175px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 190px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 182px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">50</span><div style="position: absolute; left: 60px; bottom: 205px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 220px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 212px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">60</span><div style="position: absolute; left: 60px; bottom: 235px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 250px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 242px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">70</span><div style="position: absolute; left: 60px; bottom: 265px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 280px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 272px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">80</span><div style="position: absolute; left: 60px; bottom: 295px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 310px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 302px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">90</span><div style="position: absolute; left: 60px; bottom: 325px; width: 10px; border-top: 1.6px solid #333"></div><div style="position: absolute; left: 60px; bottom: 340px; width: 18px; border-top: 1.6px solid #333"></div><span style="position: absolute; left: 20px; bottom: 332px; width: 32px; text-align: right; font-size: 12px; font-weight: 700; color: #0B233C">100</span>
+<span style="position: absolute; left: 142px; bottom: 336px; font-size: 12px; font-weight: 700; color: #4A5868" class="sub">mL</span>
+<span style="position: absolute; left: 142px; bottom: 160px; width: 120px; font-size: 13px; font-weight: 600; color: #4A5868; line-height: 1.35">100-mL graduated cylinder</span>
+</div><div style="display: flex; flex-direction: column; gap: 8px; width: 240px">
+<span style="font-size: 15px; font-weight: 700; color: #0B233C">{{L.zcap}}</span>
+<sc-if value="{{L.z_Ai}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden; background: #ffffff; width: 240px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 396" style="width:100%;max-width:280px;height:auto;display:block" role="img" aria-label=""><rect x="0" y="0" width="280" height="396" rx="12" fill="#ffffff"/><path d="M96,200.2 Q136.0,218.2 176,200.2 L176,390 L96,390 Z" fill="#9CC3EA" opacity="0.85"/><path d="M96,200.2 Q136.0,218.2 176,200.2" fill="none" stroke="#5E8FC4" stroke-width="2.5"/><line x1="96" y1="366.0" x2="116" y2="366.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="338.0" x2="116" y2="338.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="310.0" x2="128" y2="310.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="282.0" x2="116" y2="282.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="254.0" x2="116" y2="254.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="226.0" x2="116" y2="226.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="198.0" x2="116" y2="198.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="170.0" x2="142" y2="170.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="175.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">50</text><line x1="96" y1="142.0" x2="116" y2="142.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="114.0" x2="116" y2="114.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="86.0" x2="116" y2="86.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="58.0" x2="116" y2="58.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="30.0" x2="128" y2="30.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="6" x2="96" y2="390" stroke="#555" stroke-width="3"/><line x1="176" y1="6" x2="176" y2="390" stroke="#555" stroke-width="3"/></svg></div></sc-if><sc-if value="{{L.z_Af}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden; background: #ffffff; width: 240px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 396" style="width:100%;max-width:280px;height:auto;display:block" role="img" aria-label=""><rect x="0" y="0" width="280" height="396" rx="12" fill="#ffffff"/><path d="M96,183.4 Q136.0,201.4 176,183.4 L176,390 L96,390 Z" fill="#9CC3EA" opacity="0.85"/><path d="M96,183.4 Q136.0,201.4 176,183.4" fill="none" stroke="#5E8FC4" stroke-width="2.5"/><line x1="96" y1="366.0" x2="116" y2="366.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="338.0" x2="116" y2="338.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="310.0" x2="142" y2="310.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="315.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">60</text><line x1="96" y1="282.0" x2="116" y2="282.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="254.0" x2="116" y2="254.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="226.0" x2="116" y2="226.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="198.0" x2="116" y2="198.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="170.0" x2="128" y2="170.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="142.0" x2="116" y2="142.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="114.0" x2="116" y2="114.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="86.0" x2="116" y2="86.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="58.0" x2="116" y2="58.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="30.0" x2="142" y2="30.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="35.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">70</text><line x1="96" y1="6" x2="96" y2="390" stroke="#555" stroke-width="3"/><line x1="176" y1="6" x2="176" y2="390" stroke="#555" stroke-width="3"/></svg></div></sc-if><sc-if value="{{L.z_Bi}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden; background: #ffffff; width: 240px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 396" style="width:100%;max-width:280px;height:auto;display:block" role="img" aria-label=""><rect x="0" y="0" width="280" height="396" rx="12" fill="#ffffff"/><path d="M96,177.8 Q136.0,195.8 176,177.8 L176,390 L96,390 Z" fill="#9CC3EA" opacity="0.85"/><path d="M96,177.8 Q136.0,195.8 176,177.8" fill="none" stroke="#5E8FC4" stroke-width="2.5"/><line x1="96" y1="366.0" x2="116" y2="366.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="338.0" x2="116" y2="338.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="310.0" x2="116" y2="310.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="282.0" x2="116" y2="282.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="254.0" x2="142" y2="254.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="259.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">50</text><line x1="96" y1="226.0" x2="116" y2="226.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="198.0" x2="116" y2="198.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="170.0" x2="116" y2="170.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="142.0" x2="116" y2="142.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="114.0" x2="128" y2="114.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="86.0" x2="116" y2="86.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="58.0" x2="116" y2="58.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="30.0" x2="116" y2="30.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="6" x2="96" y2="390" stroke="#555" stroke-width="3"/><line x1="176" y1="6" x2="176" y2="390" stroke="#555" stroke-width="3"/></svg></div></sc-if><sc-if value="{{L.z_Bf}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden; background: #ffffff; width: 240px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 396" style="width:100%;max-width:280px;height:auto;display:block" role="img" aria-label=""><rect x="0" y="0" width="280" height="396" rx="12" fill="#ffffff"/><path d="M96,177.8 Q136.0,195.8 176,177.8 L176,390 L96,390 Z" fill="#9CC3EA" opacity="0.85"/><path d="M96,177.8 Q136.0,195.8 176,177.8" fill="none" stroke="#5E8FC4" stroke-width="2.5"/><line x1="96" y1="366.0" x2="116" y2="366.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="338.0" x2="116" y2="338.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="310.0" x2="116" y2="310.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="282.0" x2="116" y2="282.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="254.0" x2="142" y2="254.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="259.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">60</text><line x1="96" y1="226.0" x2="116" y2="226.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="198.0" x2="116" y2="198.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="170.0" x2="116" y2="170.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="142.0" x2="116" y2="142.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="114.0" x2="128" y2="114.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="86.0" x2="116" y2="86.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="58.0" x2="116" y2="58.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="30.0" x2="116" y2="30.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="6" x2="96" y2="390" stroke="#555" stroke-width="3"/><line x1="176" y1="6" x2="176" y2="390" stroke="#555" stroke-width="3"/></svg></div></sc-if><sc-if value="{{L.z_Ci}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden; background: #ffffff; width: 240px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 396" style="width:100%;max-width:280px;height:auto;display:block" role="img" aria-label=""><rect x="0" y="0" width="280" height="396" rx="12" fill="#ffffff"/><path d="M96,189.0 Q136.0,207.0 176,189.0 L176,390 L96,390 Z" fill="#9CC3EA" opacity="0.85"/><path d="M96,189.0 Q136.0,207.0 176,189.0" fill="none" stroke="#5E8FC4" stroke-width="2.5"/><line x1="96" y1="366.0" x2="116" y2="366.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="338.0" x2="142" y2="338.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="343.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">40</text><line x1="96" y1="310.0" x2="116" y2="310.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="282.0" x2="116" y2="282.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="254.0" x2="116" y2="254.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="226.0" x2="116" y2="226.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="198.0" x2="128" y2="198.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="170.0" x2="116" y2="170.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="142.0" x2="116" y2="142.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="114.0" x2="116" y2="114.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="86.0" x2="116" y2="86.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="58.0" x2="142" y2="58.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="63.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">50</text><line x1="96" y1="30.0" x2="116" y2="30.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="6" x2="96" y2="390" stroke="#555" stroke-width="3"/><line x1="176" y1="6" x2="176" y2="390" stroke="#555" stroke-width="3"/></svg></div></sc-if><sc-if value="{{L.z_Cf}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow: hidden; background: #ffffff; width: 240px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 396" style="width:100%;max-width:280px;height:auto;display:block" role="img" aria-label=""><rect x="0" y="0" width="280" height="396" rx="12" fill="#ffffff"/><path d="M96,177.8 Q136.0,195.8 176,177.8 L176,390 L96,390 Z" fill="#9CC3EA" opacity="0.85"/><path d="M96,177.8 Q136.0,195.8 176,177.8" fill="none" stroke="#5E8FC4" stroke-width="2.5"/><line x1="96" y1="366.0" x2="116" y2="366.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="338.0" x2="116" y2="338.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="310.0" x2="116" y2="310.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="282.0" x2="116" y2="282.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="254.0" x2="128" y2="254.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="226.0" x2="116" y2="226.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="198.0" x2="116" y2="198.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="170.0" x2="116" y2="170.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="142.0" x2="116" y2="142.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="114.0" x2="142" y2="114.0" stroke="#222" stroke-width="2.2"/><text x="86.0" y="119.0" font-family="Inter, system-ui, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B233C" text-anchor="end">60</text><line x1="96" y1="86.0" x2="116" y2="86.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="58.0" x2="116" y2="58.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="30.0" x2="116" y2="30.0" stroke="#222" stroke-width="1.6"/><line x1="96" y1="6" x2="96" y2="390" stroke="#555" stroke-width="3"/><line x1="176" y1="6" x2="176" y2="390" stroke="#555" stroke-width="3"/></svg></div></sc-if>
+<sc-if value="{{L.zwait}}" hint-placeholder-val="{{ false }}"><div style="padding: 16px; border-radius: 12px; border: 1px dashed #B7C4D3; font-size: 15px; color: #4A5868; line-height: 1.5">{{L.zwaitmsg}}</div></sc-if>
+<span style="font-size: 13px; color: #4A5868; line-height: 1.45">Marks every 1 mL. Read the bottom of the meniscus to 0.1 mL.</span>
+</div></div><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-if value="{{L.canAdd}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{L.slide}}">Tilt the cylinder and slide the block in</button><button type="button" class="btn2" onClick="{{L.drop}}">Drop the block straight in</button></sc-if>
+<sc-if value="{{L.addWait}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #4A5868">🔒 Record the mass and the initial volume first.</span></sc-if>
+</div>
+<sc-if value="{{L.splash}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Splash!</strong> Dropping a heavy block can crack the bottom of the cylinder, and the water that splashes out makes your final volume too low. We poured it out and refilled it to the same level. Tilt the cylinder and slide the block in gently.</div></sc-if></div>
+</div>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Lab notebook: {{L.name}}</span><button type="button" class="btn2" onClick="{{L.restart}}">Start this block over</button></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Type each answer and tap <strong>Check</strong> (or press Enter). Each step opens when the one before it is right.</p>
+<div style="display: flex; flex-direction: column"><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 260px; font-size: 17px; font-weight: 700; color: #0B233C">1. Mass of block (g)</span>
+<sc-if value="{{L.r.mass.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.r.mass.val}}" onChange="{{L.r.mass.onInput}}" onKeyDown="{{L.r.mass.onKey}}" placeholder="g" aria-label="Mass of block" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.r.mass.check}}">Check</button></sc-if>
+<sc-if value="{{L.r.mass.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 19px; font-weight: 700; color: #14532D">✓ {{L.r.mass.acc}} g</span></sc-if>
+<sc-if value="{{L.r.mass.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.r.mass.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.r.mass.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.r.mass.msg}}</div></sc-if>
+<sc-if value="{{L.r.mass.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.r.mass.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 260px; font-size: 17px; font-weight: 700; color: #0B233C">2. Initial volume of water (mL)</span>
+<sc-if value="{{L.r.vi.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.r.vi.val}}" onChange="{{L.r.vi.onInput}}" onKeyDown="{{L.r.vi.onKey}}" placeholder="mL" aria-label="Initial volume of water" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.r.vi.check}}">Check</button></sc-if>
+<sc-if value="{{L.r.vi.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 19px; font-weight: 700; color: #14532D">✓ {{L.r.vi.acc}} mL</span></sc-if>
+<sc-if value="{{L.r.vi.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.r.vi.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.r.vi.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.r.vi.msg}}</div></sc-if>
+<sc-if value="{{L.r.vi.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.r.vi.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 260px; font-size: 17px; font-weight: 700; color: #0B233C">3. Final volume (water + block) (mL)</span>
+<sc-if value="{{L.r.vf.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.r.vf.val}}" onChange="{{L.r.vf.onInput}}" onKeyDown="{{L.r.vf.onKey}}" placeholder="mL" aria-label="Final volume (water + block)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.r.vf.check}}">Check</button></sc-if>
+<sc-if value="{{L.r.vf.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 19px; font-weight: 700; color: #14532D">✓ {{L.r.vf.acc}} mL</span></sc-if>
+<sc-if value="{{L.r.vf.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.r.vf.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.r.vf.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.r.vf.msg}}</div></sc-if>
+<sc-if value="{{L.r.vf.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.r.vf.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 260px; font-size: 17px; font-weight: 700; color: #0B233C">4. Volume of block (mL)</span>
+<sc-if value="{{L.r.vol.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.r.vol.val}}" onChange="{{L.r.vol.onInput}}" onKeyDown="{{L.r.vol.onKey}}" placeholder="mL" aria-label="Volume of block" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.r.vol.check}}">Check</button></sc-if>
+<sc-if value="{{L.r.vol.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 19px; font-weight: 700; color: #14532D">✓ {{L.r.vol.acc}} mL</span></sc-if>
+<sc-if value="{{L.r.vol.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.r.vol.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.r.vol.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.r.vol.msg}}</div></sc-if>
+<sc-if value="{{L.r.vol.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.r.vol.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 260px; font-size: 17px; font-weight: 700; color: #0B233C">5. Density of block (g/mL)</span>
+<sc-if value="{{L.r.dens.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{L.r.dens.val}}" onChange="{{L.r.dens.onInput}}" onKeyDown="{{L.r.dens.onKey}}" placeholder="g/mL" aria-label="Density of block" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{L.r.dens.check}}">Check</button></sc-if>
+<sc-if value="{{L.r.dens.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 19px; font-weight: 700; color: #14532D">✓ {{L.r.dens.acc}} g/mL</span></sc-if>
+<sc-if value="{{L.r.dens.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.r.dens.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.r.dens.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.r.dens.msg}}</div></sc-if>
+<sc-if value="{{L.r.dens.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.r.dens.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 260px; font-size: 17px; font-weight: 700; color: #0B233C">6. What metal is it?</span>
+<sc-if value="{{L.r.metal.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{L.r.metal.val}}" onChange="{{L.r.metal.onInput}}" aria-label="Metal"><option value="">Choose a metal…</option><option value="Aluminum">Aluminum</option><option value="Zinc">Zinc</option><option value="Iron">Iron</option><option value="Brass">Brass</option><option value="Copper">Copper</option><option value="Lead">Lead</option></select><button type="button" class="btn" onClick="{{L.r.metal.check}}">Check</button></sc-if>
+<sc-if value="{{L.r.metal.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 19px; font-weight: 700; color: #14532D">✓ {{L.r.metal.acc}}</span></sc-if>
+<sc-if value="{{L.r.metal.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{L.r.metal.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{L.r.metal.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{L.r.metal.msg}}</div></sc-if>
+<sc-if value="{{L.r.metal.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{L.r.metal.msg}}</div></sc-if>
+</div></div>
+<sc-if value="{{L.blockDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="font-size: 17px; font-weight: 700; color: #14532D">{{L.name}} is done!</span><sc-if value="{{L.hasNext}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{L.next}}">Go to {{L.nextName}} →</button></sc-if></div></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Density table</span><div style="border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff; overflow: hidden; align-self: flex-start">
+<table style="border-collapse: collapse; font-size: 17px"><thead><tr><th style="text-align: left; padding: 10px 18px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Metal</th><th style="text-align: left; padding: 10px 18px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Density (g/cm³)</th></tr></thead><tbody><tr><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; font-weight: 600; color: #0B233C">Aluminum</td><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; color: #1B2733">2.70</td></tr><tr><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; font-weight: 600; color: #0B233C">Zinc</td><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; color: #1B2733">7.14</td></tr><tr><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; font-weight: 600; color: #0B233C">Iron</td><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; color: #1B2733">7.87</td></tr><tr><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; font-weight: 600; color: #0B233C">Brass</td><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; color: #1B2733">8.47</td></tr><tr><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; font-weight: 600; color: #0B233C">Copper</td><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; color: #1B2733">8.96</td></tr><tr><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; font-weight: 600; color: #0B233C">Lead</td><td style="padding: 8px 18px; border-top: 1px solid #E1E6EC; color: #1B2733">11.3</td></tr></tbody></table></div></div></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Data table</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff; overflow-x: auto">
+<table style="border-collapse: collapse; width: 100%; min-width: 760px; font-size: 17px"><thead><tr><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Block</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Mass (g)</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Initial volume (mL)</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Final volume (mL)</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Volume of block (mL)</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Density (g/mL)</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Metal</th></tr></thead><tbody><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; font-weight: 700; color: #0B233C">Block A</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.A.mass}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.A.vi}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.A.vf}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.A.vol}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.A.dens}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.A.metal}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; font-weight: 700; color: #0B233C">Block B</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.B.mass}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.B.vi}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.B.vf}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.B.vol}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.B.dens}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.B.metal}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; font-weight: 700; color: #0B233C">Block C</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.C.mass}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.C.vi}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.C.vf}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.C.vol}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.C.dens}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.C.metal}}</td></tr></tbody></table></div>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Look at your data: Block A was the <strong>biggest</strong> block, but it had the <strong>smallest</strong> mass. Size alone doesn’t tell you what something is made of. Density does, because it compares mass to volume.</div></sc-if>
+      <a href="index.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to Home</a>
+  </div>
+
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+const QS = [];
+const TQ = [];
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function norm(s) {
+  let t = String(s || '').trim().toLowerCase();
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-');
+  t = t.replace(/[a-df-z]+\.?$/g, '').replace(/[\s,]/g, '');
+  t = t.replace(/(\*|×|x)10(\^|\*\*)?/g, 'e');
+  return t;
+}
+function toNum(t) { if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(t)) return NaN; return parseFloat(t); }
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function decPlaces(t) { const m = t.split('e')[0]; const i = m.indexOf('.'); return i < 0 ? 0 : m.length - i - 1; }
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function grade(q, raw) {
+  const t = norm(raw);
+  if (!t) return '';
+  if (q.mode === 'exact') {
+    if (q.ans.map(norm).indexOf(t) >= 0) return 'ok';
+    const v = toNum(t), a = toNum(norm(q.ans[0]));
+    return (!isNaN(v) && close(v, a, 0.01)) ? 'close' : 'no';
+  }
+  const v = toNum(t);
+  if (isNaN(v)) return 'no';
+  if (q.mode === 'num') {
+    if (close(v, q.val, 0.005) || (q.alts || []).some(a => close(v, a, 0.005))) return 'ok';
+    const tr = (q.traps || []).findIndex(t => close(v, t[0], 0.005));
+    if (tr >= 0) return 'trap:' + tr;
+    if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return 'pow10'; }
+    return 'no';
+  }
+  if (q.mode === 'read') {
+    const near = Math.abs(v - q.val) <= q.tol + 1e-9;
+    if (near && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    const tr = (q.traps || []).findIndex(x => Math.abs(v - x[0]) <= q.tol + 1e-9);
+    if (tr >= 0) return 'trap:' + tr;
+    if (near) return 'rdp';
+    const dpt = decPlaces(t);
+    if (dpt !== q.dp && Math.abs(v - Number(q.val.toFixed(dpt))) < 1e-9) return 'rdp';
+    if (Math.abs(v - q.val) <= 3 * q.tol + 1e-9) return 'rclose';
+    return 'no';
+  }
+  if (q.mode === 'int') return v === q.val ? 'ok' : 'no';
+  if (q.mode === 'dp') {
+    if (close(v, q.val, 1e-9) && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    return close(v, q.val, 0.02) ? 'close' : 'no';
+  }
+  if (q.mode === 'sf') {
+    if (q.sci && t.indexOf('e') < 0 && close(v, q.val, 0.03)) return 'sci';
+    if (close(v, q.val, 1e-9) && sigFigs(t) === q.sf) return 'ok';
+    return close(v, q.val, 0.03) ? 'close' : 'no';
+  }
+  return 'no';
+}
+
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+
+const BL = {"A": {"name": "Block A", "color": "#C9CED6", "edge": "#7D8794", "mass": 42.18, "vi": 48.6, "vf": 64.2, "metal": "Aluminum", "off": 0.03, "h": 66}, "B": {"name": "Block B", "color": "#C47A4B", "edge": "#7E4422", "mass": 89.62, "vi": 52.4, "vf": 62.4, "metal": "Copper", "off": -0.02, "h": 42}, "C": {"name": "Block C", "color": "#6E737B", "edge": "#3B3F45", "mass": 97.59, "vi": 45.0, "vf": 57.4, "metal": "Iron", "off": 0.04, "h": 52}};
+const KEYS = ['A', 'B', 'C'];
+function clean(raw) {
+  let t = String(raw || '').trim().toLowerCase().replace(/[−–—]/g, '-').replace(/,/g, '');
+  t = t.replace(/\s*(g\s*\/\s*(ml|cm3|cm³|cc)|ml|cm3|cm³|g)\s*$/, '').trim();
+  return t;
+}
+function fresh() { return { tare: 0, loc: 'table', settled: false, splash: false, vals: {}, res: {}, acc: {} }; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cur: 'A', b: { A: fresh(), B: fresh(), C: fresh() } };
+  }
+  setK(k, fn) {
+    const b = JSON.parse(JSON.stringify(this.state.b));
+    fn(b[k]);
+    this.setState({ b });
+  }
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const st = this.state, cur = st.cur, s = st.b[cur], B = BL[cur];
+    const gross = B.off + (s.loc === 'bal' ? B.mass : 0);
+    let disp = (gross - s.tare).toFixed(2); if (disp === '-0.00') disp = '0.00';
+    const A = s.acc;
+
+    const chk = {
+      mass: (raw) => {
+        const t = clean(raw); const v = toNum(t);
+        if (!t) return { ok: false, msg: 'Type the mass first.' };
+        if (isNaN(v)) return { ok: false, msg: 'Type just the number, like 12.34.' };
+        const m = B.mass;
+        if (Math.abs(v - m) < 0.005) return decPlaces(t) === 2 ? { ok: true, acc: m.toFixed(2), msg: '✓ Recorded. The balance shows two decimal places, so the mass has two decimal places.' } : { ok: false, msg: 'Copy every digit the balance shows, including both decimal places.' };
+        if (Math.abs(v - m) < 0.06 && decPlaces(t) < 2) return { ok: false, msg: 'Copy every digit the balance shows, including both decimal places.' };
+        if (Math.abs(v - (m + B.off)) < 0.005) return { ok: false, msg: 'The balance wasn’t zeroed. It read ' + B.off.toFixed(2) + ' g with nothing on it, so this mass is off. Take the block off, press ZERO, then weigh it again.' };
+        if (Math.abs(v) < 0.005) return { ok: false, msg: '0.00 g means the balance was zeroed with the block on it. Take the block off, press ZERO, then put the block back on.' };
+        return { ok: false, msg: 'Zero the balance with nothing on it, put the block on, then copy exactly what the display shows.' };
+      },
+      vi: (raw) => readChk(raw, B.vi, []),
+      vf: (raw) => readChk(raw, B.vf, [[Number(A.vi), 'That’s the initial volume. Read the cylinder now that the block is in the water.']]),
+      vol: (raw) => {
+        const t = clean(raw); const v = toNum(t);
+        if (!t) return { ok: false, msg: 'Type the volume of the block first.' };
+        if (isNaN(v)) return { ok: false, msg: 'Type just the number, like 12.3.' };
+        const vi = Number(A.vi), vf = Number(A.vf), e = Math.round((vf - vi) * 10) / 10;
+        if (Math.abs(v - e) < 1e-6) return decPlaces(t) === 1 ? { ok: true, acc: e.toFixed(1), msg: '✓ ' + A.vf + ' mL − ' + A.vi + ' mL = ' + e.toFixed(1) + ' mL. That’s how much water the block pushed aside.' } : { ok: false, msg: 'Both readings were to 0.1 mL, so keep one decimal place in your answer.' };
+        if (Math.abs(v - vf) < 1e-6) return { ok: false, msg: 'That’s the final volume, which is the water plus the block. Volume of block = final volume − initial volume.' };
+        if (Math.abs(v - vi) < 1e-6) return { ok: false, msg: 'That’s the volume of the water alone. Volume of block = final volume − initial volume.' };
+        if (Math.abs(v - (vf + vi)) < 1e-6) return { ok: false, msg: 'Subtract, don’t add: final volume − initial volume.' };
+        if (Math.abs(v + e) < 1e-6) return { ok: false, msg: 'Subtract in the other order: final volume − initial volume.' };
+        return { ok: false, msg: 'Volume of block = final volume − initial volume. Use your two readings.' };
+      },
+      dens: (raw) => {
+        const t = clean(raw); const v = toNum(t);
+        if (!t) return { ok: false, msg: 'Type the density first.' };
+        if (isNaN(v)) return { ok: false, msg: 'Type just the number, like 1.23.' };
+        const m = Number(A.mass), V = Number(A.vol), d = m / V;
+        const n = Math.min(sigFigs(A.mass), sigFigs(A.vol));
+        const tg = Number(d.toPrecision(n));
+        if (Math.abs(v - tg) < 1e-9 * Math.max(1, tg) && sigFigs(t) === n) return { ok: true, acc: d.toPrecision(n), msg: '✓ ' + A.mass + ' g ÷ ' + A.vol + ' mL = ' + d.toPrecision(n) + ' g/mL. Since 1 mL = 1 cm³, that’s also ' + d.toPrecision(n) + ' g/cm³.' };
+        if (Math.abs(v - d) / d < 0.02) return { ok: false, msg: 'Your division is right. Now round: the mass has ' + sigFigs(A.mass) + ' sig figs and the volume has ' + sigFigs(A.vol) + ', so the density gets ' + n + ' sig figs.' };
+        if (Math.abs(v - V / m) / (V / m) < 0.02) return { ok: false, msg: 'You divided volume by mass. Density = mass ÷ volume.' };
+        if (Math.abs(v - m / Number(A.vf)) / (m / Number(A.vf)) < 0.02 || Math.abs(v - m / Number(A.vi)) / (m / Number(A.vi)) < 0.02) return { ok: false, msg: 'Use the volume of the block (' + A.vol + ' mL), not a reading of the cylinder.' };
+        return { ok: false, msg: 'Density = mass ÷ volume of the block. Use your mass in g and your volume in mL.' };
+      },
+      metal: (raw) => {
+        if (!raw) return { ok: false, msg: 'Choose a metal first.' };
+        if (raw === B.metal) return { ok: true, acc: raw, msg: '✓ Your density, ' + A.dens + ' g/mL, is closest to ' + raw.toLowerCase() + '.' };
+        return { ok: false, msg: 'Find the metal in the density table whose density is closest to yours (' + A.dens + ' g/mL).' };
+      }
+    };
+    function readChk(raw, val, traps) {
+      const t = clean(raw);
+      if (!t) return { ok: false, msg: 'Type the reading first.' };
+      const v = toNum(t);
+      if (isNaN(v)) return { ok: false, msg: 'Type just the number, like 50.0.' };
+      for (const tr of traps) if (Math.abs(v - tr[0]) < 1e-6) return { ok: false, msg: tr[1] };
+      const r = grade({ mode: 'read', val, tol: 0.1, dp: 1, traps: [] }, t);
+      if (r === 'ok') return { ok: true, acc: v.toFixed(1), msg: '✓ Recorded: ' + v.toFixed(1) + ' mL.' };
+      if (r === 'rdp') return { ok: false, msg: 'The marks are every 1 mL, so read to 0.1 mL: your answer needs one decimal place (like 50.0). If the meniscus is right on a line, end with .0.' };
+      if (r === 'rclose') return { ok: false, msg: 'Close! Look again at exactly where the bottom of the meniscus sits between the marks.' };
+      return { ok: false, msg: 'Find the numbered line, count by 1 mL per mark, then estimate the tenths. Read the bottom of the meniscus.' };
+    }
+
+    const order = ['mass', 'vi', 'vf', 'vol', 'dens', 'metal'];
+    const lockmsg = { vi: 'Record the mass first.', vf: 'Slide the block into the cylinder first.', vol: 'Record the final volume first.', dens: 'Find the volume of the block first.', metal: 'Calculate the density first.' };
+    const r = {};
+    order.forEach((key, i) => {
+      const prev = i === 0 || A[order[i - 1]] !== undefined;
+      let open = prev && A[key] === undefined;
+      let lm = lockmsg[key] || '';
+      if (key === 'vf' && open && !(s.loc === 'cyl' && s.settled)) { open = false; }
+      const res = s.res[key];
+      const check = () => {
+        const raw = String(this.state.b[cur].vals[key] || '');
+        const out = chk[key](key === 'metal' ? raw : raw);
+        this.setK(cur, x => { x.res[key] = out; if (out.ok) x.acc[key] = out.acc; });
+      };
+      r[key] = {
+        open, done: A[key] !== undefined, locked: !open && A[key] === undefined, lockmsg: lm,
+        acc: A[key] || '', val: s.vals[key] || '',
+        onInput: (e) => { const v = e.target.value; this.setK(cur, x => { x.vals[key] = v; x.res[key] = null; }); },
+        onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+        check,
+        no: !!(res && !res.ok), okmsg: !!(res && res.ok), msg: res ? res.msg : ''
+      };
+    });
+    if (A.vi === undefined) r.vf.lockmsg = 'Record the initial volume first.';
+
+    const L = {
+      name: B.name, display: disp, r,
+      zero: () => this.setK(cur, x => { x.tare = BL[cur].off + (x.loc === 'bal' ? BL[cur].mass : 0); }),
+      canOn: s.loc === 'table', canOff: s.loc === 'bal', wetNote: s.loc === 'above' || s.loc === 'cyl',
+      putOn: () => this.setK(cur, x => { x.loc = 'bal'; }),
+      takeOff: () => this.setK(cur, x => { x.loc = 'table'; }),
+      canAdd: A.mass !== undefined && A.vi !== undefined && (s.loc === 'table' || s.loc === 'bal'),
+      addWait: !(A.mass !== undefined && A.vi !== undefined),
+      splash: s.splash,
+      drop: () => this.setK(cur, x => { x.splash = true; }),
+      slide: () => {
+        const k = cur;
+        this.setK(k, x => { x.loc = 'above'; x.splash = false; x.settled = false; });
+        setTimeout(() => this.setK(k, x => { if (x.loc === 'above') x.loc = 'cyl'; }), 650);
+        setTimeout(() => this.setK(k, x => { if (x.loc === 'cyl') x.settled = true; }), 1950);
+      },
+      wh: ((s.loc === 'cyl' ? B.vf : B.vi) * 3) + 'px',
+      bx: (60 + (70 - 50) / 2) + 'px',
+      by: s.loc === 'cyl' ? '41px' : '384px',
+      zcap: (s.loc === 'cyl' && s.settled) ? 'Zoomed in: final volume' : 'Zoomed in: initial volume',
+      zwait: s.loc === 'above' || (s.loc === 'cyl' && !s.settled), zwaitmsg: 'Watch the water level rise…',
+      restart: () => { const k = cur; const b = JSON.parse(JSON.stringify(this.state.b)); b[k] = fresh(); this.setState({ b }); },
+      blockDone: A.metal !== undefined,
+      hasNext: KEYS.some(k => this.state.b[k].acc.metal === undefined && k !== cur),
+      nextName: (BL[KEYS.find(k => this.state.b[k].acc.metal === undefined && k !== cur) || cur] || {}).name,
+      next: () => { const k = KEYS.find(k => this.state.b[k].acc.metal === undefined && k !== this.state.cur); if (k) this.setState({ cur: k }); }
+    };
+    KEYS.forEach(k => {
+      L['on_' + k] = k === cur && s.loc === 'bal';
+      L['tbl_' + k] = k === cur && s.loc === 'table';
+      L['cy_' + k] = k === cur && (s.loc === 'above' || s.loc === 'cyl');
+      const showF = s.loc === 'cyl' && s.settled;
+      const wait = s.loc === 'above' || (s.loc === 'cyl' && !s.settled);
+      L['z_' + k + 'i'] = k === cur && !showF && !wait;
+      L['z_' + k + 'f'] = k === cur && showF;
+    });
+    const tabs = {}, sum = {};
+    KEYS.forEach(k => {
+      const a = st.b[k].acc;
+      tabs[k] = { cls: 'tab' + (k === cur ? ' tabon' : ''), pick: () => this.setState({ cur: k }), done: a.metal !== undefined };
+      sum[k] = { mass: a.mass || '—', vi: a.vi || '—', vf: a.vf || '—', vol: a.vol || '—', dens: a.dens || '—', metal: a.metal || '—' };
+    });
+    return {
+      toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark',
+      L, tabs, sum, allDone: KEYS.every(k => st.b[k].acc.metal !== undefined)
+    };
+  }
+}
+</script>
+</body>
+</html>
