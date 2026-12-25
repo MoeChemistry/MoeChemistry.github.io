@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Molecule Shapes Lab · MoeChemistry</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MoeChemistry">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+<script data-goatcounter="https://moechemistry.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d69ee9510814f6ba2b5a4efa7ed0b2e"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+.chip{padding:8px 12px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;line-height:1.3}
+.chipon{border-color:#0B233C;background:#0B233C;color:#ffffff}
+.sel{padding:10px 12px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;background:#ffffff;max-width:100%}
+.flick{transform-origin:50% 100%;animation:flk .18s ease-in-out infinite alternate}
+@keyframes flk{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.06) scaleX(.97)}}
+html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
+html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
+html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
+        <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <a href="lab-skills.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Lab Skills</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="lab-skills.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All lab skills</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Virtual lab</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Molecule Shapes Lab</h1>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Use the PhET Molecule Shapes simulation to build molecules in 3D, see how lone pairs change their shapes, and find the bond angles of real molecules.</p>
+    </div>
+  </section>
+  <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Use the simulation below.</strong> It has two screens: <strong>Model</strong> (build your own) and <strong>Real Molecules</strong>. Use the home button (the little house at the bottom) to switch screens. On a small screen, tap <strong>Open full screen</strong> and keep this page open in another tab.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Turn on the labels.</strong> In the sim, check <strong>Molecule Geometry</strong>, <strong>Electron Geometry</strong> and <strong>Show Bond Angles</strong>. PhET’s “electron geometry” is what we call the <strong>electron domain geometry</strong>.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Part 1: Model screen.</strong> Build each molecule in the table: add bonded atoms (single bonds are fine) and lone pairs to the central atom. Record the electron domain geometry and the molecular geometry.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Part 2: Real Molecules screen.</strong> Pick each molecule from the list. Record both geometries and the bond angle. Bond angles must be exact (like 107° or 104.5°), not “less than 109.5°.”</li><li style="padding-left: 6px"><strong style="color: #0B233C">Answer the analysis questions.</strong> They are at the bottom of the page.</li></ol></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The simulation</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">PhET: Molecule Shapes</span><a href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_all.html" target="_blank" rel="noopener" class="btn" style="text-decoration: none">Open full screen ↗</a></div>
+<div style="position: relative; width: 100%; aspect-ratio: 1024 / 618; border-radius: 12px; overflow: hidden; border: 1px solid #DCE3EB; background: #000000">
+<iframe src="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_all.html" title="PhET Molecule Shapes simulation" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allowfullscreen="true" loading="lazy"></iframe></div>
+<span style="font-size: 13px; color: #4A5868">Molecule Shapes by PhET Interactive Simulations, University of Colorado Boulder, used under CC BY 4.0.</span>
+</div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Part 1: Model screen</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Build each one on the <strong>Model</strong> screen. Start each new build by removing the old atoms (or press the orange reset button).</p><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 1: 2 bonded atoms, 0 lone pairs</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{A.e0.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.e0.val}}" onChange="{{A.e0.onInput}}" aria-label="Build 1 electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.e0.check}}">Check</button></sc-if>
+<sc-if value="{{A.e0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e0.acc}}</span></sc-if>
+<sc-if value="{{A.e0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e0.msg}}</div></sc-if>
+<sc-if value="{{A.e0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e0.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{A.m0.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.m0.val}}" onChange="{{A.m0.onInput}}" aria-label="Build 1 molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.m0.check}}">Check</button></sc-if>
+<sc-if value="{{A.m0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.m0.acc}}</span></sc-if>
+<sc-if value="{{A.m0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.m0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.m0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.m0.msg}}</div></sc-if>
+<sc-if value="{{A.m0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.m0.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{A.a0.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.a0.val}}" onChange="{{A.a0.onInput}}" onKeyDown="{{A.a0.onKey}}" placeholder="°" aria-label="Build 1 bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.a0.check}}">Check</button></sc-if>
+<sc-if value="{{A.a0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.a0.acc}}</span></sc-if>
+<sc-if value="{{A.a0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.a0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.a0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.a0.msg}}</div></sc-if>
+<sc-if value="{{A.a0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.a0.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 2: 3 bonded atoms, 0 lone pairs</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{A.e1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.e1.val}}" onChange="{{A.e1.onInput}}" aria-label="Build 2 electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.e1.check}}">Check</button></sc-if>
+<sc-if value="{{A.e1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e1.acc}}</span></sc-if>
+<sc-if value="{{A.e1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e1.msg}}</div></sc-if>
+<sc-if value="{{A.e1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e1.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{A.m1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.m1.val}}" onChange="{{A.m1.onInput}}" aria-label="Build 2 molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.m1.check}}">Check</button></sc-if>
+<sc-if value="{{A.m1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.m1.acc}}</span></sc-if>
+<sc-if value="{{A.m1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.m1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.m1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.m1.msg}}</div></sc-if>
+<sc-if value="{{A.m1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.m1.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{A.a1.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.a1.val}}" onChange="{{A.a1.onInput}}" onKeyDown="{{A.a1.onKey}}" placeholder="°" aria-label="Build 2 bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.a1.check}}">Check</button></sc-if>
+<sc-if value="{{A.a1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.a1.acc}}</span></sc-if>
+<sc-if value="{{A.a1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.a1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.a1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.a1.msg}}</div></sc-if>
+<sc-if value="{{A.a1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.a1.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 3: 4 bonded atoms, 0 lone pairs</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{A.e2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.e2.val}}" onChange="{{A.e2.onInput}}" aria-label="Build 3 electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.e2.check}}">Check</button></sc-if>
+<sc-if value="{{A.e2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e2.acc}}</span></sc-if>
+<sc-if value="{{A.e2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e2.msg}}</div></sc-if>
+<sc-if value="{{A.e2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e2.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{A.m2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.m2.val}}" onChange="{{A.m2.onInput}}" aria-label="Build 3 molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.m2.check}}">Check</button></sc-if>
+<sc-if value="{{A.m2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.m2.acc}}</span></sc-if>
+<sc-if value="{{A.m2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.m2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.m2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.m2.msg}}</div></sc-if>
+<sc-if value="{{A.m2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.m2.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{A.a2.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{A.a2.val}}" onChange="{{A.a2.onInput}}" onKeyDown="{{A.a2.onKey}}" placeholder="°" aria-label="Build 3 bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{A.a2.check}}">Check</button></sc-if>
+<sc-if value="{{A.a2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.a2.acc}}</span></sc-if>
+<sc-if value="{{A.a2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.a2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.a2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.a2.msg}}</div></sc-if>
+<sc-if value="{{A.a2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.a2.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 4: 2 bonded atoms, 1 lone pair</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{A.e3.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.e3.val}}" onChange="{{A.e3.onInput}}" aria-label="Build 4 electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.e3.check}}">Check</button></sc-if>
+<sc-if value="{{A.e3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e3.acc}}</span></sc-if>
+<sc-if value="{{A.e3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e3.msg}}</div></sc-if>
+<sc-if value="{{A.e3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e3.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{A.m3.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.m3.val}}" onChange="{{A.m3.onInput}}" aria-label="Build 4 molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.m3.check}}">Check</button></sc-if>
+<sc-if value="{{A.m3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.m3.acc}}</span></sc-if>
+<sc-if value="{{A.m3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.m3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.m3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.m3.msg}}</div></sc-if>
+<sc-if value="{{A.m3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.m3.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 5: 3 bonded atoms, 1 lone pair</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{A.e4.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.e4.val}}" onChange="{{A.e4.onInput}}" aria-label="Build 5 electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.e4.check}}">Check</button></sc-if>
+<sc-if value="{{A.e4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e4.acc}}</span></sc-if>
+<sc-if value="{{A.e4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e4.msg}}</div></sc-if>
+<sc-if value="{{A.e4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e4.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{A.m4.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.m4.val}}" onChange="{{A.m4.onInput}}" aria-label="Build 5 molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.m4.check}}">Check</button></sc-if>
+<sc-if value="{{A.m4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.m4.acc}}</span></sc-if>
+<sc-if value="{{A.m4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.m4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.m4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.m4.msg}}</div></sc-if>
+<sc-if value="{{A.m4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.m4.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 18px; font-weight: 800; color: #0B233C; padding-top: 6px">Build 6: 2 bonded atoms, 2 lone pairs</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{A.e5.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.e5.val}}" onChange="{{A.e5.onInput}}" aria-label="Build 6 electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.e5.check}}">Check</button></sc-if>
+<sc-if value="{{A.e5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.e5.acc}}</span></sc-if>
+<sc-if value="{{A.e5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.e5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.e5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.e5.msg}}</div></sc-if>
+<sc-if value="{{A.e5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.e5.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{A.m5.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{A.m5.val}}" onChange="{{A.m5.onInput}}" aria-label="Build 6 molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{A.m5.check}}">Check</button></sc-if>
+<sc-if value="{{A.m5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{A.m5.acc}}</span></sc-if>
+<sc-if value="{{A.m5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{A.m5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{A.m5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{A.m5.msg}}</div></sc-if>
+<sc-if value="{{A.m5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.m5.msg}}</div></sc-if>
+</div></div></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Part 2: Real Molecules screen</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Pick each molecule from the list on the <strong>Real Molecules</strong> screen. Turn on <strong>Show Lone Pairs</strong> if it’s there, and rotate the molecule to see it from different sides.</p><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">CO₂</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e0.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e0.val}}" onChange="{{B.e0.onInput}}" aria-label="CO₂ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e0.check}}">Check</button></sc-if>
+<sc-if value="{{B.e0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e0.acc}}</span></sc-if>
+<sc-if value="{{B.e0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e0.msg}}</div></sc-if>
+<sc-if value="{{B.e0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e0.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m0.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m0.val}}" onChange="{{B.m0.onInput}}" aria-label="CO₂ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m0.check}}">Check</button></sc-if>
+<sc-if value="{{B.m0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m0.acc}}</span></sc-if>
+<sc-if value="{{B.m0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m0.msg}}</div></sc-if>
+<sc-if value="{{B.m0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m0.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a0.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a0.val}}" onChange="{{B.a0.onInput}}" onKeyDown="{{B.a0.onKey}}" placeholder="°" aria-label="CO₂ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a0.check}}">Check</button></sc-if>
+<sc-if value="{{B.a0.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a0.acc}}</span></sc-if>
+<sc-if value="{{B.a0.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a0.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a0.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a0.msg}}</div></sc-if>
+<sc-if value="{{B.a0.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a0.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">BF₃</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e1.val}}" onChange="{{B.e1.onInput}}" aria-label="BF₃ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e1.check}}">Check</button></sc-if>
+<sc-if value="{{B.e1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e1.acc}}</span></sc-if>
+<sc-if value="{{B.e1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e1.msg}}</div></sc-if>
+<sc-if value="{{B.e1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e1.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m1.val}}" onChange="{{B.m1.onInput}}" aria-label="BF₃ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m1.check}}">Check</button></sc-if>
+<sc-if value="{{B.m1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m1.acc}}</span></sc-if>
+<sc-if value="{{B.m1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m1.msg}}</div></sc-if>
+<sc-if value="{{B.m1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m1.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a1.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a1.val}}" onChange="{{B.a1.onInput}}" onKeyDown="{{B.a1.onKey}}" placeholder="°" aria-label="BF₃ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a1.check}}">Check</button></sc-if>
+<sc-if value="{{B.a1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a1.acc}}</span></sc-if>
+<sc-if value="{{B.a1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a1.msg}}</div></sc-if>
+<sc-if value="{{B.a1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a1.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">SO₂</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e2.val}}" onChange="{{B.e2.onInput}}" aria-label="SO₂ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e2.check}}">Check</button></sc-if>
+<sc-if value="{{B.e2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e2.acc}}</span></sc-if>
+<sc-if value="{{B.e2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e2.msg}}</div></sc-if>
+<sc-if value="{{B.e2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e2.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m2.val}}" onChange="{{B.m2.onInput}}" aria-label="SO₂ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m2.check}}">Check</button></sc-if>
+<sc-if value="{{B.m2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m2.acc}}</span></sc-if>
+<sc-if value="{{B.m2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m2.msg}}</div></sc-if>
+<sc-if value="{{B.m2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m2.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a2.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a2.val}}" onChange="{{B.a2.onInput}}" onKeyDown="{{B.a2.onKey}}" placeholder="°" aria-label="SO₂ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a2.check}}">Check</button></sc-if>
+<sc-if value="{{B.a2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a2.acc}}</span></sc-if>
+<sc-if value="{{B.a2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a2.msg}}</div></sc-if>
+<sc-if value="{{B.a2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a2.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">CH₄</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e3.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e3.val}}" onChange="{{B.e3.onInput}}" aria-label="CH₄ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e3.check}}">Check</button></sc-if>
+<sc-if value="{{B.e3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e3.acc}}</span></sc-if>
+<sc-if value="{{B.e3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e3.msg}}</div></sc-if>
+<sc-if value="{{B.e3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e3.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m3.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m3.val}}" onChange="{{B.m3.onInput}}" aria-label="CH₄ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m3.check}}">Check</button></sc-if>
+<sc-if value="{{B.m3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m3.acc}}</span></sc-if>
+<sc-if value="{{B.m3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m3.msg}}</div></sc-if>
+<sc-if value="{{B.m3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m3.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a3.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a3.val}}" onChange="{{B.a3.onInput}}" onKeyDown="{{B.a3.onKey}}" placeholder="°" aria-label="CH₄ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a3.check}}">Check</button></sc-if>
+<sc-if value="{{B.a3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a3.acc}}</span></sc-if>
+<sc-if value="{{B.a3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a3.msg}}</div></sc-if>
+<sc-if value="{{B.a3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a3.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">NH₃</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e4.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e4.val}}" onChange="{{B.e4.onInput}}" aria-label="NH₃ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e4.check}}">Check</button></sc-if>
+<sc-if value="{{B.e4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e4.acc}}</span></sc-if>
+<sc-if value="{{B.e4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e4.msg}}</div></sc-if>
+<sc-if value="{{B.e4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e4.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m4.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m4.val}}" onChange="{{B.m4.onInput}}" aria-label="NH₃ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m4.check}}">Check</button></sc-if>
+<sc-if value="{{B.m4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m4.acc}}</span></sc-if>
+<sc-if value="{{B.m4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m4.msg}}</div></sc-if>
+<sc-if value="{{B.m4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m4.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a4.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a4.val}}" onChange="{{B.a4.onInput}}" onKeyDown="{{B.a4.onKey}}" placeholder="°" aria-label="NH₃ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a4.check}}">Check</button></sc-if>
+<sc-if value="{{B.a4.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a4.acc}}</span></sc-if>
+<sc-if value="{{B.a4.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a4.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a4.msg}}</div></sc-if>
+<sc-if value="{{B.a4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a4.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">H₂O</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e5.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e5.val}}" onChange="{{B.e5.onInput}}" aria-label="H₂O electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e5.check}}">Check</button></sc-if>
+<sc-if value="{{B.e5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e5.acc}}</span></sc-if>
+<sc-if value="{{B.e5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e5.msg}}</div></sc-if>
+<sc-if value="{{B.e5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e5.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m5.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m5.val}}" onChange="{{B.m5.onInput}}" aria-label="H₂O molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m5.check}}">Check</button></sc-if>
+<sc-if value="{{B.m5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m5.acc}}</span></sc-if>
+<sc-if value="{{B.m5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m5.msg}}</div></sc-if>
+<sc-if value="{{B.m5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m5.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a5.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a5.val}}" onChange="{{B.a5.onInput}}" onKeyDown="{{B.a5.onKey}}" placeholder="°" aria-label="H₂O bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a5.check}}">Check</button></sc-if>
+<sc-if value="{{B.a5.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a5.acc}}</span></sc-if>
+<sc-if value="{{B.a5.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a5.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a5.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a5.msg}}</div></sc-if>
+<sc-if value="{{B.a5.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a5.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">PCl₅</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e6.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e6.val}}" onChange="{{B.e6.onInput}}" aria-label="PCl₅ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e6.check}}">Check</button></sc-if>
+<sc-if value="{{B.e6.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e6.acc}}</span></sc-if>
+<sc-if value="{{B.e6.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e6.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e6.msg}}</div></sc-if>
+<sc-if value="{{B.e6.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e6.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m6.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m6.val}}" onChange="{{B.m6.onInput}}" aria-label="PCl₅ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m6.check}}">Check</button></sc-if>
+<sc-if value="{{B.m6.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m6.acc}}</span></sc-if>
+<sc-if value="{{B.m6.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m6.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m6.msg}}</div></sc-if>
+<sc-if value="{{B.m6.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m6.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Smallest bond angle (°)</span>
+<sc-if value="{{B.a6.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a6.val}}" onChange="{{B.a6.onInput}}" onKeyDown="{{B.a6.onKey}}" placeholder="°" aria-label="PCl₅ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a6.check}}">Check</button></sc-if>
+<sc-if value="{{B.a6.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a6.acc}}</span></sc-if>
+<sc-if value="{{B.a6.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a6.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a6.msg}}</div></sc-if>
+<sc-if value="{{B.a6.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a6.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; padding: 8px 0 16px; border-top: 2px solid #DCE3EB"><span style="font-size: 20px; font-weight: 800; color: #0B233C; padding-top: 6px">SF₆</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Electron domain geometry</span>
+<sc-if value="{{B.e7.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.e7.val}}" onChange="{{B.e7.onInput}}" aria-label="SF₆ electron domain geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.e7.check}}">Check</button></sc-if>
+<sc-if value="{{B.e7.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.e7.acc}}</span></sc-if>
+<sc-if value="{{B.e7.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.e7.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.e7.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.e7.msg}}</div></sc-if>
+<sc-if value="{{B.e7.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.e7.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Molecular geometry</span>
+<sc-if value="{{B.m7.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{B.m7.val}}" onChange="{{B.m7.onInput}}" aria-label="SF₆ molecular geometry"><option value="">Choose…</option><option value="linear">Linear</option><option value="bent">Bent</option><option value="tplanar">Trigonal planar</option><option value="tpyr">Trigonal pyramidal</option><option value="tet">Tetrahedral</option><option value="tbp">Trigonal bipyramidal</option><option value="oct">Octahedral</option></select><button type="button" class="btn" onClick="{{B.m7.check}}">Check</button></sc-if>
+<sc-if value="{{B.m7.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.m7.acc}}</span></sc-if>
+<sc-if value="{{B.m7.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.m7.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.m7.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.m7.msg}}</div></sc-if>
+<sc-if value="{{B.m7.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.m7.msg}}</div></sc-if>
+</div><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 230px; font-size: 17px; font-weight: 700; color: #0B233C">Bond angle (°)</span>
+<sc-if value="{{B.a7.open}}" hint-placeholder-val="{{ false }}"><input type="text" class="ans" value="{{B.a7.val}}" onChange="{{B.a7.onInput}}" onKeyDown="{{B.a7.onKey}}" placeholder="°" aria-label="SF₆ bond angle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn" onClick="{{B.a7.check}}">Check</button></sc-if>
+<sc-if value="{{B.a7.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{B.a7.acc}}</span></sc-if>
+<sc-if value="{{B.a7.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{B.a7.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{B.a7.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{B.a7.msg}}</div></sc-if>
+<sc-if value="{{B.a7.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{B.a7.msg}}</div></sc-if>
+</div></div></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Data table</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff; overflow-x: auto"><table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px"><thead><tr><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Molecule</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Electron domain geometry</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Molecular geometry</th><th style="text-align: left; padding: 10px 14px; color: #2E5C8A; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase">Bond angle</th></tr></thead><tbody><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>CO₂</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b0.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b0.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b0.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>BF₃</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b1.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b1.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b1.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>SO₂</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b2.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b2.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b2.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>CH₄</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b3.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b3.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b3.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>NH₃</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b4.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b4.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b4.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>H₂O</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b5.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b5.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b5.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>PCl₅</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b6.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b6.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b6.a}}</td></tr><tr><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733"><strong>SF₆</strong></td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b7.e}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b7.m}}</td><td style="padding: 10px 14px; border-top: 1px solid #E1E6EC; color: #1B2733">{{sum.b7.a}}</td></tr></tbody></table></div>
+<h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Analysis questions</h2>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">1. Adding a lone pair to the central atom changes…</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q1.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q1.val}}" onChange="{{Q.q1.onInput}}" aria-label="Adding a lone pair to the central atom changes…"><option value="">Choose…</option><option value="a">the electron domain geometry, but not the molecular geometry</option><option value="b">the molecular geometry, but not the electron domain geometry (as long as the total number of domains stays the same)</option><option value="c">nothing about the shape</option></select><button type="button" class="btn" onClick="{{Q.q1.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q1.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q1.acc}}</span></sc-if>
+<sc-if value="{{Q.q1.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q1.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q1.msg}}</div></sc-if>
+<sc-if value="{{Q.q1.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q1.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">2. Why is the bond angle in H₂O (104.5°) smaller than in CH₄ (109.5°)?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q2.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q2.val}}" onChange="{{Q.q2.onInput}}" aria-label="Why is the bond angle in H₂O (104.5°) smaller than in CH₄ (109.5°)?"><option value="">Choose…</option><option value="a">Lone pairs take up more space than bonding pairs and push the bonds closer together.</option><option value="b">Hydrogen atoms attract each other.</option><option value="c">Water has fewer electron domains than methane.</option></select><button type="button" class="btn" onClick="{{Q.q2.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q2.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q2.acc}}</span></sc-if>
+<sc-if value="{{Q.q2.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q2.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q2.msg}}</div></sc-if>
+<sc-if value="{{Q.q2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q2.msg}}</div></sc-if>
+</div></div><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; line-height: 1.5; color: #1B2733">3. In the simulation, what happens when you change a single bond to a double bond?</span><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid #EEF1F4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<span style="min-width: 0px; font-size: 17px; font-weight: 700; color: #0B233C"></span>
+<sc-if value="{{Q.q3.open}}" hint-placeholder-val="{{ false }}"><select class="sel" value="{{Q.q3.val}}" onChange="{{Q.q3.onInput}}" aria-label="In the simulation, what happens when you change a single bond to a double bond?"><option value="">Choose…</option><option value="a">It counts as two electron domains, so the shape changes.</option><option value="b">It still counts as one electron domain, so the shape stays the same.</option><option value="c">The molecule becomes linear.</option></select><button type="button" class="btn" onClick="{{Q.q3.check}}">Check</button></sc-if>
+<sc-if value="{{Q.q3.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 18px; font-weight: 700; color: #14532D">✓ {{Q.q3.acc}}</span></sc-if>
+<sc-if value="{{Q.q3.locked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #8A96A3">🔒 {{Q.q3.lockmsg}}</span></sc-if>
+</div>
+<sc-if value="{{Q.q3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q3.msg}}</div></sc-if>
+<sc-if value="{{Q.q3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q3.msg}}</div></sc-if>
+</div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Electron domains spread out as far apart as possible, and lone pairs push the hardest. That’s all of VSEPR in one sentence.</div></sc-if></div>
+      <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all lab skills</a>
+  </div>
+
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+const QS = [];
+const TQ = [];
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function norm(s) {
+  let t = String(s || '').trim().toLowerCase();
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-');
+  t = t.replace(/[a-df-z]+\.?$/g, '').replace(/[\s,]/g, '');
+  t = t.replace(/(\*|×|x)10(\^|\*\*)?/g, 'e');
+  return t;
+}
+function toNum(t) { if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(t)) return NaN; return parseFloat(t); }
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function decPlaces(t) { const m = t.split('e')[0]; const i = m.indexOf('.'); return i < 0 ? 0 : m.length - i - 1; }
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function grade(q, raw) {
+  const t = norm(raw);
+  if (!t) return '';
+  if (q.mode === 'exact') {
+    if (q.ans.map(norm).indexOf(t) >= 0) return 'ok';
+    const v = toNum(t), a = toNum(norm(q.ans[0]));
+    return (!isNaN(v) && close(v, a, 0.01)) ? 'close' : 'no';
+  }
+  const v = toNum(t);
+  if (isNaN(v)) return 'no';
+  if (q.mode === 'num') {
+    if (close(v, q.val, 0.005) || (q.alts || []).some(a => close(v, a, 0.005))) return 'ok';
+    const tr = (q.traps || []).findIndex(t => close(v, t[0], 0.005));
+    if (tr >= 0) return 'trap:' + tr;
+    if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return 'pow10'; }
+    return 'no';
+  }
+  if (q.mode === 'read') {
+    const near = Math.abs(v - q.val) <= q.tol + 1e-9;
+    if (near && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    const tr = (q.traps || []).findIndex(x => Math.abs(v - x[0]) <= q.tol + 1e-9);
+    if (tr >= 0) return 'trap:' + tr;
+    if (near) return 'rdp';
+    const dpt = decPlaces(t);
+    if (dpt !== q.dp && Math.abs(v - Number(q.val.toFixed(dpt))) < 1e-9) return 'rdp';
+    if (Math.abs(v - q.val) <= 3 * q.tol + 1e-9) return 'rclose';
+    return 'no';
+  }
+  if (q.mode === 'int') return v === q.val ? 'ok' : 'no';
+  if (q.mode === 'dp') {
+    if (close(v, q.val, 1e-9) && decPlaces(t) === q.dp && t.indexOf('e') < 0) return 'ok';
+    return close(v, q.val, 0.02) ? 'close' : 'no';
+  }
+  if (q.mode === 'sf') {
+    if (q.sci && t.indexOf('e') < 0 && close(v, q.val, 0.03)) return 'sci';
+    if (close(v, q.val, 1e-9) && sigFigs(t) === q.sf) return 'ok';
+    return close(v, q.val, 0.03) ? 'close' : 'no';
+  }
+  return 'no';
+}
+
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+
+function cleanNum(raw) {
+  let t = String(raw || '').trim().toLowerCase().replace(/[−–—]/g, '-').replace(/,/g, '');
+  t = t.replace(/\s*(°\s*c|degrees?\s*c?|kpa|k|%|percent)\s*$/, '').trim();
+  return t;
+}
+function field(self, id, open, lockmsg, checker) {
+  const f = (self.state.f[id]) || {};
+  const res = f.res;
+  const check = () => {
+    const v = String(((self.state.f[id]) || {}).val || '');
+    const o = checker(v);
+    self.setF(id, x => { x.res = o; if (o.ok) x.acc = o.acc; });
+  };
+  return {
+    open: open && f.acc === undefined, done: f.acc !== undefined, locked: !open && f.acc === undefined, lockmsg,
+    acc: f.acc || '', val: f.val || '',
+    onInput: (e) => { const v = e.target.value; self.setF(id, x => { x.val = v; x.res = null; }); },
+    onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+    check, no: !!(res && !res.ok), okmsg: !!(res && res.ok), msg: res ? res.msg : ''
+  };
+}
+
+const GN = {"linear": "Linear", "bent": "Bent", "tplanar": "Trigonal planar", "tpyr": "Trigonal pyramidal", "tet": "Tetrahedral", "tbp": "Trigonal bipyramidal", "oct": "Octahedral"}, P1 = [[2, 0, "linear", "linear", 180], [3, 0, "tplanar", "tplanar", 120], [4, 0, "tet", "tet", 109.5], [2, 1, "tplanar", "bent", null], [3, 1, "tet", "tpyr", null], [2, 2, "tet", "bent", null]], P2 = [["CO₂", "linear", "linear", "180", [179.5, 180.5], ""], ["BF₃", "tplanar", "tplanar", "120", [119.5, 120.5], ""], ["SO₂", "tplanar", "bent", "118", [117, 120], "The sim shows the measured angle, 119.0°. In class we use 118°: the lone pair pushes the bonds a little closer than 120°."], ["CH₄", "tet", "tet", "109.5", [109, 110], ""], ["NH₃", "tet", "tpyr", "107", [106, 108], "The sim shows the measured angle, 107.8°. In class we use 107°: one lone pair squeezes the bonds a little closer than 109.5°."], ["H₂O", "tet", "bent", "104.5", [103.5, 105.5], "104.5°. Two lone pairs squeeze the bonds even closer than in NH₃."], ["PCl₅", "tbp", "tbp", "90", [89.5, 90.5], "90°. PCl₅ has two angles: 90° (axial to equatorial) and 120° (between the equatorial atoms)."], ["SF₆", "oct", "oct", "90", [89.5, 90.5], ""]], Q = [{"k": "q1", "q": "Adding a lone pair to the central atom changes…", "opts": [["a", "the electron domain geometry, but not the molecular geometry"], ["b", "the molecular geometry, but not the electron domain geometry (as long as the total number of domains stays the same)"], ["c", "nothing about the shape"]], "a": "b", "why": "Lone pairs count as electron domains, so the electron domain geometry depends on the total number of domains. The molecular geometry only describes where the atoms are, so it changes when a bonded atom is swapped for a lone pair: CH₄ (tetrahedral) → NH₃ (trigonal pyramidal) → H₂O (bent).", "fb": {"a": "Compare CH₄, NH₃ and H₂O: all have 4 electron domains. Which name stayed the same?", "c": "Compare CH₄ and H₂O. Do they look the same?"}}, {"k": "q2", "q": "Why is the bond angle in H₂O (104.5°) smaller than in CH₄ (109.5°)?", "opts": [["a", "Lone pairs take up more space than bonding pairs and push the bonds closer together."], ["b", "Hydrogen atoms attract each other."], ["c", "Water has fewer electron domains than methane."]], "a": "a", "why": "Lone pairs are held only by the central atom, so they spread out more and push harder on the bonding pairs. Each lone pair squeezes the angle a bit more: 109.5° → 107° → 104.5°.", "fb": {"b": "The H atoms actually repel a little. Think about what H₂O has that CH₄ doesn’t.", "c": "Both have 4 electron domains. H₂O has 2 lone pairs and 2 bonds."}}, {"k": "q3", "q": "In the simulation, what happens when you change a single bond to a double bond?", "opts": [["a", "It counts as two electron domains, so the shape changes."], ["b", "It still counts as one electron domain, so the shape stays the same."], ["c", "The molecule becomes linear."]], "a": "b", "why": "A double or triple bond points in one direction, so it counts as just one electron domain. That’s why CO₂ (two double bonds) is linear, like a molecule with two single bonds.", "fb": {"a": "Try it in the Model screen: build 3 single bonds, then make one a double bond. Did the geometry name change?", "c": "Only some molecules are linear. Try it in the Model screen."}}];
+const DN = { 2: 'linear', 3: 'tplanar', 4: 'tet', 5: 'tbp', 6: 'oct' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: {} }; }
+
+  setF(id, fn) { const f = JSON.parse(JSON.stringify(this.state.f)); f[id] = f[id] || {}; fn(f[id]); this.setState({ f }); }
+
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    const st = this.state, self = this;
+    const fv = (id) => (st.f[id] || {}).acc;
+    const geo = (want, nDom, kind, lp) => (v) => {
+      if (!v) return { ok: false, msg: 'Choose a geometry first.' };
+      if (v === want) return { ok: true, acc: GN[v], msg: '✓ ' + GN[v] + '.' };
+      if (kind === 'e') {
+        if (v === 'bent' || v === 'tpyr') return { ok: false, msg: 'Bent and trigonal pyramidal are molecular geometries. The electron domain geometry counts lone pairs as domains too: ' + nDom + ' domains.' };
+        return { ok: false, msg: 'Count all the electron domains around the central atom (bonded atoms + lone pairs): ' + nDom + '. Check PhET’s Electron Geometry label.' };
+      }
+      if (lp && v === DN[nDom]) return { ok: false, msg: 'That’s the electron domain geometry. The molecular geometry only looks at where the atoms are, so the lone pair' + (lp > 1 ? 's are' : ' is') + ' not part of the name.' };
+      return { ok: false, msg: 'Look only at the positions of the atoms. Check PhET’s Molecule Geometry label.' };
+    };
+    const num = (v) => { const t = cleanNum(v).replace(/°/g, '').trim(); return [t, toNum(t)]; };
+    const A = {}, B = {};
+    P1.forEach((p, i) => {
+      const [b, lp, e, m, a] = p, n = b + lp;
+      const prevDone = i === 0 ? true : (fv('A_m' + (i - 1)) !== undefined && (P1[i - 1][4] ? fv('A_a' + (i - 1)) !== undefined : true));
+      A['e' + i] = field(this, 'A_e' + i, prevDone, 'Finish the build above first.', geo(e, n, 'e', lp));
+      A['m' + i] = field(this, 'A_m' + i, fv('A_e' + i) !== undefined, 'Answer the electron domain geometry first.', geo(m, n, 'm', lp));
+      if (a) A['a' + i] = field(this, 'A_a' + i, fv('A_m' + i) !== undefined, 'Answer the molecular geometry first.', (v) => {
+        const [t, x] = num(v);
+        if (!t || isNaN(x)) return { ok: false, msg: 'Type the angle in degrees, like 90.' };
+        if (Math.abs(x - a) < 0.01) return { ok: true, acc: t + '°', msg: '✓ ' + a + '°.' };
+        return { ok: false, msg: 'Turn on Show Bond Angles in the sim and read the angle between two bonds.' };
+      });
+    });
+    const p1Done = fv('A_m5') !== undefined;
+    P2.forEach((p, i) => {
+      const [f, e, m, ang, rng, note] = p;
+      const prevDone = i === 0 ? p1Done : fv('B_a' + (i - 1)) !== undefined;
+      const nDom = { linear: 2, tplanar: 3, tet: 4, tbp: 5, oct: 6 }[e];
+      const lp = e === m ? 0 : 1;
+      B['e' + i] = field(this, 'B_e' + i, prevDone, i === 0 ? 'Finish Part 1 first.' : 'Finish the molecule above first.', geo(e, nDom, 'e', lp));
+      B['m' + i] = field(this, 'B_m' + i, fv('B_e' + i) !== undefined, 'Answer the electron domain geometry first.', geo(m, nDom, 'm', lp));
+      B['a' + i] = field(this, 'B_a' + i, fv('B_m' + i) !== undefined, 'Answer the molecular geometry first.', (v) => {
+        if (/</.test(v) || /less/i.test(v)) return { ok: false, msg: 'Give the exact angle, not “less than.”' };
+        const [t, x] = num(v);
+        if (!t || isNaN(x)) return { ok: false, msg: 'Type the angle in degrees, like 120.' };
+        if (x >= rng[0] && x <= rng[1]) return { ok: true, acc: ang + '°', msg: '✓ ' + (note ? note : ang + '°.') };
+        if (f === 'PCl₅' && Math.abs(x - 120) < 0.6) return { ok: false, msg: '120° is the angle between the equatorial atoms. What is the smallest angle (axial to equatorial)?' };
+        if (f === 'NH₃' || f === 'H₂O' || f === 'SO₂') return { ok: false, msg: 'Lone pairs squeeze the bond angle a little. Read the exact angle in the sim, then compare it with the class values (118°, 107°, 104.5°).' };
+        return { ok: false, msg: 'Turn on Show Bond Angles in the sim and read the angle.' };
+      });
+    });
+    const sum = {};
+    P2.forEach((p, i) => { sum['b' + i] = { e: fv('B_e' + i) || '—', m: fv('B_m' + i) || '—', a: fv('B_a' + i) || '—' }; });
+    const p2Done = fv('B_a' + (P2.length - 1)) !== undefined;
+    const Qv = {};
+    Q.forEach(q => {
+      Qv[q.k] = field(this, q.k, p2Done, 'Finish Part 2 first.', (v) => {
+        if (!v) return { ok: false, msg: 'Choose an answer first.' };
+        if (v === q.a) return { ok: true, acc: q.opts.find(o => o[0] === v)[1], msg: '✓ ' + q.why };
+        return { ok: false, msg: q.fb[v] || 'Try again.' };
+      });
+    });
+    return { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', A, B, sum, Q: Qv, allDone: p2Done && Q.every(q => fv(q.k) !== undefined) };
+  }
+}
+</script>
+</body>
+</html>
