@@ -85,6 +85,7 @@ html.dark .badge-h{background:#1A2B3D!important;border-color:#7FA6D3!important;c
         <a href="flashcards.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Flashcards</a>
         <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
         <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <a href="lab-skills.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Lab Skills</a>
         <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
       </nav>
     </div>
@@ -95,27 +96,36 @@ html.dark .badge-h{background:#1A2B3D!important;border-color:#7FA6D3!important;c
       <a href="index.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All help options</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chemistry help</p>
       <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(40px, 6vw, 60px); line-height: 1.05">Lab Skills</h1>
-      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice measuring before you get to the lab: read glassware and rulers to the right number of sig figs, then try a virtual density lab.</p>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice before you get to the lab: read glassware to the right number of sig figs, then try the virtual labs.</p>
     </div>
   </section>
 
   <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 24px">
     <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4756">Pick a lab skill. Each one checks your answers as you go.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: stretch">
+    <h2 style="margin: 0 0 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Reading glassware</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
       <a href="lab-measurements.html" class="card" style="text-decoration: none; background: #ffffff; border-radius: 14px; border: 1px solid #DCE3EB; padding: 28px; display: flex; flex-direction: column; gap: 14px; color: #1B2733">
         <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Graduated Cylinders, Beakers &amp; Rulers</span>
         <span style="font-size: 16px; line-height: 1.55; color: #3A4756">Graduated cylinders with all kinds of markings and rulers, plus why beakers and Erlenmeyer flasks are not for measuring.</span>
         <span style="margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 8px; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 600">Examples &amp; practice →</span>
       </a>
+      <a href="lab-burets-flasks.html" class="card" style="text-decoration: none; background: #ffffff; border-radius: 14px; border: 1px solid #DCE3EB; padding: 28px; display: flex; flex-direction: column; gap: 14px; color: #1B2733">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Pipets, Burets &amp; Volumetric Flasks</span>
+        <span style="font-size: 16px; line-height: 1.55; color: #3A4756">Read a serological pipet and a buret, find the volume delivered, and use a volumetric flask.</span>
+        <span style="margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 8px; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 600">Examples &amp; practice →</span>
+      </a>
+    </div>
+    <h2 style="margin: 12px 0 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Virtual labs</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
       <a href="lab-density.html" class="card" style="text-decoration: none; background: #ffffff; border-radius: 14px; border: 1px solid #DCE3EB; padding: 28px; display: flex; flex-direction: column; gap: 14px; color: #1B2733">
         <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Density Lab</span>
         <span style="font-size: 16px; line-height: 1.55; color: #3A4756">A virtual lab: weigh three mystery blocks, find their volume by water displacement, calculate density and identify each metal.</span>
         <span style="margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 8px; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 600">Start the lab →</span>
       </a>
-      <a href="lab-burets-flasks.html" class="card" style="text-decoration: none; background: #ffffff; border-radius: 14px; border: 1px solid #DCE3EB; padding: 28px; display: flex; flex-direction: column; gap: 14px; color: #1B2733">
-        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Pipets, Burets &amp; Volumetric Flasks</span>
-        <span style="font-size: 16px; line-height: 1.55; color: #3A4756">Read a serological pipet and a buret, find the volume delivered, and use a volumetric flask.</span>
-        <span style="margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 8px; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 600">Examples &amp; practice →</span>
+      <a href="lab-reactions.html" class="card" style="text-decoration: none; background: #ffffff; border-radius: 14px; border: 1px solid #DCE3EB; padding: 28px; display: flex; flex-direction: column; gap: 14px; color: #1B2733">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Reactions Lab</span>
+        <span style="font-size: 16px; line-height: 1.55; color: #3A4756">Mix 11 pairs of chemicals: single and double replacement, precipitates and neutralization. Find the evidence, then decide what forms, or if nothing happens.</span>
+        <span style="margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 8px; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 600">Start the lab →</span>
       </a>
     </div>
   </div>
