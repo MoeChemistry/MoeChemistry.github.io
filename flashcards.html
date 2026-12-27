@@ -63,7 +63,7 @@ html.dark .shk{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
 html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
 @media print{@page{size:letter;margin:0.3in}html,body{background:#fff!important}header,footer,.no-print,figcaption,section[style*="#0B233C"]{display:none!important}section{padding:0!important;margin:0!important;max-width:none!important}figure img{width:100%!important;max-width:none!important;height:auto!important;border:none!important;border-radius:0!important;filter:none!important;background:#fff!important}figure img~img{break-before:page;page-break-before:always}}
 html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.dark .qz h2{color:#E6EDF5!important}html.dark .qz span{color:#C9D3DE!important}
-</style>
+@media (max-width:520px){.famimg{width:calc(100% + 44px)!important;max-width:none!important;margin:0 -22px}}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -254,6 +254,7 @@ html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.d
           <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2E5C8A">{{frontAsk}}</span>
           <sc-if value="{{isShaky}}" hint-placeholder-val="{{ false }}"><span class="shkb">Shaky card</span></sc-if>
           <span style="font-size: {{defSize}}; font-weight: {{defWeight}}; line-height: 1.4; color: #0B233C">{{def}}</span>
+          <sc-if value="{{hasFrontPic}}" hint-placeholder-val="{{ false }}"><img data-dc-src="{{frontPic}}" alt="Periodic table with one family highlighted" class="famimg" style="display: block; width: 100%; max-width: 680px; height: auto; border-radius: 10px; background: #ffffff; border: 1px solid #D5DDE6"></sc-if>
           <span style="font-size: 14px; color: #5C6978">Tap to see the {{termLow}}</span>
         </button>
       </sc-if>
@@ -739,6 +740,55 @@ const DECKS = [
   "defLabel": "Symbol",
   "termLabel": "Element",
   "big": true
+ },
+ {
+  "name": "Element Families (7)",
+  "sem": 0,
+  "kind": "family",
+  "defLabel": "Highlighted family",
+  "termLabel": "Family",
+  "big": true,
+  "defSize": "22px",
+  "termSize": "38px",
+  "noSwitch": true,
+  "front": "pic",
+  "cards": [
+   {
+    "def": "Which family is highlighted?",
+    "term": "Alkali metals",
+    "frontPic": "images/periodic-table-alkali.png"
+   },
+   {
+    "def": "Which family is highlighted?",
+    "term": "Alkaline earth metals",
+    "frontPic": "images/periodic-table-alkaline.png"
+   },
+   {
+    "def": "Which family is highlighted?",
+    "term": "Transition metals",
+    "frontPic": "images/periodic-table-transition.png"
+   },
+   {
+    "def": "Which family is highlighted?",
+    "term": "Chalcogens",
+    "frontPic": "images/periodic-table-chalcogens.png"
+   },
+   {
+    "def": "Which family is highlighted?",
+    "term": "Halogens",
+    "frontPic": "images/periodic-table-halogens.png"
+   },
+   {
+    "def": "Which family is highlighted?",
+    "term": "Noble gases",
+    "frontPic": "images/periodic-table-noble.png"
+   },
+   {
+    "def": "Which family is highlighted?",
+    "term": "Inner transition metals",
+    "frontPic": "images/periodic-table-inner.png"
+   }
+  ]
  },
  {
   "name": "Polyatomic Ions – Honors (25)",
@@ -1992,7 +2042,7 @@ const DECKS = [
 
 const COMIC_SLOTS = [1, 1];
 const PZ_KEYS = ["images/crossword-elements-1.png|images/crossword-elements-2.png", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png", "images/crossword-naming-1.png|images/crossword-naming-2.png", "images/crossword-vocab-honors-1.png|images/crossword-vocab-honors-2.png", "images/crossword-vocab-cp1-1.png|images/crossword-vocab-cp1-2.png", "images/sudoku-1.png", "images/crossword-electrons-1.png|images/crossword-electrons-2.png", "images/crossword-bonding-1.png|images/crossword-bonding-2.png", "images/crossword-gases-1.png|images/crossword-gases-2.png", "images/crossword-liquids-solids-1.png|images/crossword-liquids-solids-2.png"];
-const MEM_GROUPS = [[1, "Chapter 2", ["Metric Prefixes (12)", "English ↔ Metric (3)"], []], [1, "Chapters 3 & 4", ["Elements (55)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], [1, "Chapter 5", ["Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], [1, "Chapters 6 & 7", ["Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], [2, "Chapter 11", ["Electron Configurations (55)"], [["Crossword: Electron Configurations", "images/crossword-electrons-1.png|images/crossword-electrons-2.png"]]], [2, "Chapter 12", ["Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], [["Crossword: Chemical Bonding", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"]]], [2, "Chapter 13", ["Gas Laws (20)"], [["Crossword: Gases", "images/crossword-gases-1.png|images/crossword-gases-2.png"]]], [2, "Chapter 14", ["Intermolecular Forces & Solids (44)"], [["Crossword: Liquids & Solids – CP1 & Honors", "images/crossword-liquids-solids-1.png|images/crossword-liquids-solids-2.png"]]]];
+const MEM_GROUPS = [[1, "Chapter 2", ["Metric Prefixes (12)", "English ↔ Metric (3)"], []], [1, "Chapters 3 & 4", ["Elements (55)", "Element Families (7)"], [["Crossword: 55 Elements", "images/crossword-elements-1.png|images/crossword-elements-2.png"]]], [1, "Chapter 5", ["Polyatomic Ions – Honors (25)", "Polyatomic Ions – CP1 (20)", "Type III Prefixes (10)", "Latin Names – Honors (10)"], [["Crossword: Polyatomic Ions – Honors", "images/crossword-ions-honors-1.png|images/crossword-ions-honors-2.png"], ["Crossword: Polyatomic Ions – CP1", "images/crossword-ions-cp1-1.png|images/crossword-ions-cp1-2.png"], ["Crossword: Naming Compounds", "images/crossword-naming-1.png|images/crossword-naming-2.png"]]], [1, "Chapters 6 & 7", ["Hydrocarbons (10)", "Solubility Rules 1 & 2 – Honors (11)"], []], [2, "Chapter 11", ["Electron Configurations (55)"], [["Crossword: Electron Configurations", "images/crossword-electrons-1.png|images/crossword-electrons-2.png"]]], [2, "Chapter 12", ["Electron Domain Geometry – CP1 (5)", "Molecular Geometry – CP1 (8)", "VSEPR Geometries – CP1 (13)", "VSEPR Geometries – Honors (18)"], [["Crossword: Chemical Bonding", "images/crossword-bonding-1.png|images/crossword-bonding-2.png"]]], [2, "Chapter 13", ["Gas Laws (20)"], [["Crossword: Gases", "images/crossword-gases-1.png|images/crossword-gases-2.png"]]], [2, "Chapter 14", ["Intermolecular Forces & Solids (44)"], [["Crossword: Liquids & Solids – CP1 & Honors", "images/crossword-liquids-solids-1.png|images/crossword-liquids-solids-2.png"]]]];
 
 function __mchDark(set) {
   let on;
@@ -2094,7 +2144,7 @@ class Component extends DCLogic {
       termLabel: deck.termLabel || 'Word',
       defLow: (deck.defLabel || 'Definition').toLowerCase(),
       termLow: (deck.termLabel || 'Word').toLowerCase(),
-      frontAsk: deck.kind === 'element' ? 'Symbol · Name this element' : deck.kind === 'ion' ? 'Formula · Name this ion' : deck.kind === 'hydrocarbon' ? 'Formula · Name this hydrocarbon' : deck.kind === 'solubility' ? 'Ion · Soluble? Any exceptions?' : deck.kind === 'prefix' ? 'Factor · Name the prefix' : deck.kind === 'type3' ? 'Number · Name the Type III prefix' : deck.kind === 'latin' ? 'Ion · Give the Latin name' : deck.kind === 'vsepr' ? (deck.ask === 'ed' ? 'Name the electron domain geometry' : deck.ask === 'mg' ? 'Name the molecular geometry' : 'Name the geometry') : deck.kind === 'econfig' ? 'Element · Write the electron configuration' : deck.kind === 'gas' ? 'Gas laws · Answer in your head' : deck.kind === 'imf' ? 'IMFs & solids · Answer in your head' : deck.kind === 'conv' ? 'Fill in the missing number' : "Definition · What's the word?",
+      frontAsk: deck.kind === 'family' ? 'Periodic table · Name this family' : deck.kind === 'element' ? 'Symbol · Name this element' : deck.kind === 'ion' ? 'Formula · Name this ion' : deck.kind === 'hydrocarbon' ? 'Formula · Name this hydrocarbon' : deck.kind === 'solubility' ? 'Ion · Soluble? Any exceptions?' : deck.kind === 'prefix' ? 'Factor · Name the prefix' : deck.kind === 'type3' ? 'Number · Name the Type III prefix' : deck.kind === 'latin' ? 'Ion · Give the Latin name' : deck.kind === 'vsepr' ? (deck.ask === 'ed' ? 'Name the electron domain geometry' : deck.ask === 'mg' ? 'Name the molecular geometry' : 'Name the geometry') : deck.kind === 'econfig' ? 'Element · Write the electron configuration' : deck.kind === 'gas' ? 'Gas laws · Answer in your head' : deck.kind === 'imf' ? 'IMFs & solids · Answer in your head' : deck.kind === 'conv' ? 'Fill in the missing number' : "Definition · What's the word?",
       hasSwitch: !deck.noSwitch,
       termSize: deck.termSize || '40px',
       defSize: deck.defSize || (deck.big ? '56px' : '22px'),
@@ -2124,6 +2174,8 @@ class Component extends DCLogic {
       undoKnown: () => { if (!knownList.length) return; const last = knownList[knownList.length - 1]; setKnown(knownList.slice(0, -1)); const full = (this.state.order || deck.cards.map((_, j) => j)).filter(j => j === last || !knownSet.has(j)); this.setState({ i: Math.max(full.indexOf(last), 0), flipped: false }); },
       term: card.term,
       hasPic: !!card.pic,
+      hasFrontPic: !!card.frontPic,
+      frontPic: card.frontPic || '',
       pic: card.pic || '',
       full: card.full || '',
       hasFull: !!card.full,
