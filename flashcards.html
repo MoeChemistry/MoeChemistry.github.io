@@ -123,7 +123,7 @@ html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.d
     <a href="https://quizlet.com/join/4CpjF2g7a?i=25g8m8&amp;x=1bqt" target="_blank" rel="noopener" style="padding: 12px 20px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Mr. Conlon’s Honors Quizlet ↗</a>
   </div>
 </div>
-<p style="margin: 0; padding: 16px 20px; border-radius: 10px; background: #F3F5F8; font-size: 16px; line-height: 1.5; color: #3A4756"><strong style="color: #0B233C">Everything is sorted by semester and chapter.</strong> Each chapter has the things to memorize and any crosswords (✎). Decks marked Honors or CP1 are only for that class. Tap a deck to start studying.</p>
+<p style="margin: 0; padding: 16px 20px; border-radius: 10px; background: #F3F5F8; font-size: 16px; line-height: 1.5; color: #3A4756"><strong style="color: #0B233C">Everything is sorted by semester and chapter.</strong> Each chapter has the things to memorize and any crosswords (✎). Decks marked Honors or CP1 are only for that class. Your place in each deck, your ✓ Got it cards and your shaky cards save on this device, so you can pick up where you left off. Tap a deck to start studying.</p>
 
     <div style="display: flex; flex-direction: column; gap: 0; border: 1px solid #DCE3EB; border-radius: 14px; background: #ffffff">
       <div style="padding: 24px 24px 22px;">
@@ -1983,14 +1983,34 @@ class Component extends DCLogic {
     super(props);
     let known = {};
     try { known = JSON.parse(window.localStorage.getItem('mch-known') || '{}') || {}; } catch (e) { known = {}; }
-    this.state = { view: 'list', deck: 0, i: 0, flipped: false, order: null, wordFirst: false, known, shaky: {} };
+    let place = {};
+    try { place = JSON.parse(window.localStorage.getItem('mch-fc-place') || '{}') || {}; } catch (e) { place = {}; }
+    this.__place = place;
+    const sv = place.__shaky && typeof place.__shaky === 'object' ? place.__shaky : {};
+    this.state = { view: 'list', deck: 0, i: 0, flipped: false, order: null, wordFirst: !!place.__wordFirst, known, shaky: sv };
+  }
+  savePlace() {
+    const st = this.state, d = DECKS[st.deck], p = Object.assign({}, this.__place || {});
+    if (st.view === 'study' && d) p[d.name] = { i: st.i, order: st.order };
+    p.__shaky = st.shaky || {}; p.__wordFirst = !!st.wordFirst;
+    const txt = JSON.stringify(p);
+    if (txt === this.__placeTxt) return;
+    this.__placeTxt = txt; this.__place = p;
+    try { window.localStorage.setItem('mch-fc-place', txt); } catch (e) {}
   }
   saveKnown(known) {
     this.setState({ known });
     try { window.localStorage.setItem('mch-known', JSON.stringify(known)); } catch (e) {}
   }
   open(k) {
-    this.setState({ view: 'study', deck: k, i: 0, flipped: false, order: null });
+    const d = DECKS[k], sp = (this.__place || {})[d.name];
+    let order = null, i = 0;
+    if (sp) {
+      const len = d.cards.length;
+      if (Array.isArray(sp.order) && sp.order.every(x => Number.isInteger(x) && x >= 0 && x < len) && new Set(sp.order).size === len && sp.order.length === len) order = sp.order;
+      if (Number.isInteger(sp.i) && sp.i >= 0 && sp.i < len) i = sp.i;
+    }
+    this.setState({ view: 'study', deck: k, i, flipped: false, order });
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   getPdf(urls, name) {
@@ -2003,6 +2023,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    this.savePlace();
     const deck = DECKS[this.state.deck] || DECKS[0];
     const knownList = (this.state.known || {})[deck.name] || [];
     const knownSet = new Set(knownList);

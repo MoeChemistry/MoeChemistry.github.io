@@ -148,6 +148,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
         <strong style="color: #0B233C">How this works:</strong> Work each problem on paper first. Then type your answer and tap <strong>Check</strong>.
         For the choice questions, tap your answer and then tap Check. Some questions let you choose more than one. Type chemical formulas with plain numbers, like Na2O.
         Stuck? Tap <strong>Show work</strong>.
+        <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> at the bottom to clear it.
       </div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Problems 1–15</h2>
       <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
@@ -2507,7 +2508,20 @@ function __mchDark(set) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { vals: {}, exps: {}, res: {}, shown: {}, sel: {} };
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewAtomsCP1Practice') || 'null'); } catch (e) { saved = null; }
+    const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
+    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    this.__saved = saved ? JSON.stringify(saved) : '';
+  }
+  saveWork() {
+    const st = this.state;
+    const data = { vals: st.vals, exps: st.exps, res: st.res, shown: st.shown, sel: st.sel };
+    const empty = ['vals', 'exps', 'res', 'shown', 'sel'].every(k => !Object.keys(data[k] || {}).length);
+    const txt = empty ? '' : JSON.stringify(data);
+    if (txt === this.__saved) return;
+    this.__saved = txt;
+    try { if (empty) window.localStorage.removeItem('mch-save-ReviewAtomsCP1Practice'); else window.localStorage.setItem('mch-save-ReviewAtomsCP1Practice', txt); } catch (e) {}
   }
   setOne(group, key, v, rid) {
     const patch = { [group]: Object.assign({}, this.state[group], { [key]: v }) };
@@ -2516,6 +2530,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    this.saveWork();
     const st = this.state;
     const out = {};
     Object.keys(QS).forEach(id => {
