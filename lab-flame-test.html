@@ -72,7 +72,7 @@ html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-colo
 html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
 html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
 html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
-</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -108,6 +108,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Pick a sample.</strong> Test the six known salts first, then the two unknowns.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Clean the wire loop.</strong> Dip it in hydrochloric acid, then hold it in the flame until the flame shows no color. A dirty loop mixes in the color of the last sample.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Dip the loop in the sample.</strong> </li><li style="padding-left: 6px"><strong style="color: #0B233C">Hold the loop in the flame.</strong> Look at the color the flame turns.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Record the color.</strong> For an unknown, compare its color to your data for the known salts to find which metal ion it has.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Answer the analysis questions.</strong> They are at the bottom of the page.</li></ol><div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320"><strong>Safety:</strong> in a real lab, wear goggles, tie back long hair, and keep paper and loose sleeves away from the flame. Never leave a lit burner alone.</div></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The lab</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="{{chips.c0.cls}}" onClick="{{chips.c0.pick}}">LiCl<sc-if value="{{chips.c0.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c1.cls}}" onClick="{{chips.c1.pick}}">NaCl<sc-if value="{{chips.c1.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c2.cls}}" onClick="{{chips.c2.pick}}">KCl<sc-if value="{{chips.c2.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c3.cls}}" onClick="{{chips.c3.pick}}">CaCl₂<sc-if value="{{chips.c3.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c4.cls}}" onClick="{{chips.c4.pick}}">CuCl₂<sc-if value="{{chips.c4.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c5.cls}}" onClick="{{chips.c5.pick}}">BaCl₂<sc-if value="{{chips.c5.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c6.cls}}" onClick="{{chips.c6.pick}}">Unknown 1<sc-if value="{{chips.c6.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c7.cls}}" onClick="{{chips.c7.pick}}">Unknown 2<sc-if value="{{chips.c7.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button></div>
@@ -176,6 +177,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 <sc-if value="{{Q.q3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q3.msg}}</div></sc-if>
 <sc-if value="{{Q.q3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q3.msg}}</div></sc-if>
 </div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Each metal ion gives off its own colors of light because its electrons have their own energy levels. Scientists use this same idea to find out what stars are made of.</div></sc-if></div>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
       <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
   </div>
 
@@ -299,6 +301,12 @@ class Component extends DCLogic {
 
   setS(k, fn) { const s = JSON.parse(JSON.stringify(this.state.s)); fn(s[k]); this.setState({ s }); }
   renderVals() {
+    if (this.__init === undefined) { try { this.__init = JSON.stringify(this.state); } catch (e) { this.__init = '{}'; } }
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.__run = (this.__run || 0) + 1; try { this.setState(JSON.parse(this.__init)); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state, cur = st.cur, X = S[cur], s = st.s[cur], self = this;
     const fv = (id) => (st.f[id] || {}).acc;

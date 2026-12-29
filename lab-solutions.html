@@ -72,7 +72,7 @@ html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-colo
 html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
 html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
 html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
-</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -108,6 +108,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Part 1: Calculate the mass.</strong> Find how many grams of Cu(NO₃)₂ you need for 100.0 mL of 2.50 M solution. Show each unit change as a conversion factor.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Weigh the solid.</strong> Put a weigh boat on the balance, press ZERO, then add solid until the balance reads the mass you calculated (within 0.05 g).</li><li style="padding-left: 6px"><strong style="color: #0B233C">Make the solution.</strong> Pick the correct next step each time. Solid first, water about halfway, swirl, fill close to the line, finish with a dropper, then stopper and mix.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Part 2: Calculate the volume to dilute.</strong> Use M₁V₁ = M₂V₂ to find how many mL of 2.50 M solution you need for 100.0 mL of 0.750 M.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Measure it and dilute it.</strong> Measure that volume in a 50-mL graduated cylinder, pour it into a clean 100-mL volumetric flask, and add water to the line.</li></ol><div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320"><strong>Safety:</strong> copper(II) nitrate is an irritant and harmful if swallowed. In a real lab, wear goggles and gloves, and wash your hands when you’re done.</div></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">Part 1: Make 100.0 mL of 2.50 M Cu(NO₃)₂</h2>
 <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Step 1: Calculate</span>
@@ -260,6 +261,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 <sc-if value="{{Q.q3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q3.msg}}</div></sc-if>
 <sc-if value="{{Q.q3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q3.msg}}</div></sc-if>
 </div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> You made a solution of exact molarity from a solid, then diluted it. Chemists make stock solutions this way and dilute them to the concentrations they need.</div></sc-if></div>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
       <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
   </div>
 
@@ -402,6 +404,12 @@ class Component extends DCLogic {
     return o;
   }
   renderVals() {
+    if (this.__init === undefined) { try { this.__init = JSON.stringify(this.state); } catch (e) { this.__init = '{}'; } }
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.__run = (this.__run || 0) + 1; try { this.setState(JSON.parse(this.__init)); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state, self = this;
     const fv = (id) => (st.f[id] || {}).acc;

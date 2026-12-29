@@ -63,7 +63,7 @@ html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
 .mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
-.chip{padding:8px 12px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;line-height:1.3}
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}.chip{padding:8px 12px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;line-height:1.3}
 .chipon{border-color:#0B233C;background:#0B233C;color:#ffffff}
 .sel{padding:10px 12px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;background:#ffffff;max-width:100%}
 .flick{transform-origin:50% 100%;animation:flk .18s ease-in-out infinite alternate}
@@ -108,6 +108,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Pick a sample.</strong> There are 8 unknown solids, A to H. Do them in any order.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Run all six tests.</strong> Heat it, test whether the solid conducts, try to dissolve it in water and in hexane, test whether the water solution conducts, and tap it with a hammer. Your results go into the data table.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Classify the solid.</strong> Use the evidence to decide whether it is ionic, molecular, covalent network or metallic.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Name the particles.</strong> Pick what the solid is made of and what holds it together.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Answer the analysis questions.</strong> They are at the bottom of the page.</li></ol><div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320"><strong>Safety:</strong> in a real lab, wear goggles. Hexane is flammable, so keep it far from the hot plate and any flame. Only a small amount of each solid goes on the hot plate.</div></div>
 <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">What to look for</span>
 <div style="border: 1px solid #DCE3EB; border-radius: 12px; overflow-x: auto"><table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px">
@@ -194,6 +195,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 <sc-if value="{{A.q4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{A.q4.msg}}</div></sc-if>
 </div></div></div></sc-if>
 <sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Ionic: A and G. Molecular: B and E. Covalent network: D and F. Metallic: C and H. The properties of a solid come from its particles and the forces that hold them together.</div></sc-if>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
       <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
   </div>
 
@@ -317,6 +319,12 @@ class Component extends DCLogic {
   setF(id, fn) { const f = JSON.parse(JSON.stringify(this.state.f)); f[id] = f[id] || {}; fn(f[id]); this.setState({ f }); }
 
   renderVals() {
+    if (this.__init === undefined) { try { this.__init = JSON.stringify(this.state); } catch (e) { this.__init = '{}'; } }
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.__run = (this.__run || 0) + 1; try { this.setState(JSON.parse(this.__init)); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state, cur = st.cur, s = S[cur], self = this, ran = st.ran[cur];
     const fv = (id) => (st.f[id] || {}).acc;

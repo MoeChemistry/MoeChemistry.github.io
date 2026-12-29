@@ -72,7 +72,7 @@ html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-colo
 html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
 html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
 html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
-</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -108,6 +108,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Pick a water bath.</strong> The flask is sealed, so the amount of air and its volume stay the same. Only the temperature changes.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Put the flask in the bath.</strong> The temperature and pressure readings change as the air in the flask heats up or cools down.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Wait until the readings are steady.</strong> Then record the temperature (°C) and pressure (kPa) exactly as shown.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Do all five baths.</strong> Your points appear on the graph as you record them.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Draw the best-fit line.</strong> Extend it to the left until the pressure reaches zero. The temperature there is your value for absolute zero.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Calculate your percent error.</strong> Percent error = |experimental − accepted| ÷ |accepted| × 100. The accepted value of absolute zero is −273 °C.</li></ol><div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320"><strong>Safety:</strong> in a real lab, use tongs or heat-resistant gloves near boiling water, and never heat a sealed container that has no way to release pressure. The pressure gauge is part of a closed setup built for this.</div></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The lab</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 16px; font-weight: 700; color: #4A5868; margin-right: 4px">Put the flask in:</span><button type="button" class="{{chips.c0.cls}}" onClick="{{chips.c0.pick}}">Ice + salt water<sc-if value="{{chips.c0.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c1.cls}}" onClick="{{chips.c1.pick}}">Ice water<sc-if value="{{chips.c1.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c2.cls}}" onClick="{{chips.c2.pick}}">Room-temperature water<sc-if value="{{chips.c2.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c3.cls}}" onClick="{{chips.c3.pick}}">Warm water<sc-if value="{{chips.c3.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button><button type="button" class="{{chips.c4.cls}}" onClick="{{chips.c4.pick}}">Boiling water<sc-if value="{{chips.c4.done}}" hint-placeholder-val="{{ false }}"><span> ✓</span></sc-if></button></div>
@@ -201,6 +202,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 <sc-if value="{{Q.q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q2.msg}}</div></sc-if>
 <sc-if value="{{Q.q2.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q2.msg}}</div></sc-if>
 </div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Extending your line found absolute zero without ever getting that cold. That temperature is 0 on the Kelvin scale, which is why gas law problems always use kelvin.</div></sc-if></div>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
       <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
   </div>
 
@@ -341,6 +343,12 @@ class Component extends DCLogic {
     }
   }
   renderVals() {
+    if (this.__init === undefined) { try { this.__init = JSON.stringify(this.state); } catch (e) { this.__init = '{}'; } }
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.__run = (this.__run || 0) + 1; try { this.setState(JSON.parse(this.__init)); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state, i = st.bath, self = this;
     const fv = (id) => (st.f[id] || {}).acc;

@@ -73,7 +73,7 @@ html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-co
 html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
 html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
 html.dark .nlabel,html.dark .nlabel *{background:#ffffff!important;color:#1B2733!important;border-color:#1B2733!important}
-</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -109,6 +109,7 @@ html.dark .nlabel,html.dark .nlabel *{background:#ffffff!important;color:#1B2733
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Pick a food.</strong> Do both: the walnut and the cheese puff.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Weigh the food.</strong> Record its mass before burning.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Read the starting water temperature.</strong> The can holds 100.0 g of water (100.0 mL).</li><li style="padding-left: 6px"><strong style="color: #0B233C">Light the food under the can.</strong> Let it burn out completely. Record the <strong>highest</strong> temperature the water reaches.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Weigh what’s left.</strong> Mass burned = mass before − mass after.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Calculate.</strong> q = mcΔT with m = 100.0 g of water and c = 4.184 J/g·°C. Then change J to Calories with conversion factors: 1 kJ = 1000 J and 1 Calorie (food Calorie) = 4.184 kJ. Then find Calories per gram and compare with the label.</li></ol><div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320"><strong>Safety:</strong> in a real lab, wear goggles, tie back long hair, and keep a fire-safe surface under the food. Never do this lab with nuts if anyone in the room has a nut allergy.</div></div>
 <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Nutrition labels</span><div style="display: flex; flex-wrap: wrap; gap: 16px"><div class="nlabel" style="border: 2px solid #1B2733; border-radius: 6px; padding: 12px 16px; background: #ffffff; min-width: 220px; font-family: Arial, sans-serif; color: #1B2733">
 <div style="font-size: 20px; font-weight: 900; border-bottom: 6px solid #1B2733; padding-bottom: 4px">Nutrition Facts</div>
@@ -271,6 +272,7 @@ html.dark .nlabel,html.dark .nlabel *{background:#ffffff!important;color:#1B2733
 <sc-if value="{{Q.a3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.a3.msg}}</div></sc-if>
 <sc-if value="{{Q.a3.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.a3.msg}}</div></sc-if>
 </div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> A food Calorie (capital C) is really a kilocalorie: 1 Cal = 1 kcal = 4.184 kJ. Your body “burns” food too, just slowly and in many small steps.</div></sc-if></div>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
       <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
   </div>
 
@@ -393,6 +395,12 @@ class Component extends DCLogic {
 
   setFd(k, fn) { const fd = JSON.parse(JSON.stringify(this.state.fd)); fn(fd[k]); this.setState({ fd }); }
   renderVals() {
+    if (this.__init === undefined) { try { this.__init = JSON.stringify(this.state); } catch (e) { this.__init = '{}'; } }
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.__run = (this.__run || 0) + 1; try { this.setState(JSON.parse(this.__init)); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state, cur = st.cur, F = FOODS[cur], d = st.fd[cur], self = this;
     const fv = (id) => (st.f[id] || {}).acc;

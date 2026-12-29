@@ -72,7 +72,7 @@ html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-colo
 html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
 html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
 html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
-</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -108,6 +108,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0">Directions to begin</h2><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: #3A4756"><li style="padding-left: 6px"><strong style="color: #0B233C">Use the simulation below.</strong> Start on the <strong>Atom</strong> screen. Drag protons and neutrons into the nucleus and electrons into the shells. On a small screen, tap <strong>Open full screen</strong> and keep this page open in another tab.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Open the boxes in the sim.</strong> Open <strong>Element</strong>, <strong>Net Charge</strong> and <strong>Mass Number</strong> so you can check your atom as you build.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Build each atom or ion below.</strong> Record the number of protons, neutrons and electrons. Each one opens when the one before it is right.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Try the Symbol and Game screens.</strong> When you finish, use the home button in the sim to try them.</li><li style="padding-left: 6px"><strong style="color: #0B233C">Answer the analysis questions.</strong> They are at the bottom of the page.</li></ol></div>
 <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 34px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 30px">The simulation</h2>
 <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">PhET: Build an Atom</span><a href="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html" target="_blank" rel="noopener" class="btn" style="text-decoration: none">Open full screen ↗</a></div>
@@ -344,6 +345,7 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 <sc-if value="{{Q.q4.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{Q.q4.msg}}</div></sc-if>
 <sc-if value="{{Q.q4.okmsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 10px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; color: #14532D">{{Q.q4.msg}}</div></sc-if>
 </div></div><sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 20px; border-radius: 12px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; line-height: 1.6; color: #14532D"><strong>🎉 Lab complete!</strong> Protons decide the element, neutrons decide the isotope, and electrons decide the charge.</div></sc-if></div>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers on this page.</span></div>
       <a href="lab-skills.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all labs</a>
   </div>
 
@@ -464,6 +466,12 @@ class Component extends DCLogic {
   setF(id, fn) { const f = JSON.parse(JSON.stringify(this.state.f)); f[id] = f[id] || {}; fn(f[id]); this.setState({ f }); }
 
   renderVals() {
+    if (this.__init === undefined) { try { this.__init = JSON.stringify(this.state); } catch (e) { this.__init = '{}'; } }
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.__run = (this.__run || 0) + 1; try { this.setState(JSON.parse(this.__init)); } catch (e) {} try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state, self = this;
     const fv = (id) => (st.f[id] || {}).acc;

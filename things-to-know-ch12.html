@@ -87,7 +87,7 @@ html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
 .mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
-</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -124,6 +124,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
     </div>
   </section>
   <div style="max-width: 900px; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-direction: column; gap: 10px">
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over unchecks <strong>everything</strong> on this list.</span></div>
       <div role="status" aria-live="polite" style="display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border-radius: 12px; background: #EEF4FB; border: 1px solid #C9DAEE"><div style="font-size: 18px; font-weight: 700; color: #0B233C">You know <span>{{done}}</span> of <span>{{total}}</span></div><div class="tk-bar"><div class="tk-fill" style="width: {{pct}}"></div></div><div style="font-size: 15px; color: #3A4756">{{msg}}</div></div>
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Bonds</h2>
       <button type="button" class="{{k0.cls}}" onClick="{{k0.toggle}}" aria-pressed="{{k0.pressed}}"><span class="bx">{{k0.mark}}</span><span class="tx">I understand the difference between an <strong>ionic bond</strong> and a <strong>covalent bond</strong>, and between <strong>nonpolar covalent</strong> and <strong>polar covalent</strong> bonds.</span></button>
@@ -149,6 +150,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       <button type="button" class="{{k16.cls}}" onClick="{{k16.toggle}}" aria-pressed="{{k16.pressed}}"><span class="bx">{{k16.mark}}</span><span class="tx">I remember what I learned in earlier chapters.</span></button>
       <button type="button" class="{{k17.cls}}" onClick="{{k17.toggle}}" aria-pressed="{{k17.pressed}}"><span class="bx">{{k17.mark}}</span><span class="tx">I can apply what I learned in this chapter’s labs.</span></button>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px"><h2 style="margin: 12px 0 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; color: #0B233C">Alkanes (C<sub>n</sub>H<sub>2n+2</sub>)</h2><div style="overflow-x: auto"><table class="tk-grid"><tr><th>methane</th><th>ethane</th><th>propane</th><th>butane</th><th>pentane</th><th>hexane</th><th>heptane</th><th>octane</th><th>nonane</th><th>decane</th></tr><tr><td><strong>CH<sub>4</sub></strong></td><td><strong>C<sub>2</sub>H<sub>6</sub></strong></td><td><strong>C<sub>3</sub>H<sub>8</sub></strong></td><td><strong>C<sub>4</sub>H<sub>10</sub></strong></td><td><strong>C<sub>5</sub>H<sub>12</sub></strong></td><td><strong>C<sub>6</sub>H<sub>14</sub></strong></td><td><strong>C<sub>7</sub>H<sub>16</sub></strong></td><td><strong>C<sub>8</sub>H<sub>18</sub></strong></td><td><strong>C<sub>9</sub>H<sub>20</sub></strong></td><td><strong>C<sub>10</sub>H<sub>22</sub></strong></td></tr></table></div></div>
+      <div class="so-row" style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over unchecks <strong>everything</strong> on this list.</span></div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px"><a href="test-reviews.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← All test reviews</a><a href="review-ch12-cp1.html" style="padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Work the Online Test Review</a><button type="button" class="btn2" onClick="{{clearAll}}">Clear my checks</button></div>
       <div class="score" aria-hidden="true">✓ <strong>{{done}} / {{total}}</strong>&nbsp;known</div>
   </div>
@@ -187,6 +189,11 @@ class Component extends DCLogic {
   }
   save(on) { try { window.localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {} }
   renderVals() {
+    const __o = this.__rvBase();
+    __o.startOver = () => { this.save({}); this.setState({ on: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
+    return __o;
+  }
+  __rvBase() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state;
     const out = {};
