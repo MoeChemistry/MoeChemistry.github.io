@@ -278,43 +278,67 @@ function rwVals() {
     rwHasImg: !!(it && it.img), rwNoImg: !(it && it.img), rwNew: isNew, rwCls: 'rw-tile rw-c' + ((i >= 0 ? i : 0) % 6) };
 }
 /*rw-end*/
-// ===== Happy New Year: confetti on Dec 30 – Jan 2, once per visit =====
+// ===== Seasonal greetings (every year, once per visit) =====
+// Christmas: Christmas break (from the Saturday on or before Dec 21) through Dec 29 · New Year: Dec 30 – Jan 3
+// Valentine's Day: Feb 13–14 · Halloween: Oct 30–31 · Thanksgiving: the Saturday before through Thanksgiving Day
+const HOLY_FAMILY = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="150" height="125" role="img" aria-label="The Holy Family: Mary, Joseph and baby Jesus in the manger"><defs><radialGradient id="glow" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14325A"/><stop offset="1" stop-color="#0B233C"/></linearGradient></defs><rect width="150" height="125" role="img" aria-label="The Holy Family: Mary, Joseph and baby Jesus in the manger" rx="16" fill="url(#sky)"/><g fill="#ffffff" opacity=".7"><circle cx="30" cy="28" r="1.4"/><circle cx="62" cy="14" r="1"/><circle cx="200" cy="22" r="1.3"/><circle cx="216" cy="56" r="1"/><circle cx="22" cy="70" r="1"/><circle cx="180" cy="40" r="0.9"/></g><g transform="translate(120,24)"><path d="M0,-16 L3,-3 L16,0 L3,3 L0,22 L-3,3 L-16,0 L-3,-3 Z" fill="#F6D97A"/><circle r="3.5" fill="#FFF8DC"/></g><path d="M120,40 L60,180 L180,180 Z" fill="#F6D97A" opacity=".08"/><path d="M40,96 L120,50 L200,96" fill="none" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="94" width="6" height="86" fill="#7A4E24"/><rect x="184" y="94" width="6" height="86" fill="#7A4E24"/><ellipse cx="120" cy="140" rx="90" ry="60" fill="url(#glow)"/><rect x="20" y="178" width="200" height="22" fill="#3E2A16"/><g><line x1="58" y1="104" x2="66" y2="180" stroke="#C49A6C" stroke-width="3" stroke-linecap="round"/><path d="M60,104 Q62,100 66,100" fill="none" stroke="#C49A6C" stroke-width="3" stroke-linecap="round"/><path d="M70,180 L74,128 Q76,112 88,110 Q100,112 102,128 L106,180 Z" fill="#7B4A2A"/><path d="M78,180 L80,134 Q84,122 92,124 L94,180 Z" fill="#A8743F"/><circle cx="88" cy="100" r="11" fill="#E9C7A0"/><path d="M77,100 Q78,86 88,86 Q98,86 99,100 Q96,92 88,92 Q80,92 77,100 Z" fill="#6B8E4E"/><path d="M78,99 Q78,116 88,118 Q98,116 98,99 Q96,106 92,106 Q88,103 84,106 Q80,106 78,99 Z" fill="#5A3A22"/><circle cx="88" cy="98" r="15" fill="none" stroke="#F6D97A" stroke-width="2" opacity=".9"/></g><g><path d="M134,180 Q132,150 142,130 Q150,116 160,118 Q172,122 174,140 L182,180 Z" fill="#2E6DB4"/><path d="M146,180 Q146,156 152,144 Q158,140 162,146 L166,180 Z" fill="#E9EEF5"/><circle cx="156" cy="112" r="10.5" fill="#E9C7A0"/><path d="M144,118 Q144,96 156,96 Q170,96 170,120 Q166,108 156,106 Q148,108 144,118 Z" fill="#2E6DB4"/><circle cx="156" cy="110" r="14.5" fill="none" stroke="#F6D97A" stroke-width="2" opacity=".9"/><path d="M142,140 Q132,146 128,152" fill="none" stroke="#E9C7A0" stroke-width="4" stroke-linecap="round"/></g><g><path d="M98,164 L142,164 L136,180 L104,180 Z" fill="#8B5A2B"/><line x1="100" y1="168" x2="140" y2="168" stroke="#6B4320" stroke-width="2"/><path d="M96,160 Q104,154 112,158 Q120,152 128,158 Q136,154 144,160 L142,165 L98,165 Z" fill="#E2C46A"/><ellipse cx="120" cy="157" rx="15" ry="6.5" fill="#FFFFFF"/><circle cx="108" cy="155" r="5.2" fill="#F0CFA8"/><circle cx="108" cy="155" r="9" fill="none" stroke="#F6D97A" stroke-width="2"/><path d="M112,153 Q120,151 132,154" fill="none" stroke="#D9DEE6" stroke-width="1.4"/></g></svg>';
+function seasonNow(now) {
+  const y = now.getFullYear(), t = new Date(y, now.getMonth(), now.getDate());
+  const D = (m, d) => new Date(y, m, d);
+  const xmasStart = (() => { const d = D(11, 21); d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); return d; })();
+  const thanks = (() => { const d = D(10, 1); d.setDate(1 + ((4 - d.getDay() + 7) % 7) + 21); return d; })();
+  const thanksStart = new Date(thanks); thanksStart.setDate(thanks.getDate() - 5);
+  const inR = (a, b) => t >= a && t <= b;
+  if (inR(D(11, 30), D(11, 31)) || inR(D(0, 1), D(0, 3))) return { id: 'newyear', text: 'Happy New Year!', l: '🎉', r: '🎆', fall: 'confetti', colors: ['#E2C46A', '#0B233C', '#2E5C8A', '#C0392B', '#6B46C1', '#1E7A46', '#F6D97A', '#5DADE2'] };
+  if (inR(xmasStart, D(11, 29))) return { id: 'christmas', text: 'Merry Christmas!', img: HOLY_FAMILY, fall: 'glyph', glyphs: ['❄', '❅', '❆', '✦'], colors: ['#ffffff', '#DCEBFA', '#BFD8F2', '#F6D97A'] };
+  if (inR(D(1, 13), D(1, 14))) return { id: 'valentine', text: "Happy Valentine's Day!", l: '❤️', r: '💕', fall: 'glyph', glyphs: ['❤', '♥', '❥'], colors: ['#E0245E', '#FF6B9A', '#C0392B', '#FFB3C7'] };
+  if (inR(D(9, 30), D(9, 31))) return { id: 'halloween', text: 'Happy Halloween!', l: '🎃', r: '🍬', fall: 'confetti', colors: ['#F28C28', '#6B46C1', '#1B1B1B', '#F6D97A', '#2E8B57'] };
+  if (inR(thanksStart, thanks)) return { id: 'thanksgiving', text: 'Happy Thanksgiving!', l: '🦃', r: '🍂', fall: 'emoji', glyphs: ['🍂', '🍁', '🍃'] };
+  return null;
+}
 (function () {
   try {
-    const now = new Date(), m = now.getMonth(), d = now.getDate();
-    if (!((m === 11 && d >= 30) || (m === 0 && d <= 2))) return;
-    try { if (window.sessionStorage.getItem('mch-ny-shown')) return; window.sessionStorage.setItem('mch-ny-shown', '1'); } catch (e) {}
+    const S = seasonNow(new Date()); if (!S) return;
+    try { const k = 'mch-season-' + S.id; if (window.sessionStorage.getItem(k)) return; window.sessionStorage.setItem(k, '1'); } catch (e) {}
     const run = () => {
       const b = document.body; if (!b) return;
       const st = document.createElement('style');
       st.textContent = '@keyframes mchFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:1}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));opacity:.9}}' +
         '@keyframes mchPop{0%{transform:translate(-50%,-20px) scale(.8);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}' +
-        '.mch-cf{position:fixed;top:0;z-index:9998;pointer-events:none;border-radius:2px;animation:mchFall linear forwards}' +
+        '.mch-cf{position:fixed;top:0;z-index:9998;pointer-events:none;border-radius:2px;line-height:1;animation:mchFall linear forwards}' +
         '.mch-ny{position:fixed;left:50%;top:18px;z-index:9999;transform:translate(-50%,0);display:flex;align-items:center;gap:12px;padding:14px 18px 14px 22px;border-radius:14px;background:#0B233C;color:#ffffff;border:3px solid #E2C46A;box-shadow:0 10px 30px rgba(11,35,60,.35);font-family:inherit;animation:mchPop .45s ease-out;max-width:calc(100vw - 32px)}' +
-        '.mch-ny strong{font-family:"Zilla Slab",Georgia,serif;font-size:26px;color:#E2C46A}' +
-        '.mch-ny button{border:0;background:transparent;color:#D3DCE6;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}' +
-        '.mch-ny strong{white-space:nowrap}@media (max-width:480px){.mch-ny{gap:8px;padding:10px 12px 10px 14px}.mch-ny strong{font-size:20px}.mch-ny span{font-size:22px!important}}';
+        '.mch-ny strong{font-family:"Zilla Slab",Georgia,serif;font-size:26px;color:#E2C46A;white-space:nowrap}' +
+        '.mch-ny .mch-em{font-size:28px}.mch-ny svg{display:block;border-radius:10px;flex:none}' +
+        '.mch-ny button{border:0;background:transparent;color:#D3DCE6;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;align-self:flex-start}' +
+        '@media (max-width:480px){.mch-ny{gap:8px;padding:10px 12px 10px 14px}.mch-ny strong{font-size:20px}.mch-ny .mch-em{font-size:22px}.mch-ny svg{width:96px;height:80px}}';
       b.appendChild(st);
       const box = document.createElement('div');
       box.className = 'mch-ny'; box.setAttribute('role', 'status');
-      box.innerHTML = '<span style="font-size:28px">🎉</span><strong>Happy New Year!</strong><span style="font-size:28px">🎆</span><button type="button" aria-label="Close">×</button>';
+      box.innerHTML = (S.img ? S.img : '<span class="mch-em">' + S.l + '</span>') + '<strong>' + S.text + '</strong>' + (S.r ? '<span class="mch-em">' + S.r + '</span>' : '') + '<button type="button" aria-label="Close">×</button>';
       b.appendChild(box);
       const close = () => { try { box.remove(); } catch (e) {} };
       box.querySelector('button').addEventListener('click', close);
-      setTimeout(close, 12000);
+      setTimeout(close, S.img ? 15000 : 12000);
       let calm = false; try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
       if (calm) return;
-      const cols = ['#E2C46A', '#0B233C', '#2E5C8A', '#C0392B', '#6B46C1', '#1E7A46', '#F6D97A', '#5DADE2'];
-      const n = window.innerWidth < 600 ? 90 : 160;
+      const n = window.innerWidth < 600 ? 70 : 130;
       for (let i = 0; i < n; i++) {
         const c = document.createElement('div'); c.className = 'mch-cf';
-        const w = 6 + Math.random() * 7, h = w * (0.4 + Math.random() * 0.8), dur = 3 + Math.random() * 3.5;
-        c.style.left = (Math.random() * 100) + 'vw'; c.style.width = w + 'px'; c.style.height = h + 'px';
-        c.style.background = cols[i % cols.length];
-        c.style.setProperty('--dx', ((Math.random() - 0.5) * 30) + 'vw'); c.style.setProperty('--r', (360 + Math.random() * 720) * (Math.random() < .5 ? -1 : 1) + 'deg');
-        c.style.animationDuration = dur + 's'; c.style.animationDelay = (Math.random() * 1.6) + 's';
-        if (Math.random() < .3) c.style.borderRadius = '50%';
-        b.appendChild(c); setTimeout(() => { try { c.remove(); } catch (e) {} }, (dur + 2) * 1000);
+        const dur = (S.fall === 'confetti' ? 3 : 5) + Math.random() * 3.5;
+        c.style.left = (Math.random() * 100) + 'vw';
+        if (S.fall === 'confetti') {
+          const w = 6 + Math.random() * 7, h = w * (0.4 + Math.random() * 0.8);
+          c.style.width = w + 'px'; c.style.height = h + 'px'; c.style.background = S.colors[i % S.colors.length];
+          if (Math.random() < .3) c.style.borderRadius = '50%';
+        } else {
+          c.textContent = S.glyphs[i % S.glyphs.length];
+          c.style.fontSize = (14 + Math.random() * 16) + 'px';
+          if (S.colors) { c.style.color = S.colors[i % S.colors.length]; c.style.textShadow = '0 0 2px rgba(11,35,60,.35)'; }
+        }
+        c.style.setProperty('--dx', ((Math.random() - 0.5) * (S.fall === 'confetti' ? 30 : 16)) + 'vw');
+        c.style.setProperty('--r', ((S.fall === 'confetti' ? 360 : 90) + Math.random() * (S.fall === 'confetti' ? 720 : 180)) * (Math.random() < .5 ? -1 : 1) + 'deg');
+        c.style.animationDuration = dur + 's'; c.style.animationDelay = (Math.random() * 1.8) + 's';
+        b.appendChild(c); setTimeout(() => { try { c.remove(); } catch (e) {} }, (dur + 2.5) * 1000);
       }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(run, 400)); else setTimeout(run, 400);
