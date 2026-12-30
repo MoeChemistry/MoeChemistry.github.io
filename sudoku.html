@@ -107,6 +107,7 @@ html.dark .kc input{background:#E9EEF3!important;color:#0B233C!important}
 html.dark .kc.bad input{background:#F4C6C0!important;color:#C0261B!important}html.dark .kc.ok input{background:#CDEBD8!important}
 html.dark .sfun{background:#1C2733!important;border-color:#2F4052!important}html.dark .sfun span,html.dark .sfun strong,html.dark .sfun p{color:#DDE4EC!important}
 html.dark .xmuted{color:#B8C4D0!important}
+html.dark .xwin{background:#2A2145!important;border-color:#A78BFA!important;color:#E9E3FF!important}html.dark .xwin strong,html.dark .xwin span,html.dark .xwin a{color:#E9E3FF!important}html.dark .xwin span[style*="dashed"]{background:#1A1430!important}html.dark .xwin a[style*="background: #6B46C1"]{background:#7C5CD6!important}html.dark #xwtime{color:#E6EDF5!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -139,7 +140,7 @@ html.dark .xmuted{color:#B8C4D0!important}
       <a href="flashcards.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All flashcards &amp; crosswords</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Flashcards &amp; crosswords</p>
       <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Chemistry Sudoku</h1>
-      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">A just-for-fun puzzle. Fill it in right here: your work saves on this device, and you can still print the paper version.</p>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">A fun extra puzzle. Fill it in right here: your work saves on this device, and you can still print the paper version.</p>
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
@@ -149,8 +150,12 @@ html.dark .xmuted{color:#B8C4D0!important}
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6D1F">Extra puzzle · Difficulty: Challenging</span>
 <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 32px; font-weight: 700; color: #0B233C">The C Elements</h2>
 </div>
+<div class="xwin" style="padding: 16px 18px; border-radius: 12px; background: #F3EEFF; border: 2px solid #6B46C1; font-size: 16px; line-height: 1.6; color: #2A1A4F">
+<strong style="font-size: 18px; color: #4C2A9E">🏆 Get on the Winner Board!</strong> This sudoku counts, just like the crosswords. There are three ways to win:
+<ul style="margin: 6px 0 6px; padding-left: 22px"><li><strong>First to finish</strong> this sudoku</li><li><strong>Fastest time</strong> on this sudoku</li><li><strong>Most puzzles solved</strong> (crosswords and sudoku)</li></ul>
+The timer starts with your first entry and only runs while this page is open. When every square <strong>and</strong> every symbol in the key is right, you get a <strong>completion code</strong>. Submit it with the button that appears (sign in with your Moeller account). Winners are posted on the <a href="flashcards.html" style="color: #4C2A9E; font-weight: 700">Flashcards page</a> by first name and last initial <strong>every Friday morning by 9 AM</strong>.
+</div>
 <div class="sfun" style="padding: 16px 20px; border-radius: 12px; background: #F3F5F8; border: 1px solid #E1E6EC; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #1B2733"><strong>Just for fun!</strong> This puzzle is not part of the Crossword Winner Board.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #1B2733"><strong>Directions:</strong> Every element in this puzzle has a symbol that starts with C. First, write the symbol for each element in the key. Then fill in the grid so that every row, every column and every 3 × 3 box has each of the nine elements exactly once.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4756"><strong>Watch out:</strong> Cl, Cs, Ce and Cd look alike, so check every square carefully. Scanning alone won't solve it: turn on <strong>Pencil marks</strong> to jot down the elements that could go in a square, then look for pairs.</p>
 </div>
@@ -160,6 +165,14 @@ html.dark .xmuted{color:#B8C4D0!important}
 <button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button>
 <span class="xmuted" style="font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your work on this puzzle.</span>
 </div>
+<div class="xmuted" style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: #4A5868"><span>{{filled}} of 81 squares filled</span><span>⏱ <strong id="xwtime" style="color: #0B233C; font-variant-numeric: tabular-nums">{{timeText}}</strong> {{timeNote}}</span></div>
+<sc-if value="{{solved}}" hint-placeholder-val="{{ false }}"><div class="xwin" role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 12px; background: #F3EEFF; border: 2px solid #6B46C1; color: #2A1A4F">
+<span style="font-size: 20px; font-weight: 700; color: #4C2A9E">🎉 You solved it in {{solvedTime}}!</span>
+<span style="font-size: 16px">Your completion code:</span>
+<span style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #ffffff; border: 2px dashed #6B46C1; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #2A1A4F; font-variant-numeric: tabular-nums">{{code}}</span>
+<a href="{{formUrl}}" onClick="{{submitted}}" target="_blank" rel="noopener" style="align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Submit to the Winner Board ↗</a>
+<span style="font-size: 15px">Sign in with your Moeller account, pick <strong>Chemistry Sudoku</strong> and type your code exactly as shown.</span>
+</div></sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: {{msgBg}}; border-left: 5px solid {{msgBar}}; color: {{msgCol}}; font-size: 17px; line-height: 1.5">{{msg}}</div></sc-if>
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Step 1 · The key</span>
 <p class="xmuted" style="margin: -8px 0 0; font-size: 16px; color: #4A5868">Write the symbol for each element.</p>
@@ -169,7 +182,7 @@ html.dark .xmuted{color:#B8C4D0!important}
 </sc-for>
 </div>
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Step 2 · The grid</span>
-<p class="xmuted" style="margin: -8px 0 0; font-size: 16px; color: #4A5868">Tap a square, then tap an element below. Bold elements were given and can't be changed. <span style="white-space: nowrap">{{filled}} of 81 squares filled.</span></p>
+<p class="xmuted" style="margin: -8px 0 0; font-size: 16px; color: #4A5868">Tap a square, then tap an element below. Bold elements were given and can't be changed.</p>
 <div class="swrap"><div class="sbox">
 <div class="sg">
 <sc-for list="{{cells}}" as="x" hint-placeholder-count="81">
@@ -284,6 +297,12 @@ const GIV = [["", "Ce", "", "", "Cs", "", "", "", ""], ["", "", "Co", "", "", "C
 const SOL = [["Cr", "Ce", "Cd", "Cl", "Cs", "Co", "Cu", "C", "Ca"], ["Cs", "Cu", "Co", "Cr", "Ca", "C", "Cd", "Cl", "Ce"], ["Ca", "Cl", "C", "Cu", "Ce", "Cd", "Cs", "Co", "Cr"], ["C", "Cr", "Cs", "Cd", "Cl", "Cu", "Ca", "Ce", "Co"], ["Ce", "Co", "Cu", "Ca", "C", "Cr", "Cl", "Cd", "Cs"], ["Cd", "Ca", "Cl", "Ce", "Co", "Cs", "C", "Cr", "Cu"], ["Co", "Cs", "Cr", "C", "Cu", "Cl", "Ce", "Ca", "Cd"], ["Cl", "Cd", "Ce", "Cs", "Cr", "Ca", "Co", "Cu", "C"], ["Cu", "C", "Ca", "Co", "Cd", "Ce", "Cr", "Cs", "Cl"]];
 const PAL = ELS.map(e => e[0]).slice().sort();
 const KEY = 'mch-sudoku-c';
+const PID = 'sudoku-c';
+const TKEY = 'mch-xwt-' + PID;
+const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kUCzKuD7l0efJ6poJywNJawRVxBHGWVKq3Oxe6iKTNRUNUo4QjlGRUNZRTUwOVhON1hTVFZFNFJNVy4u';
+const fmtT = (t) => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(x).padStart(2, '0'); };
+const chk = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 46656).toString(36).toUpperCase().padStart(3, '0'); };
+const codeFor = (t) => { const sec = Math.floor(t); return 'SUDK-' + fmtT(sec).replace(/:/g, '') + '-' + chk(PID + '|' + sec + '|moeller-chem'); };
 const track = (path, title) => { try { const g = window.goatcounter; if (g && g.count) g.count({ path, title, event: true }); } catch (e) {} };
 const blank = () => ({ g: {}, n: {}, k: {}, solved: false });
 class Component extends DCLogic {
@@ -293,6 +312,27 @@ class Component extends DCLogic {
     try { const o = JSON.parse(window.localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') d = Object.assign(blank(), o); } catch (e) {}
     this.__d = d;
     this.state = { cur: null, pm: false, bad: {}, kbad: {}, kok: {}, msg: null };
+    let o = {}; try { o = JSON.parse(window.localStorage.getItem(TKEY) || '{}') || {}; } catch (e) {}
+    this.__tm = { t: +o.t || 0, started: !!o.started, solved: o.solved == null ? null : +o.solved };
+    try { setInterval(() => this.tick(), 1000); } catch (e) {}
+  }
+  saveTiming() { const o = this.__tm; try { if (o.started || o.solved != null) window.localStorage.setItem(TKEY, JSON.stringify(o)); else window.localStorage.removeItem(TKEY); } catch (e) {} }
+  tick() {
+    try { if (document.visibilityState && document.visibilityState !== 'visible') return; } catch (e) {}
+    const o = this.__tm; if (!o.started || o.solved != null) return;
+    o.t += 1; this.__tickN = (this.__tickN || 0) + 1; if (this.__tickN % 5 === 0) this.saveTiming();
+    try { const el = document.getElementById('xwtime'); if (el) el.textContent = fmtT(o.t); } catch (e) {}
+  }
+  noteStart() { const o = this.__tm; if (!o.started && o.solved == null) { o.started = true; this.saveTiming(); } }
+  keyRight() { return ELS.every((e, i) => this.__d.k[i] === e[0]); }
+  // returns a message if this entry finished the puzzle (or the grid only)
+  afterEntry() {
+    this.noteStart();
+    const o = this.__tm; if (o.solved != null) return null;
+    const grid = this.solvedNow(), key = this.keyRight();
+    if (grid && key) { o.solved = Math.max(1, Math.floor(o.t)); this.saveTiming(); this.__d.solved = true; this.save(); track('crossword-code-' + PID, 'Got a code: Chemistry Sudoku'); return { ok: true, text: '🎉 Every square and every symbol is right. You solved it!' }; }
+    if (grid && !this.__gridNoted) { this.__gridNoted = true; return { ok: true, text: 'The grid is all right! Now finish the key (Step 1) to get your completion code.' }; }
+    return null;
   }
   save() { try { const d = this.__d; if (Object.keys(d.g).length || Object.keys(d.n).length || Object.keys(d.k).length || d.solved) window.localStorage.setItem(KEY, JSON.stringify(d)); else window.localStorage.removeItem(KEY); } catch (e) {} }
   val(r, c) { return GIV[r][c] || this.__d.g[r + ',' + c] || ''; }
@@ -326,24 +366,25 @@ class Component extends DCLogic {
       } else {
         if (d.g[k] === s) delete d.g[k]; else { d.g[k] = s; delete d.n[k]; }
       }
-      let msg = null;
-      if (!d.solved && self.solvedNow()) { d.solved = true; msg = { ok: true, text: '🎉 Every square is right. You solved the C Elements sudoku!' }; track('sudoku-solved-c', 'Solved: Chemistry Sudoku (C elements)'); }
-      self.save(); self.setState({ bad, msg });
+      self.save(); const msg = self.afterEntry(); self.setState(msg ? { bad, msg } : { bad });
     };
     const pal = PAL.map(s => ({ sym: s, cls: 'pk' + (!st.pm && curVal === s ? ' on' : ''), put: () => put(s) }));
     const keyCells = ELS.map((e, i) => ({ z: String(e[2]), name: e[1], val: d.k[i] || '', aria: 'Symbol for ' + e[1],
       cls: 'kc' + (st.kbad[i] ? ' bad' : st.kok[i] ? ' ok' : ''),
       onInput: (ev) => { let t = String(ev.target.value || '').replace(/[^A-Za-z]/g, '').slice(0, 2); if (t) t = t[0].toUpperCase() + t.slice(1).toLowerCase(); if (t) d.k[i] = t; else delete d.k[i];
-        const kb = Object.assign({}, self.state.kbad), ko = Object.assign({}, self.state.kok); delete kb[i]; delete ko[i]; self.save(); self.setState({ kbad: kb, kok: ko }); } }));
+        const kb = Object.assign({}, self.state.kbad), ko = Object.assign({}, self.state.kok); delete kb[i]; delete ko[i]; self.save(); const msg = self.afterEntry(); self.setState(msg ? { kbad: kb, kok: ko, msg } : { kbad: kb, kok: ko }); } }));
     const m = st.msg;
+    const tm = this.__tm, done = tm.solved != null;
     return Object.assign(base, { cells, pal, keyCells, filled: String(filled),
+      timeText: fmtT(done ? tm.solved : tm.t), timeNote: done ? '(solved)' : (tm.started ? '' : '(starts with your first entry)'), solved: done, solvedTime: done ? fmtT(tm.solved) : '', code: done ? codeFor(tm.solved) : '', formUrl: FORM_URL,
+      submitted: () => track('crossword-submit-' + PID, 'Clicked Submit: Chemistry Sudoku'),
       pmCls: 'tg' + (st.pm ? ' on' : ''), pmLabel: st.pm ? 'On' : 'Off', pmPressed: st.pm ? 'true' : 'false',
       togglePm: () => self.setState({ pm: !self.state.pm }),
       erase: () => { const c0 = self.state.cur; if (!c0 || GIV[c0[0]][c0[1]]) return; const k = c0[0] + ',' + c0[1]; delete d.g[k]; delete d.n[k]; const bad = Object.assign({}, self.state.bad); delete bad[k]; self.save(); self.setState({ bad }); },
       curNote: !cur ? 'Tap a square to start.' : !editable ? 'That square was given.' : st.pm ? 'Pencil marks: tap elements to add or remove them.' : 'Tap an element to fill the square. Tap it again to clear it.',
       hasMsg: !!m, msg: m ? m.text : '', msgBg: m && m.ok ? '#E7F5EC' : '#FDECEA', msgBar: m && m.ok ? '#1E7A46' : '#B3261E', msgCol: m && m.ok ? '#14532D' : '#5C1A14',
       printIt: () => { try { window.print(); } catch (e) {} },
-      startOver: () => { self.__d = blank(); self.save(); self.setState({ cur: null, bad: {}, kbad: {}, kok: {}, msg: null }); },
+      startOver: () => { self.__d = blank(); self.save(); self.__tm = { t: 0, started: false, solved: null }; self.saveTiming(); self.__gridNoted = false; self.setState({ cur: null, bad: {}, kbad: {}, kok: {}, msg: null }); },
       check: () => {
         const bad = {}; let wrong = 0, empty = 0;
         for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { if (GIV[r][c]) continue; const v = d.g[r + ',' + c]; if (!v) empty++; else if (v !== SOL[r][c]) { bad[r + ',' + c] = 1; wrong++; } }
@@ -353,7 +394,7 @@ class Component extends DCLogic {
         if (kWrong) parts.push(kWrong + (kWrong === 1 ? ' symbol in the key is' : ' symbols in the key are') + ' wrong');
         if (wrong) parts.push(wrong + (wrong === 1 ? ' square is' : ' squares are') + ' wrong');
         let msg;
-        if (!wrong && !empty && !kWrong && !kEmpty) { msg = { ok: true, text: '🎉 Every square and every symbol is right. You solved it!' }; if (!d.solved) { d.solved = true; self.save(); track('sudoku-solved-c', 'Solved: Chemistry Sudoku (C elements)'); } }
+        if (!wrong && !empty && !kWrong && !kEmpty) { msg = { ok: true, text: '🎉 Every square and every symbol is right. You solved it!' }; self.afterEntry(); }
         else if (!wrong && !kWrong) msg = { ok: true, text: 'Everything you have filled in so far is right.' + (empty ? ' ' + empty + (empty === 1 ? ' square is' : ' squares are') + ' still empty.' : '') + (kEmpty ? ' ' + kEmpty + (kEmpty === 1 ? ' symbol in the key is' : ' symbols in the key are') + ' still blank.' : '') };
         else msg = { ok: false, text: parts.join(', and ') + ' (shown in red). Fix the red ones and check again.' };
         self.setState({ bad, kbad, kok, msg });
