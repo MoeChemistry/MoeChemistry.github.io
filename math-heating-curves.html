@@ -63,7 +63,7 @@ html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
 .mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
-.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}</style>
+.so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}.score{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#0B233C;color:#ffffff;font-size:15px;box-shadow:0 4px 14px rgba(11,35,60,0.25)}html.dark .score{background:#E2C46A;color:#0B233C}html.dark .score strong{color:#0B233C}@media print{.score{display:none!important}}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -279,6 +279,7 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
       <a href="math.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to all math skills</a>
   </div>
 
+  <div class="score" role="status" aria-live="polite">Correct <strong>{{scoreRight}} / {{scoreTotal}}</strong></div>
   <footer style="border-top: 1px solid #E1E6EC">
     <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
       <span>Questions? Ask your chemistry teacher.</span>
@@ -518,6 +519,8 @@ class Component extends DCLogic {
     TQ.forEach((q, k) => { tv['t' + k] = mk(q, k); });
     return {
       toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark',
+      scoreRight: (() => { const all = (typeof QS !== 'undefined' ? QS : []).concat(typeof TQ !== 'undefined' ? TQ : []); return all.filter(q => st.res[q.id] === 'ok').length; })(),
+      scoreTotal: (typeof QS !== 'undefined' ? QS.length : 0) + (typeof TQ !== 'undefined' ? TQ.length : 0),
       ...tv,
       qs,
       is30: st.calc === '30', is84: st.calc === '84',
