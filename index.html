@@ -98,7 +98,8 @@ html.dark .wbnote{background:#2A2145!important;border-color:#A78BFA!important;co
           <figcaption style="margin-top: 6px; font-size: 14px; color: #E2C46A">Proverbs 18:15 (NABRE)</figcaption>
         </figure>
       </div>
-      <h1 style="margin: 0; max-width: 760px; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(34px, 5vw, 50px); line-height: 1.05">Everything you need to succeed in chemistry.</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Everything you need to succeed in chemistry.</h1>
+      <p style="margin: -6px 0 0; font-size: 18px; line-height: 1.5; color: #D3DCE6">Get help from a person, or study on your own any time.</p>
       <sc-if value="{{hasTests}}" hint-placeholder-val="false"><div class="nxt" style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
         <sc-for list="{{nextTests}}" as="t" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,0.08); border-left: 5px solid #E2C46A">
           <span style="font-size: 18px; font-weight: 800; color: #E2C46A">📝 Next {{t.level}} Test:</span>
@@ -107,7 +108,6 @@ html.dark .wbnote{background:#2A2145!important;border-color:#A78BFA!important;co
         </div></sc-for>
         <span style="font-size: 14px; color: #B8C4D0">Estimated dates. The exact day is posted under assignments on MoeCampus.</span>
       </div></sc-if>
-      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.5; color: #D3DCE6">Stuck? Don't stay stuck. Get help from a person, or study on your own any time.</p>
     </div>
   </section>
 
