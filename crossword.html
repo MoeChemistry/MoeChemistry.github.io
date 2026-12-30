@@ -178,7 +178,7 @@ The timer starts when you type your first letter and only runs while this page i
 <span style="font-size: 20px; font-weight: 700; color: #4C2A9E">🎉 You solved it in {{solvedTime}}!</span>
 <span style="font-size: 16px">Your completion code:</span>
 <span style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #ffffff; border: 2px dashed #6B46C1; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #2A1A4F; font-variant-numeric: tabular-nums">{{code}}</span>
-<sc-if value="{{hasForm}}" hint-placeholder-val="{{ false }}"><a href="{{formUrl}}" target="_blank" rel="noopener" style="align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Submit to the Winner Board ↗</a>
+<sc-if value="{{hasForm}}" hint-placeholder-val="{{ false }}"><a href="{{formUrl}}" onClick="{{submitted}}" target="_blank" rel="noopener" style="align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Submit to the Winner Board ↗</a>
 <span style="font-size: 15px">Sign in with your Moeller account, pick this crossword and type your code exactly as shown.</span></sc-if>
 <sc-if value="{{noForm}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px">Write this code down. The form to submit it is coming soon.</span></sc-if>
 </div></sc-if>
@@ -301,6 +301,7 @@ const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kUCzK
 const TAGS = {'measurement':'MEAS','elements':'ELEM','ions-honors':'IONH','ions-cp1':'IONC','naming':'NAME','reactions':'REAC','mole':'MOLE','stoichiometry':'STOI','energy':'ENRG','electrons':'ELEC','bonding':'BOND','gases':'GAS','liquids-solids':'LIQS','solutions':'SOLN','year-honors':'YRH','year-cp1':'YRC'};
 const fmtT = (t) => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(x).padStart(2, '0'); };
 const chk = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 46656).toString(36).toUpperCase().padStart(3, '0'); };
+const track = (path, title) => { try { const g = window.goatcounter; if (g && g.count) g.count({ path, title, event: true }); } catch (e) {} };
 const codeFor = (id, t) => { const sec = Math.floor(t); return TAGS[id] + '-' + fmtT(sec).replace(/:/g, '') + '-' + chk(id + '|' + sec + '|moeller-chem'); };
 class Component extends DCLogic {
   constructor(props) {
@@ -327,7 +328,7 @@ class Component extends DCLogic {
     const o = this.timing(P.id); if (o.solved != null) return false;
     const L = this.letters(P.id);
     for (let r = 0; r < P.R; r++) for (let c = 0; c < P.C; c++) if (P.cells[r][c] && L[r + ',' + c] !== P.cells[r][c]) return false;
-    o.solved = Math.max(1, Math.floor(o.t)); this.saveTiming(P.id); return true;
+    o.solved = Math.max(1, Math.floor(o.t)); this.saveTiming(P.id); track('crossword-code-' + P.id, 'Got a code: ' + P.title); return true;
   }
   load(pid) { try { const o = JSON.parse(window.localStorage.getItem('mch-xw-' + pid) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   letters(pid) { if (!this.__let[pid]) this.__let[pid] = this.load(pid); return this.__let[pid]; }
@@ -416,7 +417,7 @@ class Component extends DCLogic {
     return Object.assign(base, { picking: false, playing: true, pr, title: P.title, ch: P.ch, note: P.note, C: String(C),
       cs: 'clamp(26px, calc((100vw - 64px) / ' + C + '), 36px)', cells, across: clueList('A'), down: clueList('D'),
       filled: String(filled), total: String(keys.length),
-      ...(() => { const o = this.timing(P.id); const done = o.solved != null; return { timeText: fmtT(done ? o.solved : o.t), timeNote: done ? '(solved)' : (o.started ? '' : '(starts with your first letter)'), solved: done, solvedTime: done ? fmtT(o.solved) : '', code: done ? codeFor(P.id, o.solved) : '', hasForm: done && !!FORM_URL, noForm: done && !FORM_URL, formUrl: FORM_URL }; })(),
+      ...(() => { const o = this.timing(P.id); const done = o.solved != null; return { timeText: fmtT(done ? o.solved : o.t), timeNote: done ? '(solved)' : (o.started ? '' : '(starts with your first letter)'), solved: done, solvedTime: done ? fmtT(o.solved) : '', code: done ? codeFor(P.id, o.solved) : '', hasForm: done && !!FORM_URL, submitted: () => track('crossword-submit-' + P.id, 'Clicked Submit: ' + P.title), noForm: done && !FORM_URL, formUrl: FORM_URL }; })(),
       curLabel: curSlot ? curSlot[0] + (curSlot[1] === 'A' ? ' Across:' : ' Down:') : 'Tap a square or a clue to start.', curClue: curSlot ? P.clues[curSlot[0] + curSlot[1]] : '',
       hasMsg: !!m, msg: m ? m.text : '', msgBg: m && m.ok ? '#E7F5EC' : '#FDECEA', msgBar: m && m.ok ? '#1E7A46' : '#B3261E', msgCol: m && m.ok ? '#14532D' : '#5C1A14',
       toList: () => { self.setState({ pid: '', cur: null, msg: null, bad: {} }); try { const u = new URL(window.location.href); u.searchParams.delete('p'); window.history.replaceState(null, '', u.toString()); } catch (e) {} },
