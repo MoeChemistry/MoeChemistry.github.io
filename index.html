@@ -308,8 +308,9 @@ function seasonNow(now) {
 }
 (function () {
   try {
-    const S = seasonNow(new Date()); if (!S) return;
-    try { const k = 'mch-season-' + S.id; if (window.sessionStorage.getItem(k)) return; window.sessionStorage.setItem(k, '1'); } catch (e) {}
+    const TEST = /[?&]greet-test\b/.test(window.location.search || '');
+    const S = seasonNow(new Date()) || (TEST ? seasonNow(new Date(new Date().getFullYear(), 11, 31)) : null); if (!S) return;
+    if (!TEST) { try { const k = 'mch-season-' + S.id; if (window.sessionStorage.getItem(k)) return; window.sessionStorage.setItem(k, '1'); } catch (e) {} }
     const run = () => {
       const b = document.body; if (!b) return;
       const st = document.createElement('style');
@@ -330,6 +331,8 @@ function seasonNow(now) {
       box.querySelector('button').addEventListener('click', close);
       setTimeout(close, S.img ? 15000 : 12000);
       let calm = false; try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (TEST) { const dg = document.createElement('div'); dg.style.cssText = 'position:fixed;left:50%;top:110px;transform:translateX(-50%);z-index:9999;padding:8px 12px;border-radius:10px;background:#ffffff;color:#0B233C;border:2px solid #0B233C;font:600 14px/1.4 system-ui,sans-serif;max-width:90vw;text-align:center';
+        dg.textContent = 'Test: Reduce Motion is ' + (calm ? 'ON (confetti turned off)' : 'off') + ' · animation ' + (typeof document.body.animate === 'function' ? 'supported' : 'NOT supported'); document.body.appendChild(dg); setTimeout(() => { try { dg.remove(); } catch (e) {} }, 15000); }
       if (calm || !S.fall) return;
       const n = window.innerWidth < 600 ? 70 : 130;
       for (let i = 0; i < n; i++) {
