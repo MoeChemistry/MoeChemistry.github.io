@@ -105,6 +105,7 @@ html.dark .wbnote{background:#2A2145!important;border-color:#A78BFA!important;co
           <span style="font-size: 18px; font-weight: 700; color: #ffffff">{{t.chapter}}</span>
           <span style="font-size: 17px; color: #D3DCE6">{{t.when}}</span>
         </div></sc-for>
+        <span style="font-size: 14px; color: #B8C4D0">Estimated dates. The exact day is posted under assignments on MoeCampus.</span>
       </div></sc-if>
       <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.5; color: #D3DCE6">Stuck? Don't stay stuck. Get help from a person, or study on your own any time.</p>
     </div>
@@ -279,8 +280,22 @@ function rwVals() {
 // Each test: [chapter, A-day date, B-day date] (dates as 'YYYY-MM-DD'; leave the B-day date '' if there is only one).
 // The page shows the next test whose last date hasn't passed yet, so it updates by itself.
 const TESTS = {
-  'CP1': [],
-  'Honors': []
+  'CP1': [
+    ['Chapter 10 – Energy', '2027-01-28', '2027-01-29'],
+    ['Chapter 11 – Modern Atomic Theory', '2027-02-17', '2027-02-18'],
+    ['Chapter 12 – Chemical Bonding', '2027-03-09', '2027-03-10'],
+    ['Chapter 14 – Liquids & Solids', '2027-03-24', '2027-03-25'],
+    ['Chapter 13 – Gases', '2027-04-22', '2027-04-23'],
+    ['Chapter 15 – Solutions', '2027-05-12', '2027-05-13']
+  ],
+  'Honors': [
+    ['Chapter 11 – Modern Atomic Theory', '2027-01-22', '2027-01-25'],
+    ['Chapter 12 – Chemical Bonding', '2027-02-09', '2027-02-10'],
+    ['Chapter 13 – Gases', '2027-03-05', '2027-03-08'],
+    ['Chapter 14 – Liquids & Solids', '2027-03-24', '2027-03-25'],
+    ['Chapter 15 – Solutions', '2027-04-20', '2027-04-21'],
+    ['Chapters 16–18 – Acids & Bases, Equilibrium & Electrochemistry', '2027-05-14', '2027-05-17']
+  ]
 };
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
