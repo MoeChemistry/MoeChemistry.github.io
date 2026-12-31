@@ -247,11 +247,11 @@ html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.d
       <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">Show first</span>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
         <sc-if value="{{defFirst}}" hint-placeholder-val="{{ true }}">
-          <button type="button" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{defLabel}} (like the test)</button>
+          <button type="button" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{defLabel}}{{likeTest}}</button>
           <button type="button" class="chip" onClick="{{useWordFirst}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{termLabel}}</button>
         </sc-if>
         <sc-if value="{{wordFirst}}" hint-placeholder-val="{{ false }}">
-          <button type="button" class="chip" onClick="{{useDefFirst}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{defLabel}} (like the test)</button>
+          <button type="button" class="chip" onClick="{{useDefFirst}}" aria-pressed="false" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">{{defLabel}}{{likeTest}}</button>
           <button type="button" aria-pressed="true" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #0B233C; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{termLabel}}</button>
         </sc-if>
       </div>
@@ -2276,6 +2276,7 @@ class Component extends DCLogic {
       })).filter((c, k) => DECKS[k].sem === 2),
       deckName: deck.name,
       defLabel: deck.defLabel || 'Definition',
+      likeTest: deck.kind === 'element' ? '' : ' (like the test)',
       termLabel: deck.termLabel || 'Word',
       defLow: (deck.defLabel || 'Definition').toLowerCase(),
       termLow: (deck.termLabel || 'Word').toLowerCase(),
