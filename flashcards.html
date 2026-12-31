@@ -2276,7 +2276,7 @@ class Component extends DCLogic {
       })).filter((c, k) => DECKS[k].sem === 2),
       deckName: deck.name,
       defLabel: deck.defLabel || 'Definition',
-      likeTest: deck.kind === 'element' ? '' : ' (like the test)',
+      likeTest: '',
       termLabel: deck.termLabel || 'Word',
       defLow: (deck.defLabel || 'Definition').toLowerCase(),
       termLow: (deck.termLabel || 'Word').toLowerCase(),
