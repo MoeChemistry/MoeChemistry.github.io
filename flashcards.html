@@ -63,7 +63,7 @@ html.dark .shk{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
 html.dark .shkb{background:#3A2A12;color:#F5C98A;border-color:#D08A2E}
 @media print{@page{size:letter;margin:0.3in}html,body{background:#fff!important}header,footer,.no-print,figcaption,section[style*="#0B233C"]{display:none!important}section{padding:0!important;margin:0!important;max-width:none!important}figure img{width:100%!important;max-width:none!important;height:auto!important;border:none!important;border-radius:0!important;filter:none!important;background:#fff!important}figure img~img{break-before:page;page-break-before:always}}
 html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.dark .qz h2{color:#E6EDF5!important}html.dark .qz span{color:#C9D3DE!important}
-@media (max-width:520px){.famimg{width:calc(100% + 44px)!important;max-width:none!important;margin:0 -22px}}html.dark .wb{background:#221B38!important;border-color:#A78BFA!important}html.dark .wb h2,html.dark .wb span,html.dark .wb li,html.dark .wb strong{color:#E9E3FF!important}html.dark .wb div[style*="background: #ffffff"]{background:#17212C!important;border-color:#4B3F7A!important}html.dark .wbh{background:#3A2E66!important}html.dark .wbr span{color:#DDE4EC!important}html.dark .wbr{border-color:#2F2850!important}html.dark .wb a{color:#C4B5FD!important}.xrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 24px;align-items:start}.xcol-pz{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.xcol-fc{display:flex;flex-wrap:wrap;gap:10px;padding-left:20px;border-left:1px solid #E1E6EC;min-height:44px}.xhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 24px;padding-bottom:8px;border-bottom:1px solid #E1E6EC;font-size:14px;font-weight:700;color:#4A5868}.xhead span:last-child{padding-left:20px}html.dark .xcol-fc,html.dark .xhead{border-color:#2B3A4A!important}html.dark .xhead{color:#AFC0D2!important}@media (max-width:720px){.xrow{grid-template-columns:minmax(0,1fr)}.xcol-fc{padding-left:0;border-left:none;min-height:0}.xcol-pz:empty{display:none}.xhead{display:none}}</style>
+@media (max-width:520px){.famimg{width:calc(100% + 44px)!important;max-width:none!important;margin:0 -22px}}html.dark .wb{background:#221B38!important;border-color:#A78BFA!important}html.dark .wb h2,html.dark .wb span,html.dark .wb li,html.dark .wb strong{color:#E9E3FF!important}html.dark .wb div[style*="background: #ffffff"]{background:#17212C!important;border-color:#4B3F7A!important}html.dark .wbh{background:#3A2E66!important}html.dark .wbr span{color:#DDE4EC!important}html.dark .wbr{border-color:#2F2850!important}html.dark .wb a{color:#C4B5FD!important}.xrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 24px;align-items:start}.xcol-pz{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.xcol-fc{display:flex;flex-wrap:wrap;gap:10px;padding-left:20px;border-left:1px solid #E1E6EC;min-height:44px}.xhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 24px;padding-bottom:8px;border-bottom:1px solid #E1E6EC;font-size:14px;font-weight:700;color:#4A5868}.xhead span:last-child{padding-left:20px}html.dark .xcol-fc,html.dark .xhead{border-color:#2B3A4A!important}html.dark .xhead{color:#AFC0D2!important}@media (max-width:720px){.xrow{grid-template-columns:minmax(0,1fr)}.xcol-fc{padding-left:0;border-left:none;min-height:0}.xcol-pz:empty{display:none}.xhead{display:none}}.modes .md{padding:10px 18px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}.modes .md.on{background:#0B233C;border-color:#0B233C;color:#ffffff;font-weight:700}.mrow-ok{border-color:#1E7A46!important;background:#E7F5EC!important}.mrow-bad{border-color:#B3261E!important;background:#FDECEA!important}html.dark .modes .md{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .modes .md.on{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}html.dark .tcard{background:#17212C!important;border-color:#2F4052!important}html.dark .tcard span{color:#E6EDF5!important}html.dark .tin,html.dark .msel{background:#E9EEF3!important;color:#0B233C!important}html.dark .bank{background:#17212C!important;border-color:#2F4052!important}html.dark .bank span{color:#E6EDF5!important}html.dark .mrow{background:#17212C!important;border-color:#2F4052!important}html.dark .mrow span{color:#E6EDF5!important}html.dark .mrow-ok{background:#16352A!important;border-color:#4CAF7A!important}html.dark .mrow-bad{background:#3A1D1D!important;border-color:#E57373!important}html.dark .note{background:#17212C!important;border-color:#2F4052!important;color:#DDE4EC!important}</style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
 
@@ -258,12 +258,20 @@ html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.d
     </div>
     </sc-if>
 
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5868">How do you want to study?</span>
+      <div class="modes" style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{modeTabs}}" as="m" hint-placeholder-count="3"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}">{{m.label}}</button></sc-for>
+      </div>
+    </div>
+
     <div style="width: 100%; max-width: 760px; align-self: center; display: flex; flex-direction: column; gap: 16px">
       <div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #4A5868">
         <span style="font-weight: 700; color: #0B233C">{{deckName}}</span>
-        <sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}"><span>Card {{pos}} of {{total}} left</span></sc-if>
+        <sc-if value="{{flipCount}}" hint-placeholder-val="{{ true }}"><span>Card {{pos}} of {{total}} left</span></sc-if><sc-if value="{{modeType}}" hint-placeholder-val="{{ false }}"><span>{{tStatus}}</span></sc-if><sc-if value="{{modeMatch}}" hint-placeholder-val="{{ false }}"><span>{{mStatus}}</span></sc-if>
       </div>
 
+<sc-if value="{{modeFlip}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{frontDef}}" hint-placeholder-val="{{ true }}">
         <button type="button" class="fc" onClick="{{flip}}" aria-label="Flashcard showing a definition. Tap to see the word." style="width: 100%; min-height: 280px; padding: 40px 32px; border-radius: 18px; border: 1.5px solid #D5DDE6; background: #ffffff; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
@@ -323,6 +331,56 @@ html.dark .qz{background:#1A2140!important;border-color:#7F8CFF!important}html.d
           <button type="button" onClick="{{resetKnown}}" style="padding: 8px 14px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Reset deck: bring all cards back</button>
         </div>
       </sc-if>
+</sc-if>
+<sc-if value="{{modeType}}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{typeOff}}" hint-placeholder-val="{{ false }}"><p class="note" style="margin: 0; padding: 16px 18px; border-radius: 12px; background: #F3F5F8; border: 1px solid #E1E6EC; font-size: 16px; line-height: 1.5; color: #3A4756">The answers in this deck are too long to type. Try <strong>Flip cards</strong> or <strong>Match</strong> instead.</p></sc-if>
+  <sc-if value="{{typeOn}}" hint-placeholder-val="{{ true }}">
+   <sc-if value="{{tActive}}" hint-placeholder-val="{{ true }}">
+    <div class="fc tcard" style="width: 100%; min-height: 200px; padding: 32px 28px; border-radius: 18px; border: 1.5px solid #D5DDE6; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2E5C8A">{{tAsk}}</span>
+      <span style="font-size: {{tPromptSize}}; font-weight: 700; line-height: 1.3; color: #0B233C">{{tPrompt}}</span>
+      <sc-if value="{{tHasPic}}" hint-placeholder-val="{{ false }}"><img data-dc-src="{{tPic}}" alt="Periodic table with one family highlighted" class="famimg" style="display: block; width: 100%; max-width: 620px; height: auto; border-radius: 10px"></sc-if>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <input id="fc-type" class="tin" type="text" value="{{tInput}}" onChange="{{tOnInput}}" placeholder="Type the {{tWant}}" aria-label="Type the {{tWant}}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="flex: 1 1 240px; min-width: 0; padding: 14px 16px; border-radius: 10px; border: 2px solid #B7C4D3; font-size: 20px; font-family: inherit; color: #0B233C; background: #ffffff">
+      <sc-if value="{{tCanCheck}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tCheck}}" style="padding: 14px 22px; border-radius: 10px; border: none; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">Check</button></sc-if>
+      <sc-if value="{{tDone}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{tNext}}" style="padding: 14px 22px; border-radius: 10px; border: none; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">Next →</button></sc-if>
+    </div>
+    <p class="xmuted" style="margin: 0; font-size: 14px; color: #5C6978">{{tHint}}</p>
+    <sc-if value="{{tOk}}" hint-placeholder-val="{{ false }}"><div role="status" class="tok" style="padding: 14px 18px; border-radius: 10px; background: #E7F5EC; border-left: 5px solid #1E7A46; color: #14532D; font-size: 17px; font-weight: 600">✓ Correct! {{tAnswer}}</div></sc-if>
+    <sc-if value="{{tBad}}" hint-placeholder-val="{{ false }}"><div role="status" class="tbad" style="padding: 14px 18px; border-radius: 10px; background: #FDECEA; border-left: 5px solid #B3261E; color: #5C1A14; font-size: 17px; font-weight: 600">Not quite. The answer is <strong>{{tAnswer}}</strong>. This card will come back later.</div></sc-if>
+   </sc-if>
+    <sc-if value="{{tFinished}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 28px; border-radius: 18px; border: 1.5px solid #1E7A46; background: #E7F5EC; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center"><span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #14532D">You typed every card correctly!</span><span style="font-size: 16px; color: #3A4756">{{tSummary}}</span><button type="button" onClick="{{tRestart}}" style="padding: 12px 22px; border-radius: 8px; border: none; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Go again</button></div></sc-if>
+    <div style="display: flex; justify-content: center"><button type="button" class="ctl" onClick="{{tRestart}}" style="padding: 10px 18px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Start over</button></div>
+  </sc-if>
+</sc-if>
+<sc-if value="{{modeMatch}}" hint-placeholder-val="{{ false }}">
+  <p class="xmuted" style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4756">Match each one with a letter from the word bank. Then press <strong>Check my answers</strong>.</p>
+  <div class="bank" style="padding: 16px 18px; border-radius: 12px; background: #F3F5F8; border: 1px solid #E1E6EC; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px">
+    <sc-for list="{{mBank}}" as="w" hint-placeholder-count="6"><span style="font-size: 17px; line-height: 1.35; color: #0B233C"><strong>{{w.letter}}.</strong> {{w.text}}</span></sc-for>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{mRows}}" as="r" hint-placeholder-count="6">
+      <div class="{{r.cls}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #D5DDE6; background: #ffffff">
+        <span style="flex: none; font-weight: 700; color: #4A5868; min-width: 26px">{{r.num}}.</span>
+        <select class="msel" value="{{r.val}}" onChange="{{r.onPick}}" aria-label="Letter for {{r.aria}}" style="flex: none; padding: 8px 6px; border-radius: 8px; border: 2px solid #B7C4D3; font-size: 18px; font-weight: 700; font-family: inherit; color: #0B233C; background: #ffffff; min-width: 64px">
+          <sc-for list="{{mOpts}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+        </select>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: {{mPromptSize}}; font-weight: 600; line-height: 1.35; color: #0B233C">{{r.prompt}}</span>
+          <sc-if value="{{r.hasPic}}" hint-placeholder-val="{{ false }}"><img data-dc-src="{{r.pic}}" alt="Periodic table with one family highlighted" style="display: block; width: 100%; max-width: 360px; height: auto; border-radius: 8px"></sc-if>
+          <sc-if value="{{r.showFix}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #B3261E; font-weight: 600">Answer: {{r.fix}}</span></sc-if>
+        </span>
+        <sc-if value="{{r.showMark}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 22px">{{r.mark}}</span></sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{mHasMsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 14px 18px; border-radius: 10px; background: {{mMsgBg}}; border-left: 5px solid {{mMsgBar}}; color: {{mMsgCol}}; font-size: 17px; font-weight: 600">{{mMsg}}</div></sc-if>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+    <button type="button" onClick="{{mCheck}}" style="padding: 12px 22px; border-radius: 8px; border: none; background: #0B233C; color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">Check my answers</button>
+    <button type="button" class="ctl" onClick="{{mNew}}" style="padding: 12px 22px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">{{mNewLabel}}</button>
+  </div>
+</sc-if>
     </div>
 </sc-if>
 <sc-if value="{{inPuzzle}}" hint-placeholder-val="{{ false }}">
@@ -2001,6 +2059,28 @@ function __mchDark(set) {
   return on;
 }
 
+// ===== Type-it and Match study modes =====
+const NO_TYPE = ['conv', 'solubility', 'gas', 'imf'];
+const SUBSUP = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-', '−': '-', '–': '-', 'µ': 'u', 'μ': 'u' };
+const normAns = (x, cs) => { let t = String(x || '').replace(/[₀-₉⁰¹²³⁴-⁹⁺⁻−–µμ]/g, ch => SUBSUP[ch] || ch).replace(/[\s·°]/g, ''); return cs ? t : t.toLowerCase(); };
+const ROMAN = /^(I|II|III|IV|V|VI|VII)$/;
+function answerAlts(text, kind, askDef) {
+  const out = [];
+  const add = (t, cs) => { t = String(t || '').trim(); if (!t) return; out.push([normAns(t, cs), cs]); if (/-$/.test(t)) out.push([normAns(t.replace(/-$/, ''), cs), cs]); if (!cs && /s$/i.test(t) && t.length > 4) out.push([normAns(t.replace(/s$/i, ''), cs), cs]); };
+  const symbolSide = askDef && ['element', 'ion', 'hydrocarbon'].indexOf(kind) >= 0;
+  add(text, symbolSide);
+  let parts = String(text).split(' · ');
+  if (kind === 'vsepr') parts = parts.slice(0, 1);
+  parts.forEach(pt => {
+    const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(pt);
+    if (m && !ROMAN.test(m[2].trim())) { add(m[1], symbolSide); add(m[2], true); }
+    else add(pt, symbolSide || (/[₀-₉⁰-⁹⁺⁻]/.test(pt) && kind !== 'econfig'));
+  });
+  return out;
+}
+const answerOk = (typed, alts) => { const a = normAns(typed, true), b = normAns(typed, false); return !!a && alts.some(([v, cs]) => (cs ? a : b) === v); };
+const shuffled = (arr) => { const o = arr.slice(); for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } return o; };
+const LETTERS = 'abcdefghij';
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -2010,12 +2090,13 @@ class Component extends DCLogic {
     try { place = JSON.parse(window.localStorage.getItem('mch-fc-place') || '{}') || {}; } catch (e) { place = {}; }
     this.__place = place;
     const sv = place.__shaky && typeof place.__shaky === 'object' ? place.__shaky : {};
-    this.state = { view: 'list', deck: 0, i: 0, flipped: false, order: null, wordFirst: !!place.__wordFirst, known, shaky: sv };
+    this.state = { view: 'list', deck: 0, i: 0, flipped: false, order: null, wordFirst: !!place.__wordFirst, known, shaky: sv, mode: ['flip', 'type', 'match'].indexOf(place.__mode) >= 0 ? place.__mode : 'flip', tq: null, tIn: '', tRes: null, tRight: 0, tTries: 0, mSet: null, mAns: {}, mChecked: false };
+    try { document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'fc-type' && this.__typeEnter) { e.preventDefault(); this.__typeEnter(); } }); } catch (e) {}
   }
   savePlace() {
     const st = this.state, d = DECKS[st.deck], p = Object.assign({}, this.__place || {});
     if (st.view === 'study' && d) p[d.name] = { i: st.i, order: st.order };
-    p.__shaky = st.shaky || {}; p.__wordFirst = !!st.wordFirst;
+    p.__shaky = st.shaky || {}; p.__wordFirst = !!st.wordFirst; p.__mode = st.mode || 'flip';
     const txt = JSON.stringify(p);
     if (txt === this.__placeTxt) return;
     this.__placeTxt = txt; this.__place = p;
@@ -2033,7 +2114,7 @@ class Component extends DCLogic {
       if (Array.isArray(sp.order) && sp.order.every(x => Number.isInteger(x) && x >= 0 && x < len) && new Set(sp.order).size === len && sp.order.length === len) order = sp.order;
       if (Number.isInteger(sp.i) && sp.i >= 0 && sp.i < len) i = sp.i;
     }
-    this.setState({ view: 'study', deck: k, i, flipped: false, order });
+    this.setState({ view: 'study', deck: k, i, flipped: false, order, tq: null, tIn: '', tRes: null, tRight: 0, tTries: 0, mSet: null, mAns: {}, mChecked: false });
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   getPdf(urls, name) {
@@ -2043,6 +2124,89 @@ class Component extends DCLogic {
   goList() {
     this.setState({ view: 'list', flipped: false });
     try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  modeVals(deck, n) {
+    const st = this.state, mode = st.mode || 'flip', self = this;
+    const showWord = !!st.wordFirst && !deck.noSwitch;
+    const promptOf = (c) => showWord ? c.term : c.def;
+    const answerOf = (c) => showWord ? c.def : c.term;
+    const askLabel = showWord ? (deck.termLabel || 'Word') : (deck.defLabel || 'Definition');
+    const wantLabel = (showWord ? (deck.defLabel || 'definition') : (deck.termLabel || 'word')).toLowerCase();
+    const typeOk = NO_TYPE.indexOf(deck.kind) < 0;
+    const reset = { tq: null, tIn: '', tRes: null, tRight: 0, tTries: 0, mSet: null, mAns: {}, mChecked: false };
+    const modeTabs = [['flip', '🃏 Flip cards'], ['type', '⌨️ Type it'], ['match', '🔤 Match']].map(([k, label]) => ({ label, cls: 'md' + (mode === k ? ' on' : ''), pressed: mode === k ? 'true' : 'false', pick: () => self.setState(Object.assign({ mode: k }, reset)) }));
+    const out = { modeTabs, modeFlip: mode === 'flip', modeType: mode === 'type', modeMatch: mode === 'match', flipCount: mode === 'flip' && n > 0 };
+    // ---- Type it ----
+    if (mode === 'type') {
+      let tq = st.tq;
+      if (!tq) { tq = shuffled(deck.cards.map((_, j) => j)); setTimeout(() => self.setState({ tq }), 0); }
+      const cur = tq.length ? deck.cards[tq[0]] : null;
+      const done = !!st.tRes, finished = typeOk && tq.length === 0;
+      const check = () => {
+        const c = self.state.tq && deck.cards[self.state.tq[0]]; if (!c || self.state.tRes) return;
+        if (!String(self.state.tIn || '').trim()) return;
+        let alts = answerAlts(answerOf(c), deck.kind, showWord);
+        if (!showWord && c.full) alts = alts.concat(answerAlts(c.full, deck.kind, false));
+        const ok = answerOk(self.state.tIn, alts);
+        self.setState({ tRes: ok ? 'ok' : 'bad', tTries: self.state.tTries + 1, tRight: self.state.tRight + (ok ? 1 : 0) });
+      };
+      const next = () => {
+        const q = (self.state.tq || []).slice(); if (!q.length) return;
+        const first = q.shift(); if (self.state.tRes === 'bad') q.push(first);
+        self.setState({ tq: q, tIn: '', tRes: null });
+        setTimeout(() => { try { const el = document.getElementById('fc-type'); if (el) el.focus(); } catch (e) {} }, 60);
+      };
+      this.__typeEnter = () => (self.state.tRes ? next() : check());
+      const left = tq.length;
+      Object.assign(out, {
+        typeOff: !typeOk, typeOn: typeOk, tActive: !finished, tFinished: finished,
+        tAsk: deck.kind === 'family' && !showWord ? 'Name this family' : askLabel,
+        tPrompt: cur ? (deck.kind === 'family' && !showWord ? '' : promptOf(cur)) : '',
+        tPromptSize: cur && String(promptOf(cur)).length > 30 ? '24px' : '40px',
+        tHasPic: !!(cur && !showWord && cur.frontPic), tPic: cur && cur.frontPic ? cur.frontPic : '',
+        tWant: wantLabel, tInput: st.tIn || '',
+        tOnInput: (ev) => self.setState({ tIn: String(ev.target.value || '') }),
+        tCanCheck: !done, tDone: done, tOk: st.tRes === 'ok', tBad: st.tRes === 'bad',
+        tAnswer: cur ? answerOf(cur) + (cur.full && !showWord ? ' (' + cur.full + ')' : '') : '',
+        tCheck: check, tNext: next,
+        tHint: deck.kind === 'ion' || deck.kind === 'hydrocarbon' || deck.kind === 'element' || deck.kind === 'econfig' ? 'Type numbers as regular numbers: C2H3O2- for C₂H₃O₂⁻, or 1s2 2s1. Capital letters count in symbols and formulas.' : 'Spelling counts, but capital letters don\'t.',
+        tStatus: typeOk ? (finished ? 'Done!' : left + ' left · ' + st.tRight + ' of ' + st.tTries + ' right') : '',
+        tSummary: 'You got ' + st.tRight + ' of ' + st.tTries + ' right on the first try or after a retry.',
+        tRestart: () => self.setState({ tq: shuffled(deck.cards.map((_, j) => j)), tIn: '', tRes: null, tRight: 0, tTries: 0 })
+      });
+    } else this.__typeEnter = null;
+    // ---- Match ----
+    if (mode === 'match') {
+      let set = st.mSet;
+      const makeSet = () => {
+        const seen = new Set(), pick = [];
+        for (const j of shuffled(deck.cards.map((_, j) => j))) { const a = answerOf(deck.cards[j]); if (seen.has(a)) continue; seen.add(a); pick.push(j); if (pick.length >= 10) break; }
+        return { rows: pick, bank: shuffled(pick.map(j => answerOf(deck.cards[j]))) };
+      };
+      if (!set) { set = makeSet(); setTimeout(() => self.setState({ mSet: set }), 0); }
+      const ans = st.mAns || {}, checked = !!st.mChecked;
+      let right = 0;
+      const rows = set.rows.map((j, k) => {
+        const c = deck.cards[j], want = answerOf(c), pickL = ans[k] || '', pickText = pickL ? set.bank[LETTERS.indexOf(pickL)] : '';
+        const ok = pickText === want; if (ok) right++;
+        return { num: String(k + 1), prompt: deck.kind === 'family' && !showWord ? 'Which family is highlighted?' : promptOf(c), aria: 'item ' + (k + 1), hasPic: !!(!showWord && c.frontPic), pic: c.frontPic || '', val: pickL,
+          onPick: (ev) => { const a = Object.assign({}, self.state.mAns || {}); const v = String(ev.target.value || ''); if (v) a[k] = v; else delete a[k]; self.setState({ mAns: a, mChecked: false }); },
+          cls: 'mrow' + (checked ? (ok ? ' mrow-ok' : ' mrow-bad') : ''), showMark: checked, mark: ok ? '✅' : '❌', showFix: checked && !ok, fix: LETTERS[set.bank.indexOf(want)] + '. ' + want };
+      });
+      const total = set.rows.length, all = right === total;
+      Object.assign(out, {
+        mBank: set.bank.map((t, k) => ({ letter: LETTERS[k], text: t })),
+        mOpts: [{ v: '', t: '–' }].concat(set.bank.map((_, k) => ({ v: LETTERS[k], t: LETTERS[k] }))),
+        mRows: rows, mPromptSize: deck.big && String(rows[0] ? rows[0].prompt : '').length < 14 ? '24px' : '17px',
+        mHasMsg: checked, mMsg: all ? '🎉 All ' + total + ' right!' : right + ' of ' + total + ' right. The red ones show the correct letter.',
+        mMsgBg: all ? '#E7F5EC' : '#FFF4E5', mMsgBar: all ? '#1E7A46' : '#C77700', mMsgCol: all ? '#14532D' : '#5C3A00',
+        mStatus: total + ' to match' + (deck.cards.length > total ? ' · ' + deck.cards.length + ' cards in the deck' : ''),
+        mCheck: () => self.setState({ mChecked: true }),
+        mNew: () => self.setState({ mSet: makeSet(), mAns: {}, mChecked: false }),
+        mNewLabel: deck.cards.length > 10 ? 'New set of 10' : 'Mix them up'
+      });
+    }
+    return out;
   }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
@@ -2158,8 +2322,9 @@ class Component extends DCLogic {
       backWord: this.state.flipped && (!this.state.wordFirst || !!deck.noSwitch),
       frontWord: !this.state.flipped && this.state.wordFirst && !deck.noSwitch,
       backDef: this.state.flipped && this.state.wordFirst && !deck.noSwitch,
-      useWordFirst: () => this.setState({ wordFirst: true, flipped: false }),
-      useDefFirst: () => this.setState({ wordFirst: false, flipped: false }),
+      useWordFirst: () => this.setState({ wordFirst: true, flipped: false, tq: null, tIn: '', tRes: null, tRight: 0, tTries: 0, mSet: null, mAns: {}, mChecked: false }),
+      useDefFirst: () => this.setState({ wordFirst: false, flipped: false, tq: null, tIn: '', tRes: null, tRight: 0, tTries: 0, mSet: null, mAns: {}, mChecked: false }),
+      ...this.modeVals(deck, n),
       flip: () => this.setState({ flipped: !this.state.flipped }),
       next: () => this.setState({ i: n ? (i + 1) % n : 0, flipped: false }),
       prev: () => this.setState({ i: n ? (i - 1 + n) % n : 0, flipped: false }),
