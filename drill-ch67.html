@@ -74,6 +74,14 @@ html.dark .chip{background:#17212C!important;color:#E6EDF5!important;border-colo
 html.dark .chipon{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}
 html.dark .sel{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}
 html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233C!important}html.dark .scene div[style*="background: #ffffff"]{background:#ffffff!important}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.ch{padding:12px 16px;border-radius:10px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;min-width:56px}
+.chright{background:#1E7A46;border-color:#1E7A46;color:#ffffff}.chwrong{background:#B3261E;border-color:#B3261E;color:#ffffff}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 16px;border-radius:12px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-family:inherit;cursor:pointer;text-align:left;min-width:180px;flex:1 1 190px}
+.opt strong{font-size:16px}.opt span{font-size:14px;color:#4A5868;line-height:1.35}.opton{border-color:#0B233C;background:#0B233C;color:#ffffff}.opton span{color:#D3DCE6}
+html.dark .ch,html.dark .opt{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .opt span{color:#B8C4D0!important}
+html.dark .chright{background:#1E7A46!important;color:#fff!important}html.dark .chwrong{background:#B3261E!important;color:#fff!important}
+html.dark .opton{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}html.dark .opton span{color:#3A3320!important}
 .lvl{padding:12px 26px;border-radius:999px;border:2px solid #B7C4D3;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
 .lvlon{border-color:#0B233C;background:#0B233C;color:#ffffff}
 .prompt{font-family:'Zilla Slab',Georgia,serif;font-size:38px;font-weight:700;color:#0B233C;line-height:1.25;overflow-wrap:anywhere}
@@ -151,7 +159,7 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
   <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
     <sc-if value="{{canCheck}}" hint-placeholder-val="{{ false }}"><button type="button" class="go" onClick="{{doCheck}}">Check</button></sc-if>
     <sc-if value="{{checked}}" hint-placeholder-val="{{ false }}"><button type="button" class="go" onClick="{{doNext}}">Next →</button></sc-if>
-    <span style="font-size: 14px; color: #4A5868">Press Enter to check, then Enter again for the next one.</span>
+    <span style="font-size: 14px; color: #4A5868">{{hint}}</span>
   </div>
   <sc-if value="{{isRight}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; font-weight: 600; color: #14532D">✓ Correct!</div></sc-if>
   <sc-if value="{{isWrong}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 17px; color: #5C1A14"><span>{{why}}</span><span>The answer is <strong>{{show}}</strong></span></div></sc-if>
@@ -400,22 +408,22 @@ function makeQ(r, hon) {
   return Object.assign(q, { items, ask: 'Balance the equation', show: showAnswer(q), prompt: '' });
 }
 
-const KEY = 'mch-drill67', CHAP = '67', TOPIC = 'BAL', LEVELS = false, MODE = 'bal';
+const KEY = 'mch-drill67', CHAP = '67', TOPIC = 'BAL', LEVELS = false, MODE = 'bal', TOPICS = null;
 const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kUCzKuD7l0efJ6poJywNJawRVxBHGWVKq3Oxe6iKTNRUNUo4QjlGRUNZRTUwOVhON1hTVFZFNFJNVy4u';
 const track = (path, title) => { try { const g = window.goatcounter; if (g && g.count) g.count({ path, title, event: true }); } catch (e) {} };
 const chk = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 46656).toString(36).toUpperCase().padStart(3, '0'); };
 const SET = 20;
 function newRunId() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return A[Math.floor(Math.random() * A.length)] + A[Math.floor(Math.random() * A.length)]; }
-function drillCode(level, right, total, id) {
-  const L = !LEVELS ? 'A' : level === 'hon' ? 'H' : 'C';
-  return ['D' + CHAP, L, TOPIC, right, total, id, chk('drill' + CHAP + '|' + L + '|' + TOPIC + '|' + right + '|' + total + '|' + id + '|moeller-chem')].join('-');
+function drillCode(level, right, total, id, topic) {
+  const L = !LEVELS ? 'A' : level === 'hon' ? 'H' : 'C', T = topic || TOPIC;
+  return ['D' + CHAP, L, T, right, total, id, chk('drill' + CHAP + '|' + L + '|' + T + '|' + right + '|' + total + '|' + id + '|moeller-chem')].join('-');
 }
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     let o = {}; try { o = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
     this.state = { level: !LEVELS ? 'all' : (['cp1', 'hon'].indexOf(o.level) >= 0 ? o.level : ''), right: +o.right || 0, total: +o.total || 0,
-      code: typeof o.code === 'string' ? o.code : '', codeRight: +o.codeRight || 0, codeTotal: +o.codeTotal || 0,
+      topic: TOPICS && TOPICS.some(t => t[0] === o.topic) ? o.topic : (TOPICS ? '' : TOPIC), code: typeof o.code === 'string' ? o.code : '', codeRight: +o.codeRight || 0, codeTotal: +o.codeTotal || 0,
       run: typeof o.run === 'string' && o.run ? o.run : newRunId(), q: null, res: '', why: '' };
     this.recent = [];
     window.__drill = this;
@@ -423,17 +431,18 @@ class Component extends DCLogic {
       window.__drillKeys = true;
       document.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Enter' || !ev.target || !ev.target.classList) return;
+        if (MODE === 'choice') { const c = window.__drill; if (c && c.state.res && !/INPUT|TEXTAREA/.test(ev.target.tagName || '')) { ev.preventDefault(); c.next(); } return; }
         if (!ev.target.classList.contains('din') && !ev.target.classList.contains('cb')) return;
         ev.preventDefault(); const c = window.__drill; if (!c) return;
         if (c.state.res) c.next(); else c.check();
       });
     }
   }
-  save(st) { try { window.localStorage.setItem(KEY, JSON.stringify({ level: st.level, right: st.right, total: st.total, code: st.code, codeRight: st.codeRight, codeTotal: st.codeTotal, run: st.run })); } catch (e) {} }
+  save(st) { try { window.localStorage.setItem(KEY, JSON.stringify({ level: st.level, topic: st.topic, right: st.right, total: st.total, code: st.code, codeRight: st.codeRight, codeTotal: st.codeTotal, run: st.run })); } catch (e) {} }
   set(o) { const st = Object.assign({}, this.state, o); this.save(st); this.setState(o); }
   fresh(level) {
     let q, tries = 0;
-    do { q = makeQ(Math.random, level === 'hon'); tries++; } while (this.recent.indexOf(q.key) >= 0 && tries < 30);
+    do { q = makeQ(Math.random, level === 'hon', this.state.topic); tries++; } while (this.recent.indexOf(q.key) >= 0 && tries < 30);
     this.recent.push(q.key); if (this.recent.length > 15) this.recent.shift();
     return q;
   }
@@ -442,35 +451,41 @@ class Component extends DCLogic {
     if (MODE === 'bal') { const a = []; document.querySelectorAll('.cb').forEach(e => { a[+e.getAttribute('data-i')] = e.value; }); return a; }
     const el = document.querySelector('.din'); return el ? el.value : '';
   }
-  check() {
+  check(v) {
     const st = this.state; if (!st.q || st.res) return;
-    const val = this.value();
+    const val = v != null ? v : this.value();
     if (MODE !== 'bal' && !String(val || '').trim()) return;
     const g = drillGrade(st.q, val);
     const right = st.right + (g.ok ? 1 : 0), total = st.total + 1;
-    const o = { res: g.ok ? 'ok' : 'no', why: g.why || 'Not quite.', right, total };
-    if (total % SET === 0) { Object.assign(o, { code: drillCode(st.level, right, total, st.run), codeRight: right, codeTotal: total }); track('drill-code-ch' + CHAP + '-' + TOPIC.toLowerCase(), 'Got a code: ' + document.title); }
+    const o = { res: g.ok ? 'ok' : 'no', why: g.why || 'Not quite.', right, total, picked: String(val) };
+    if (total % SET === 0) { Object.assign(o, { code: drillCode(st.level, right, total, st.run, st.topic), codeRight: right, codeTotal: total }); track('drill-code-ch' + CHAP + '-' + TOPIC.toLowerCase(), 'Got a code: ' + document.title); }
     this.set(o);
   }
-  next() { const st = this.state; if (!st.level) return; this.setState({ q: this.fresh(st.level), res: '', why: '' }); this.clearInputs(); }
+  next() { const st = this.state; if (!st.level || !st.topic) return; this.setState({ q: this.fresh(st.level), res: '', why: '' }); this.clearInputs(); }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
     const st = this.state, self = this;
-    if (st.level && !st.q) st.q = this.fresh(st.level);
+    if (st.level && st.topic && !st.q) st.q = this.fresh(st.level);
     const q = st.q;
     return Object.assign(base, {
       levels: [['cp1', 'CP1'], ['hon', 'Honors']].map(([k, l]) => ({ label: l, cls: 'lvl' + (st.level === k ? ' lvlon' : ''),
-        pick: () => { if (st.level === k) return; self.set({ level: k, q: self.fresh(k), res: '', why: '', right: 0, total: 0, code: '', codeRight: 0, codeTotal: 0, run: newRunId() }); self.clearInputs(); } })),
-      ready: !!(st.level && q), done: !!(st.level && st.code), inRun: !!st.level, code: st.code,
+        pick: () => { if (st.level === k) return; self.state.level = k; self.set({ level: k, q: st.topic ? self.fresh(k) : null, res: '', why: '', right: 0, total: 0, code: '', codeRight: 0, codeTotal: 0, run: newRunId() }); self.clearInputs(); } })),
+      hasLevel: !!st.level,
+      topicList: (TOPICS || []).map(([k, l, d, dh]) => ({ label: l, desc: st.level === 'hon' && dh ? dh : d, cls: 'opt' + (st.topic === k ? ' opton' : ''),
+        pick: () => { if (st.topic === k) return; self.state.topic = k; self.set({ topic: k, q: self.fresh(st.level), res: '', why: '', right: 0, total: 0, code: '', codeRight: 0, codeTotal: 0, run: newRunId() }); self.clearInputs(); } })),
+      hasSub: !!(q && q.sub), sub: q && q.sub ? q.sub : '',
+      choices: q && q.choices ? q.choices.map(c => ({ label: c, cls: 'ch' + (st.res && c === q.show ? ' chright' : '') + (st.res === 'no' && c === st.picked ? ' chwrong' : ''), pick: () => self.check(c) })) : [],
+      ready: !!(st.level && st.topic && q), done: !!(st.level && st.topic && st.code), inRun: !!(st.level && st.topic), code: st.code,
       codeRight: String(st.codeRight), codeTotal: String(st.codeTotal), qnum: String(st.total + (st.res ? 0 : 1)),
       formUrl: FORM_URL, submitted: () => track('drill-submit-ch' + CHAP + '-' + TOPIC.toLowerCase(), 'Clicked Submit: ' + document.title),
       askLabel: q ? q.ask : '', prompt: q ? q.prompt : '', longCls: q && q.long ? ' long' : '', ph: q && q.ph ? q.ph : '',
       items: q && q.items ? q.items : [],
-      canCheck: !st.res, checked: !!st.res, isRight: st.res === 'ok', isWrong: st.res === 'no', why: st.why, show: q ? q.show : '',
+      hint: MODE === 'choice' ? 'Tap your answer, then Next (or press Enter).' : 'Press Enter to check, then Enter again for the next one.',
+      canCheck: !st.res && MODE !== 'choice', checked: !!st.res, isRight: st.res === 'ok', isWrong: st.res === 'no', why: st.why, show: q ? q.show : '',
       doCheck: () => self.check(), doNext: () => self.next(),
       right: String(st.right), total: String(st.total),
-      resetScore: () => { self.set({ right: 0, total: 0, code: '', codeRight: 0, codeTotal: 0, run: newRunId(), q: self.fresh(st.level), res: '', why: '' }); self.clearInputs(); }
+      resetScore: () => { if (!st.topic) return; self.set({ right: 0, total: 0, code: '', codeRight: 0, codeTotal: 0, run: newRunId(), q: self.fresh(st.level), res: '', why: '' }); self.clearInputs(); }
     });
   }
 }
