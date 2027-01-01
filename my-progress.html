@@ -100,6 +100,8 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 .pgbtn{align-self:flex-start;padding:12px 20px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
 .empty{font-size:17px;line-height:1.55;color:#1B2733}
 .pgmain{background:#0B233C;color:#ffffff}
+.pgname{box-sizing:border-box;width:100%;max-width:420px;padding:12px 14px;border-radius:10px;border:2px solid #B7C4D3;font-size:18px;font-weight:600;font-family:inherit;color:#0B233C;background:#ffffff}
+html.dark .pglab{color:#E6EDF5!important}html.dark .pgname{background:#E9EEF3!important;color:#0B233C!important}
 html.dark .pgmain{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}html.dark .pghint{color:#B8C4D0!important}
 @media (max-width:640px){.prow{grid-template-columns:1fr 1fr;row-gap:4px}.prow.h{display:none}.prow .nm{grid-column:1 / -1}.bars{height:120px}.bar b{font-size:10px}.bard span{font-size:11px}.bard small{display:none}.bars,.bard{gap:3px}}
 html.dark .tile,html.dark .pgbox,html.dark .pgbtn{background:#17212C!important;border-color:#33465A!important}
@@ -108,7 +110,7 @@ html.dark .tile .k,html.dark .tile .s,html.dark .prow.h,html.dark .meter em,html
 html.dark .prow,html.dark .empty{color:#E6EDF5!important;border-color:#2A3A4B!important}html.dark .meter u{background:#2A3A4B!important}
 html.dark .tile.hot{background:#E2C46A!important}html.dark .tile.hot .v,html.dark .tile.hot .k,html.dark .tile.hot .s{color:#0B233C!important}
 html.dark .note{background:#2E2712!important;color:#F3E6BF!important}
-@media print{.pgbtn,.pghint,header nav{display:none!important}.tile,.pgbox{break-inside:avoid}}
+@media print{.pgsend,header nav{display:none!important}.tile,.pgbox{break-inside:avoid}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -166,13 +168,19 @@ html.dark .note{background:#2E2712!important;color:#F3E6BF!important}
       <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3"><div class="prow"><a class="nm" href="{{r.href}}">{{r.name}}</a><span>{{r.time}}</span><div class="meter"><em>{{r.prog}}</em><sc-if value="{{r.bar}}" hint-placeholder-val="{{ false }}"><u><i style="width: {{r.pct}}"></i></u></sc-if></div><span>{{r.last}}</span></div></sc-for>
   </div></sc-for>
   <div class="note"><strong>For parents:</strong> this page shows only what was done on this phone or computer, in this browser. Each phone, computer and browser keeps its own record, and clearing the browser’s history or using a private window erases it. Time counts only while a page is open <strong>and</strong> the student is working on it. It stops after 5 minutes without a tap, a keystroke or a scroll.</div>
-  <div style="display: flex; flex-direction: column; gap: 10px">
+  <div class="pgbox pgsend">
+    <h2>Send your progress</h2>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 700; color: #0B233C" class="pglab">Your name (it goes on the report)
+      <input id="mp-name" class="pgname" type="text" placeholder="First and last name" autocomplete="name" maxlength="40">
+    </label>
+    <sc-if value="{{needName}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 700; color: #B3261E">Type your name first.</span></sc-if>
     <div style="display: flex; flex-wrap: wrap; gap: 10px">
-      <button type="button" class="pgbtn pgmain" onClick="{{email}}">✉️ Email to a parent or teacher</button>
+      <button type="button" class="pgbtn pgmain" onClick="{{sharePdf}}">📄 Share as PDF</button>
+      <button type="button" class="pgbtn" onClick="{{email}}">✉️ Email a summary</button>
       <button type="button" class="pgbtn" onClick="{{copy}}">{{copyLabel}}</button>
-      <button type="button" class="pgbtn" onClick="{{print}}">🖨️ Print this page</button>
+      <button type="button" class="pgbtn" onClick="{{print}}">🖨️ Print</button>
     </div>
-    <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="pghint"><strong>Email</strong> opens your email app with a summary already written, so you just add who it goes to. If nothing opens, tap <strong>Copy summary</strong> and paste it into an email.</span>
+    <span style="font-size: 15px; line-height: 1.55; color: #4A5868" class="pghint"><strong>Share as PDF</strong> makes a PDF report and opens your share menu. Pick Mail or Outlook, and the PDF is already attached, so you just add who it goes to. On a computer that can’t share, the PDF downloads, and you attach it to an email yourself. <strong>Email a summary</strong> writes the same report as plain text in an email. Every report has a <strong>check code</strong>, so your teacher can tell if anything was changed.</span>
   </div>
 
   </div>
@@ -278,7 +286,10 @@ function ago(ms) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tick: 0, copied: 0 }; setInterval(() => { if (document.visibilityState === 'visible') this.setState({ tick: Date.now() }); }, 10000); }
+  constructor(props) { super(props); this.state = { tick: 0, copied: 0, needName: false };
+    if (!window.jspdf && !document.getElementById('mch-jspdf')) { const sc = document.createElement('script'); sc.id = 'mch-jspdf'; sc.src = 'jspdf.min.js'; sc.onerror = () => { const c = document.createElement('script'); c.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; document.head.appendChild(c); }; document.head.appendChild(sc); }
+    const fill = () => { const el = document.getElementById('mp-name'); if (!el) return setTimeout(fill, 200); if (!el.value) { try { el.value = window.localStorage.getItem('mch-name') || ''; } catch (e) {} } el.addEventListener('input', () => { if (this.state.needName && el.value.trim()) this.setState({ needName: false }); }); };
+    setTimeout(fill, 200); setInterval(() => { if (document.visibilityState === 'visible') this.setState({ tick: Date.now() }); }, 10000); }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
@@ -305,17 +316,88 @@ class Component extends DCLogic {
       (byG[g] = byG[g] || []).push({ name, href, time: hm(r.t), prog, bar, pct, last: ago(r.last), lastMs: r.last || 0 });
     });
     const groups = GROUPS.filter(([g]) => byG[g]).map(([g, title, col]) => ({ title, col, rows: byG[g] }));
+    const mins = (x) => Math.floor((x || 0) / 60);
+    const rep = { stampMin: Math.floor(now.getTime() / 60000), today: list[13].s, week, all, asked, right, best, bestName, active7, groups,
+      worked: list.filter(x => x.s >= 60).map(x => x.d.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' }) + ' (' + hm(x.s) + ')') };
     const asOf = now.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-    const worked = list.filter(x => x.s >= 60).map(x => x.d.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' }) + ' (' + hm(x.s) + ')');
-    const lines = ['My chemistry practice on MoeChemistry (moechemistry.com), as of ' + asOf, '',
-      'Today: ' + hm(list[13].s), 'Last 7 days: ' + hm(week) + ' (worked on ' + active7 + (active7 === 1 ? ' day)' : ' days)'), 'All time: ' + hm(all),
-      'Drill questions: ' + asked + ' answered' + (asked ? ', ' + right + ' right (' + Math.round(100 * right / asked) + '%)' : ''),
-      'Best streak: ' + best + (best ? ' in a row (' + bestName + ')' : '')];
-    if (worked.length) lines.push('Days worked in the last 2 weeks: ' + worked.join(', '));
-    groups.forEach(gr => { lines.push('', gr.title.replace(/^[^A-Za-z]+/, '')); gr.rows.forEach(r => lines.push('- ' + r.name + ': ' + r.time + ' · ' + r.prog + ' · last worked ' + r.last)); });
-    if (!groups.length) lines.push('', 'Nothing practiced yet on this device.');
-    lines.push('', 'Time counts only while a page is open and I am working on it (it stops after 5 minutes without a tap, keystroke or scroll). This is from one phone or computer only.');
-    const summary = lines.join('\n');
+    // the check code locks the initials, the time the report was made and every total at the top
+    const code = (name) => {
+      const w = String(name || '').trim().split(/\s+/).filter(Boolean).map(x => x.replace(/[^A-Za-z]/g, '')).filter(Boolean);
+      const ini = (w.length ? w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '') : 'X').toUpperCase();
+      const parts = [ini, rep.stampMin, mins(rep.all), mins(rep.week), mins(rep.today), rep.asked, rep.right, rep.best].map((v, i) => i === 0 ? v : Number(v).toString(36).toUpperCase());
+      let h = 2166136261; for (const ch of parts.join('|') + '|moeller-progress') { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+      let h2 = 7; for (const ch of 'p|' + parts.join('|') + '|' + h) h2 = (h2 * 31 + ch.charCodeAt(0)) >>> 0;
+      return 'P-' + parts.join('-') + '-' + ((h ^ h2) >>> 0).toString(36).toUpperCase().padStart(7, '0').slice(-5);
+    };
+    const totals = [['Today', hm(rep.today)], ['Last 7 days', hm(rep.week) + ' (worked on ' + rep.active7 + (rep.active7 === 1 ? ' day)' : ' days)')], ['All time', hm(rep.all)],
+      ['Drill questions', rep.asked + ' answered' + (rep.asked ? ', ' + rep.right + ' right (' + Math.round(100 * rep.right / rep.asked) + '%)' : '')],
+      ['Best streak', rep.best + (rep.best ? ' in a row (' + rep.bestName + ')' : '')]];
+    const NOTE = 'Time counts only while a page is open and the student is working on it. It stops after 5 minutes without a tap, a keystroke or a scroll. This report is from one phone or computer only.';
+    const summary = (name) => {
+      const lines = ['Chemistry progress report from MoeChemistry (moechemistry.com)', 'Student: ' + (name || '—'), 'Made: ' + asOf, ''];
+      totals.forEach(([k, v]) => lines.push(k + ': ' + v));
+      if (rep.worked.length) lines.push('Days worked in the last 2 weeks: ' + rep.worked.join(', '));
+      rep.groups.forEach(gr => { lines.push('', gr.title.replace(/^[^A-Za-z]+/, '')); gr.rows.forEach(r => lines.push('- ' + r.name + ': ' + r.time + ' · ' + r.prog + ' · last worked ' + r.last)); });
+      if (!rep.groups.length) lines.push('', 'Nothing practiced yet on this device.');
+      lines.push('', NOTE, '', 'Check code: ' + code(name), '(Mr. Conlon can use the check code to confirm none of the totals above were changed.)');
+      return lines.join('\n');
+    };
+    const pdf = (name) => {
+      const J = window.jspdf && window.jspdf.jsPDF; if (!J) return null;
+      const clean = (t) => String(t).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\xFF]/g, '').trim();
+      const doc = new J({ unit: 'pt', format: 'letter' }), W = 612, M = 54;
+      let y = 0;
+      const page = () => { doc.addPage(); y = M; };
+      const need = (h) => { if (y + h > 792 - M) page(); };
+      doc.setFillColor(11, 35, 60); doc.rect(0, 0, W, 92, 'F');
+      doc.setTextColor(226, 196, 106); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('MOECHEMISTRY  ·  MR. CONLON\'S CHEMISTRY COMMUNITY', M, 34);
+      doc.setTextColor(255, 255, 255); doc.setFont('times', 'bold'); doc.setFontSize(26); doc.text('Chemistry Progress Report', M, 66);
+      y = 124; doc.setTextColor(27, 39, 51);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text('Student: ', M, y); doc.setFont('helvetica', 'normal'); doc.text(clean(name), M + 62, y);
+      y += 20; doc.setFont('helvetica', 'bold'); doc.text('Made: ', M, y); doc.setFont('helvetica', 'normal'); doc.text(clean(asOf), M + 62, y);
+      y += 28;
+      doc.setDrawColor(211, 220, 230); doc.setFillColor(246, 248, 250); doc.roundedRect(M, y, W - 2 * M, 22 * totals.length + 16, 8, 8, 'FD');
+      y += 26;
+      totals.forEach(([k, v]) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text(k, M + 16, y); doc.setFont('helvetica', 'normal'); doc.text(clean(v), M + 150, y); y += 22; });
+      y += 14;
+      if (rep.worked.length) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('Days worked in the last 2 weeks', M, y); y += 16;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(11);
+        doc.splitTextToSize(clean(rep.worked.join(',  ')), W - 2 * M).forEach(l => { doc.text(l, M, y); y += 15; });
+        y += 10;
+      }
+      const cols = [M, M + 230, M + 300, W - M - 70];
+      rep.groups.forEach(gr => {
+        need(60);
+        doc.setFont('times', 'bold'); doc.setFontSize(16); doc.setTextColor(11, 35, 60); doc.text(clean(gr.title), M, y); y += 8;
+        doc.setDrawColor(183, 196, 211); doc.line(M, y, W - M, y); y += 15;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(74, 88, 104);
+        ['PAGE', 'TIME', clean(gr.col).toUpperCase(), 'LAST WORKED'].forEach((t, i) => doc.text(t, cols[i], y)); y += 14;
+        doc.setTextColor(27, 39, 51); doc.setFontSize(11);
+        gr.rows.forEach(r => {
+          const nm = doc.splitTextToSize(clean(r.name), 222), pg = doc.splitTextToSize(clean(r.prog), cols[3] - cols[2] - 8);
+          const h = 14 * Math.max(nm.length, pg.length) + 6; need(h);
+          doc.setFont('helvetica', 'bold'); doc.text(nm, cols[0], y); doc.setFont('helvetica', 'normal');
+          doc.text(clean(r.time), cols[1], y); doc.text(pg, cols[2], y); doc.text(clean(r.last), cols[3], y);
+          y += h; doc.setDrawColor(225, 230, 236); doc.line(M, y - 10, W - M, y - 10);
+        });
+        y += 12;
+      });
+      if (!rep.groups.length) { doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.text('Nothing practiced yet on this device.', M, y); y += 24; }
+      need(120);
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(10); doc.setTextColor(74, 88, 104);
+      doc.splitTextToSize(NOTE, W - 2 * M).forEach(l => { doc.text(l, M, y); y += 13; });
+      y += 12;
+      doc.setDrawColor(226, 164, 0); doc.setFillColor(255, 247, 224); doc.roundedRect(M, y, W - 2 * M, 62, 8, 8, 'FD');
+      doc.setTextColor(58, 47, 0); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text('Check code:', M + 16, y + 24);
+      doc.setFont('courier', 'bold'); doc.setFontSize(13); doc.text(code(name), M + 100, y + 24);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Mr. Conlon can use this code to confirm none of the totals above were changed.', M + 16, y + 44);
+      const n = doc.getNumberOfPages();
+      for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(122, 135, 148); doc.text('© 2026 Kevin Conlon. All rights reserved.  ·  moechemistry.com  ·  Page ' + i + ' of ' + n, M, 770); }
+      return doc;
+    };
+    const getName = () => { const el = document.getElementById('mp-name'); const v = el ? el.value.trim().replace(/\s+/g, ' ') : ''; try { window.localStorage.setItem('mch-name', v); } catch (e) {} return v; };
+    const askName = () => { const v = getName(); if (!v) { this.setState({ needName: true }); const el = document.getElementById('mp-name'); if (el) el.focus(); return ''; } if (this.state.needName) this.setState({ needName: false }); return v; };
     return Object.assign(base, {
       today: hm(list[13].s), todayS: list[13].s >= 60 ? 'Nice work today!' : 'Nothing yet today',
       week: hm(week), weekS: 'Worked on ' + active7 + (active7 === 1 ? ' day' : ' days') + ' this week',
@@ -327,12 +409,26 @@ class Component extends DCLogic {
       barsLabel: 'Minutes practiced each of the last 14 days: ' + list.map(x => Math.floor(x.s / 60)).join(', '),
       none: started === 0, groups,
       print: () => window.print(),
-      email: () => { window.location.href = 'mailto:?subject=' + encodeURIComponent('My chemistry progress on MoeChemistry') + '&body=' + encodeURIComponent(summary); },
+      needName: !!this.state.needName,
+      email: () => { const nm = askName(); if (!nm) return; window.location.href = 'mailto:?subject=' + encodeURIComponent('Chemistry progress report – ' + nm) + '&body=' + encodeURIComponent(summary(nm)); },
+      sharePdf: () => {
+        const nm = askName(); if (!nm) return;
+        const doc = pdf(nm);
+        if (!doc) { window.alert('The PDF maker is still loading. Wait a few seconds and tap Share as PDF again.'); return; }
+        const fname = 'Chemistry progress - ' + nm.replace(/[^A-Za-z0-9 .-]/g, '') + '.pdf', blob = doc.output('blob');
+        let file = null; try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) { file = null; }
+        const download = () => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+        try {
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Chemistry progress report', text: 'My chemistry progress report from MoeChemistry.' }).catch(err => { if (!err || err.name !== 'AbortError') download(); });
+          else download();
+        } catch (e) { download(); }
+      },
       copyLabel: this.state.copied && Date.now() - this.state.copied < 4000 ? '✓ Copied! Paste it into an email' : '📋 Copy summary',
       copy: () => {
+        const nm = askName(); if (!nm) return;
         const done = () => { this.setState({ copied: Date.now() }); setTimeout(() => this.setState({ tick: Date.now() }), 4100); };
-        const fallback = () => { const t = document.createElement('textarea'); t.value = summary; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
-        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(summary).then(done, fallback); else fallback(); } catch (e) { fallback(); }
+        const fallback = () => { const t = document.createElement('textarea'); t.value = summary(nm); t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(summary(nm)).then(done, fallback); else fallback(); } catch (e) { fallback(); }
       }
     });
   }
