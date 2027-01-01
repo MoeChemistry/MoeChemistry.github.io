@@ -350,8 +350,6 @@ class Component extends DCLogic {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
     base.szHref = (() => { const p = this.state && this.state.pid; return p ? (['energy', 'electrons', 'bonding', 'gases', 'liquids-solids', 'solutions', 'year-honors', 'year-cp1'].includes(p) ? 2 : 1) : (() => { const d = new Date(), m = d.getMonth(); return (m >= 6 && m < 11) || (m === 11 && d.getDate() < 19) ? 1 : 2; })(); })() === 1 ? 'study-zone-1.html' : 'study-zone-2.html';
-    base.szHref = (() => { const p = this.state && this.state.pid; return p ? (['energy', 'electrons', 'bonding', 'gases', 'liquids-solids', 'solutions', 'year-honors', 'year-cp1'].includes(p) ? 2 : 1) : (() => { const d = new Date(), m = d.getMonth(); return (m >= 6 && m < 11) || (m === 11 && d.getDate() < 19) ? 1 : 2; })(); })() === 1 ? 'study-zone-1.html' : 'study-zone-2.html';
-    base.szHref = (() => { const p = this.state && this.state.pid; return p ? (['energy', 'electrons', 'bonding', 'gases', 'liquids-solids', 'solutions', 'year-honors', 'year-cp1'].includes(p) ? 2 : 1) : (() => { const d = new Date(), m = d.getMonth(); return (m >= 6 && m < 11) || (m === 11 && d.getDate() < 19) ? 1 : 2; })(); })() === 1 ? 'study-zone-1.html' : 'study-zone-2.html';
     const st = this.state, self = this;
     const pr = {}; XW.forEach(p => { pr[p.id.replace(/-/g, '_')] = p.id === st.pid; });
     if (!st.pid) {
