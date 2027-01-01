@@ -104,7 +104,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
       <sc-if value="{{hasTests}}" hint-placeholder-val="false"><div class="nxt" style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
         <sc-for list="{{nextTests}}" as="t" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,0.08); border-left: 5px solid #E2C46A">
           <span style="font-size: 18px; font-weight: 800; color: #E2C46A">📝 Next {{t.level}} Test:</span>
-          <span style="font-size: 18px; font-weight: 700; color: #ffffff">{{t.chapter}}</span>
+          <a href="{{t.href}}" style="font-size: 18px; font-weight: 700; color: #ffffff; text-decoration: underline; text-decoration-color: #E2C46A; text-decoration-thickness: 2px; text-underline-offset: 4px">{{t.chapter}} &rarr;</a>
           <span style="font-size: 17px; color: #D3DCE6">{{t.when}}</span>
         </div></sc-for>
         <span style="font-size: 14px; color: #B8C4D0">Estimated dates. The exact day is posted under assignments on MoeCampus.</span>
@@ -396,6 +396,13 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const dParse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
 const dFmt = (d) => DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+// Sends each test to its chapter card in the right Study Zone. Derived from the chapter
+// text above, so adding or renaming a test needs no change here.
+function testHref(ch) {
+  const nums = String(ch).split(/\s[\u2013\u2014-]\s/)[0].match(/\d+/g) || [];
+  if (!nums.length) return 'study-zone-2.html';
+  return (+nums[0] <= 9 ? 'study-zone-1.html' : 'study-zone-2.html') + '#ch' + nums.join('-');
+}
 function nextTests() {
   const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const out = [];
@@ -404,7 +411,7 @@ function nextTests() {
       .filter(t => (t.b || t.a) >= today).sort((x, y) => x.a - y.a);
     if (!list.length) continue;
     const t = list[0];
-    out.push({ level, chapter: t.ch, when: t.b ? 'A day: ' + dFmt(t.a) + ' · B day: ' + dFmt(t.b) : dFmt(t.a) });
+    out.push({ level, chapter: t.ch, href: testHref(t.ch), when: t.b ? 'A day: ' + dFmt(t.a) + ' · B day: ' + dFmt(t.b) : dFmt(t.a) });
   }
   return out;
 }
