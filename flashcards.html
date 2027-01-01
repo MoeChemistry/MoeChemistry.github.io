@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Flashcards · MoeChemistry</title>
+<title>Study Zone · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -84,7 +84,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
         <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
         <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
-        <a href="flashcards.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Flashcards</a>
+        <a href="flashcards.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Study Zone</a>
         <a href="test-reviews.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Test Reviews</a>
         <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
         <a href="lab-skills.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Labs</a>
@@ -99,15 +99,15 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="index.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← All help options</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chemistry help</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5.5vw, 56px); line-height: 1.05">Flashcards &amp; Crosswords</h1>
-      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.55; color: #D3DCE6">Everything for each chapter is in one place: the gold ✎ crosswords and the flashcards to memorize. Read the front, answer in your head, then tap the card to check yourself.</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5.5vw, 56px); line-height: 1.05">Study Zone</h1>
+      <p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.55; color: #D3DCE6">Flashcards, drills &amp; crosswords for every chapter, all in one place, plus a chemistry sudoku puzzle. Pick a crossword, a flashcard deck or a 🎯 drill below.</p>
     </div>
   </section>
 </sc-if>
 <sc-if value="{{inDetail}}" hint-placeholder-val="{{ false }}">
   <section style="background: #0B233C; color: #ffffff">
     <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-      <button type="button" onClick="{{back}}" style="padding: 8px 0; border: none; background: none; color: #D3DCE6; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">← All flashcards &amp; crosswords</button>
+      <button type="button" onClick="{{back}}" style="padding: 8px 0; border: none; background: none; color: #D3DCE6; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer">← Study Zone</button>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">{{heroGroup}}</p>
       <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(32px, 5vw, 48px); line-height: 1.05">{{heroTitle}}</h1>
     </div>
@@ -154,7 +154,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">First Semester</h2>
           <span style="font-size: 15px; color: #4A5868">Chapters 2–9</span>
         </div>
-        <div class="xhead"><span>✎ Crosswords</span><span>Flashcards</span></div>
+        <div class="xhead"><span>✎ Crosswords</span><span>Flashcards &amp; Drills</span></div>
         <div style="display: flex; flex-direction: column; gap: 16px">
           <sc-for list="{{sem1Groups}}" as="grp" hint-placeholder-count="4">
             <div style="display: flex; flex-direction: column; gap: 8px">
@@ -190,7 +190,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Second Semester</h2>
           <span style="font-size: 15px; color: #4A5868">Chapters 10–18</span>
         </div>
-        <div class="xhead"><span>✎ Crosswords</span><span>Flashcards</span></div>
+        <div class="xhead"><span>✎ Crosswords</span><span>Flashcards &amp; Drills</span></div>
         <div style="display: flex; flex-direction: column; gap: 16px">
           <sc-for list="{{sem2Groups}}" as="grp" hint-placeholder-count="4">
             <div style="display: flex; flex-direction: column; gap: 8px">
@@ -395,7 +395,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 </sc-if>
 <sc-if value="{{inPuzzle}}" hint-placeholder-val="{{ false }}">
     <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-      <button type="button" class="ctl" onClick="{{back}}" style="padding: 10px 18px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">← Back to flashcards &amp; puzzles</button>
+      <button type="button" class="ctl" onClick="{{back}}" style="padding: 10px 18px; border-radius: 8px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">← Back to the Study Zone</button>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
       <sc-if value="{{pzIsCross}}" hint-placeholder-val="{{ true }}"><a href="{{pzOnline}}" style="padding: 10px 20px; border-radius: 8px; border: 1.5px solid #8A6D1F; background: #E2C46A; color: #0B233C; font-size: 16px; font-weight: 700; text-decoration: none">✏️ Fill it in online</a></sc-if>
       <button type="button" onClick="{{printPz}}" style="padding: 10px 22px; border-radius: 8px; border: none; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">🖨 Print</button>
