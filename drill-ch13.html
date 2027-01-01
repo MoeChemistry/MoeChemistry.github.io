@@ -101,7 +101,7 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
 .nuc{display:inline-flex;align-items:center;gap:2px;font-family:'Zilla Slab',Georgia,serif;font-weight:700;color:#0B233C}
 .nzm{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:24px;line-height:1.1}.nsym{font-size:64px;line-height:1}.nch{align-self:flex-start;font-size:30px}
 .pne{display:flex;flex-wrap:wrap;gap:14px}.pne label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:700;color:#4A5868}
-.pne .cb{width:96px}.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mrow .din{width:220px}.unit{font-size:22px;font-weight:700;color:#0B233C}
+.pne .cb{width:96px}.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mrow .din{width:220px}.x10{display:inline-flex;align-items:flex-start;gap:4px;font-size:22px;font-weight:700;color:#0B233C}.dexp{box-sizing:border-box;width:64px;margin-top:-14px;padding:6px 8px;border-radius:8px;border:2px solid #B7C4D3;font-size:17px;font-weight:600;font-family:inherit;text-align:center;color:#0B233C;background:#ffffff}html.dark .x10{color:#E2C46A!important}html.dark .xhelp,html.dark .xhelp strong{color:#D3DCE6!important}html.dark .dexp{background:#E9EEF3!important;color:#0B233C!important}.unit{font-size:22px;font-weight:700;color:#0B233C}
 html.dark .nuc,html.dark .unit{color:#E2C46A!important}
 @media (max-width:560px){.prompt{font-size:30px}.prompt.long{font-size:22px}.prompt.word{font-size:18px}.nsym{font-size:52px}.eq{font-size:22px}.cb{width:46px;font-size:20px}}
 </style>
@@ -343,7 +343,7 @@ function qPressure(r) {
     let a = pick(r, ['atm', 'mm Hg', 'torr', 'kPa', 'psi']), b = pick(r, ['atm', 'mm Hg', 'kPa', 'psi', 'torr']);
     if (a === b || (a === 'torr' && b === 'mm Hg') || (a === 'mm Hg' && b === 'torr')) b = a === 'atm' ? 'kPa' : 'atm';
     const p = press(r, a, 0.4, 4);
-    return Q('Convert ' + p.text + ' to ' + b + '.', 'Pressure conversion', p.atm * PER_ATM[b], b, p.sf);
+    return Q('Convert ' + p.text + ' to ' + b + '.', 'Gas pressure', p.atm * PER_ATM[b], b, p.sf);
   }
   const kind = pick(r, ['higher-air', 'higher-gas', 'closed']);
   const hcm = r() < 0.6;
@@ -362,7 +362,7 @@ function qPressure(r) {
     prompt = 'An open-end manometer is attached to a flask of gas. The mercury level is ' + hText + ' higher on the ' + (kind === 'higher-air' ? 'side open to the air' : 'side attached to the gas') +
       '. The atmospheric pressure is ' + pt + ' mm Hg. What is the pressure of the gas in ' + want + '?';
   }
-  return Q(prompt, 'Manometer', mmHg / 760 * PER_ATM[want], want, sf);
+  return Q(prompt, 'Gas pressure', mmHg / 760 * PER_ATM[want], want, sf);
 }
 
 // ---------- 13.2 Boyle's, Charles's, Gay-Lussac's and the combined gas law ----------
@@ -372,35 +372,35 @@ function qLaws(r) {
   if (law === 'boyle') {
     const p1 = press(r, pu, 0.5, 3), [v1t, v1] = meas(r, vu === 'L' ? 0.5 : 10, vu === 'L' ? 20 : 500, sfPick(r));
     let p2 = press(r, pu, 0.5, 3); while (Math.abs(p2.atm / p1.atm - 1) < 0.1) p2 = press(r, pu, 0.5, 3);
-    if (r() < 0.5) return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + p1.text + '. What is its volume at ' + p2.text + '? (The temperature and amount of gas stay the same.)', "Boyle's law", v1 * p1.v / p2.v, vu, Math.min(p1.sf, p2.sf, countSF(v1t)));
+    if (r() < 0.5) return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + p1.text + '. What is its volume at ' + p2.text + '? (The temperature and amount of gas stay the same.)', 'Gas laws', v1 * p1.v / p2.v, vu, Math.min(p1.sf, p2.sf, countSF(v1t)));
     const v2 = meas(r, v1 * 0.4, v1 * 2.5, sfPick(r));
-    return Q('The pressure of a gas is ' + p1.text + ' when its volume is ' + v1t + ' ' + vu + '. What is the pressure when the volume changes to ' + v2[0] + ' ' + vu + '? (The temperature and amount of gas stay the same.)', "Boyle's law", p1.v * v1 / v2[1], pu, Math.min(p1.sf, countSF(v1t), countSF(v2[0])));
+    return Q('The pressure of a gas is ' + p1.text + ' when its volume is ' + v1t + ' ' + vu + '. What is the pressure when the volume changes to ' + v2[0] + ' ' + vu + '? (The temperature and amount of gas stay the same.)', 'Gas laws', p1.v * v1 / v2[1], pu, Math.min(p1.sf, countSF(v1t), countSF(v2[0])));
   }
   if (law === 'charles') {
     const t1 = T(r, -20, 120), [v1t, v1] = meas(r, vu === 'L' ? 0.5 : 10, vu === 'L' ? 20 : 500, sfPick(r));
     if (r() < 0.6) {
       let t2 = T(r, -20, 150); while (Math.abs(t2.K - t1.K) < 15) t2 = T(r, -20, 150);
-      return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + t1.text + '. What is its volume at ' + t2.text + '? (The pressure and amount of gas stay the same.)', "Charles's law", v1 * t2.K / t1.K, vu, Math.min(countSF(v1t), t1.sf, t2.sf));
+      return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + t1.text + '. What is its volume at ' + t2.text + '? (The pressure and amount of gas stay the same.)', 'Gas laws', v1 * t2.K / t1.K, vu, Math.min(countSF(v1t), t1.sf, t2.sf));
     }
     const v2 = meas(r, v1 * 0.7, v1 * 1.6, sfPick(r));
-    return Q('A gas at ' + t1.text + ' has a volume of ' + v1t + ' ' + vu + '. At what temperature (in °C) will its volume be ' + v2[0] + ' ' + vu + '? (The pressure and amount of gas stay the same.)', "Charles's law", t1.K * v2[1] / v1 - 273, '°C', 0);
+    return Q('A gas at ' + t1.text + ' has a volume of ' + v1t + ' ' + vu + '. At what temperature (in °C) will its volume be ' + v2[0] + ' ' + vu + '? (The pressure and amount of gas stay the same.)', 'Gas laws', t1.K * v2[1] / v1 - 273, '°C', 0);
   }
   if (law === 'gay') {
     const t1 = T(r, -10, 100), p1 = press(r, pu, 0.6, 4);
     if (r() < 0.6) {
       let t2 = T(r, -10, 250); while (Math.abs(t2.K - t1.K) < 15) t2 = T(r, -10, 250);
-      return Q('A gas in a sealed rigid container is at ' + p1.text + ' and ' + t1.text + '. What is its pressure at ' + t2.text + '?', "Gay-Lussac's law", p1.v * t2.K / t1.K, pu, Math.min(p1.sf, t1.sf, t2.sf));
+      return Q('A gas in a sealed rigid container is at ' + p1.text + ' and ' + t1.text + '. What is its pressure at ' + t2.text + '?', 'Gas laws', p1.v * t2.K / t1.K, pu, Math.min(p1.sf, t1.sf, t2.sf));
     }
     const p2 = press(r, pu, p1.atm * 0.75, p1.atm * 1.5);
-    return Q('A gas in a sealed rigid container is at ' + p1.text + ' and ' + t1.text + '. What will the temperature of the gas be (in °C) at ' + p2.text + '?', "Gay-Lussac's law", t1.K * p2.v / p1.v - 273, '°C', 0);
+    return Q('A gas in a sealed rigid container is at ' + p1.text + ' and ' + t1.text + '. What will the temperature of the gas be (in °C) at ' + p2.text + '?', 'Gas laws', t1.K * p2.v / p1.v - 273, '°C', 0);
   }
   const t1 = T(r, -10, 80), p1 = press(r, pu, 0.6, 3), [v1t, v1] = meas(r, vu === 'L' ? 0.5 : 10, vu === 'L' ? 20 : 500, sfPick(r));
   if (law === 'stp') {
     const v2 = v1 * (p1.atm / 1) * (273 / t1.K);
-    return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + p1.text + ' and ' + t1.text + '. What is its volume at STP?', 'Correct to STP (combined gas law)', v2, vu, Math.min(countSF(v1t), p1.sf, t1.sf));
+    return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + p1.text + ' and ' + t1.text + '. What is its volume at STP?', 'Gas laws', v2, vu, Math.min(countSF(v1t), p1.sf, t1.sf));
   }
   const t2 = T(r, -10, 120), p2 = press(r, pu, 0.6, 3);
-  return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + p1.text + ' and ' + t1.text + '. What is its volume at ' + p2.text + ' and ' + t2.text + '?', 'Combined gas law', v1 * (p1.v / p2.v) * (t2.K / t1.K), vu, Math.min(countSF(v1t), p1.sf, t1.sf, p2.sf, t2.sf));
+  return Q('A gas has a volume of ' + v1t + ' ' + vu + ' at ' + p1.text + ' and ' + t1.text + '. What is its volume at ' + p2.text + ' and ' + t2.text + '?', 'Gas laws', v1 * (p1.v / p2.v) * (t2.K / t1.K), vu, Math.min(countSF(v1t), p1.sf, t1.sf, p2.sf, t2.sf));
 }
 
 // ---------- 13.3 the ideal gas law ----------
@@ -414,9 +414,9 @@ function qIdeal(r) {
   if (kind === 'P') { const want = pick(r, ['atm', 'atm', 'mm Hg', 'kPa']); return Q('A ' + vt + ' L container holds ' + mt + ' g of ' + g.name + ' at ' + t.text + '. What is the pressure inside the container in ' + want + '?', 'Ideal gas law', n * R * t.K / v * PER_ATM[want], want, Math.min(countSF(vt), countSF(mt), t.sf)); }
   if (kind === 'T') { const TK = p.atm * v / (n * R); if (TK < 150 || TK > 900) return qIdeal(r); return Q('A ' + vt + ' L container holds ' + mt + ' g of ' + g.name + ' at ' + p.text + '. What is the temperature of the gas in °C?', 'Ideal gas law', TK - 273, '°C', 0); }
   if (kind === 'mass') return Q('How many grams of ' + g.name + ' are in a ' + vt + ' L container at ' + t.text + ' and ' + p.text + '?', 'Ideal gas law', p.atm * v / (R * t.K) * g.M, 'g', Math.min(p.sf, countSF(vt), t.sf));
-  if (kind === 'MM') { const [mt2, m2] = meas(r, 0.5, 20, sfPick(r)); const nn = p.atm * v / (R * t.K); return Q('A ' + vt + ' L flask contains ' + mt2 + ' g of an unknown gas at ' + t.text + ' and ' + p.text + '. What is the molar mass of the gas?', 'Molar mass of a gas', m2 / nn, 'g/mol', Math.min(countSF(mt2), countSF(vt), t.sf, p.sf)); }
-  if (kind === 'd') return Q('What is the density of ' + g.name + ' at ' + t.text + ' and ' + p.text + '?', 'Density of a gas', p.atm * g.M / (R * t.K), 'g/L', Math.min(p.sf, t.sf));
-  return Q('What is the density of ' + g.name + ' at STP?', 'Density of a gas', g.M / (R * 273), 'g/L', 3);
+  if (kind === 'MM') { const [mt2, m2] = meas(r, 0.5, 20, sfPick(r)); const nn = p.atm * v / (R * t.K); return Q('A ' + vt + ' L flask contains ' + mt2 + ' g of an unknown gas at ' + t.text + ' and ' + p.text + '. What is the molar mass of the gas?', 'Ideal gas law', m2 / nn, 'g/mol', Math.min(countSF(mt2), countSF(vt), t.sf, p.sf)); }
+  if (kind === 'd') return Q('What is the density of ' + g.name + ' at ' + t.text + ' and ' + p.text + '?', 'Ideal gas law', p.atm * g.M / (R * t.K), 'g/L', Math.min(p.sf, t.sf));
+  return Q('What is the density of ' + g.name + ' at STP?', 'Ideal gas law', g.M / (R * 273), 'g/L', 3);
 }
 
 // ---------- 13.4 Dalton's law ----------
@@ -448,7 +448,7 @@ function qDalton(r) {
   const tc = pick(r, Object.keys(VP)), vp = VP[tc], g = pick(r, GASES.filter(x => ['O2', 'H2', 'N2', 'CO', 'Ar', 'He', 'CO2'].indexOf(x.f) >= 0));
   const u = pick(r, ['torr', 'mm Hg']), [pt, pv] = meas(r, 700, 1900, 4);
   const res = pv - Number(vp), dp = Math.min(decimals(pt), 1);
-  return Q(g.name.charAt(0).toUpperCase() + g.name.slice(1) + ' is collected over water at ' + tc + '.0°C. The total pressure in the container is ' + pt + ' ' + u + '. The vapor pressure of water at ' + tc + '.0°C is ' + vp + ' ' + u + '. What is the partial pressure of the ' + g.name + ' in ' + u + '?', "Dalton's law (gas over water)", res, u, countSF(res.toFixed(dp)));
+  return Q(g.name.charAt(0).toUpperCase() + g.name.slice(1) + ' is collected over water at ' + tc + '.0°C. The total pressure in the container is ' + pt + ' ' + u + '. The vapor pressure of water at ' + tc + '.0°C is ' + vp + ' ' + u + '. What is the partial pressure of the ' + g.name + ' in ' + u + '?', "Dalton's law", res, u, countSF(res.toFixed(dp)));
 }
 
 // ---------- 13.5 gas stoichiometry ----------
@@ -545,7 +545,7 @@ class Component extends DCLogic {
       document.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Enter' || !ev.target || !ev.target.classList) return;
         if (MODE === 'choice') { const c = window.__drill; if (c && c.state.res && !/INPUT|TEXTAREA/.test(ev.target.tagName || '')) { ev.preventDefault(); c.next(); } return; }
-        if (!ev.target.classList.contains('din') && !ev.target.classList.contains('cb')) return;
+        if (!ev.target.classList.contains('din') && !ev.target.classList.contains('cb') && !ev.target.classList.contains('dexp')) return;
         ev.preventDefault(); const c = window.__drill; if (!c) return;
         if (c.state.res) c.next(); else c.check();
       });
@@ -559,10 +559,12 @@ class Component extends DCLogic {
     this.recent.push(q.key); if (this.recent.length > 15) this.recent.shift();
     return q;
   }
-  clearInputs() { setTimeout(() => { const els = document.querySelectorAll('.din, .cb'); els.forEach(e => { e.value = ''; }); if (els[0]) els[0].focus(); }, 30); }
+  clearInputs() { setTimeout(() => { const els = document.querySelectorAll('.din, .cb, .dexp'); els.forEach(e => { e.value = ''; }); if (els[0]) els[0].focus(); }, 30); }
   value() {
     if (MODE === 'bal' || MODE === 'pne') { const a = []; document.querySelectorAll('.cb').forEach(e => { a[+e.getAttribute('data-i')] = e.value; }); return a; }
-    const el = document.querySelector('.din'); return el ? el.value : '';
+    const el = document.querySelector('.din'), ex = document.querySelector('.dexp');
+    const main = el ? el.value : '', p = ex ? String(ex.value || '').trim().replace(/[−–]/g, '-') : '';
+    return p && String(main).trim() ? String(main).trim() + 'x10^' + p : main;
   }
   check(v) {
     const st = this.state; if (!st.q || st.res) return;

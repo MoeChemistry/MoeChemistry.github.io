@@ -101,7 +101,7 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
 .nuc{display:inline-flex;align-items:center;gap:2px;font-family:'Zilla Slab',Georgia,serif;font-weight:700;color:#0B233C}
 .nzm{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:24px;line-height:1.1}.nsym{font-size:64px;line-height:1}.nch{align-self:flex-start;font-size:30px}
 .pne{display:flex;flex-wrap:wrap;gap:14px}.pne label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:700;color:#4A5868}
-.pne .cb{width:96px}.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mrow .din{width:220px}.unit{font-size:22px;font-weight:700;color:#0B233C}
+.pne .cb{width:96px}.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mrow .din{width:220px}.x10{display:inline-flex;align-items:flex-start;gap:4px;font-size:22px;font-weight:700;color:#0B233C}.dexp{box-sizing:border-box;width:64px;margin-top:-14px;padding:6px 8px;border-radius:8px;border:2px solid #B7C4D3;font-size:17px;font-weight:600;font-family:inherit;text-align:center;color:#0B233C;background:#ffffff}html.dark .x10{color:#E2C46A!important}html.dark .xhelp,html.dark .xhelp strong{color:#D3DCE6!important}html.dark .dexp{background:#E9EEF3!important;color:#0B233C!important}.unit{font-size:22px;font-weight:700;color:#0B233C}
 html.dark .nuc,html.dark .unit{color:#E2C46A!important}
 @media (max-width:560px){.prompt{font-size:30px}.prompt.long{font-size:22px}.prompt.word{font-size:18px}.nsym{font-size:52px}.eq{font-size:22px}.cb{width:46px;font-size:20px}}
 </style>
@@ -351,7 +351,7 @@ class Component extends DCLogic {
       document.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Enter' || !ev.target || !ev.target.classList) return;
         if (MODE === 'choice') { const c = window.__drill; if (c && c.state.res && !/INPUT|TEXTAREA/.test(ev.target.tagName || '')) { ev.preventDefault(); c.next(); } return; }
-        if (!ev.target.classList.contains('din') && !ev.target.classList.contains('cb')) return;
+        if (!ev.target.classList.contains('din') && !ev.target.classList.contains('cb') && !ev.target.classList.contains('dexp')) return;
         ev.preventDefault(); const c = window.__drill; if (!c) return;
         if (c.state.res) c.next(); else c.check();
       });
@@ -365,10 +365,12 @@ class Component extends DCLogic {
     this.recent.push(q.key); if (this.recent.length > 15) this.recent.shift();
     return q;
   }
-  clearInputs() { setTimeout(() => { const els = document.querySelectorAll('.din, .cb'); els.forEach(e => { e.value = ''; }); if (els[0]) els[0].focus(); }, 30); }
+  clearInputs() { setTimeout(() => { const els = document.querySelectorAll('.din, .cb, .dexp'); els.forEach(e => { e.value = ''; }); if (els[0]) els[0].focus(); }, 30); }
   value() {
     if (MODE === 'bal' || MODE === 'pne') { const a = []; document.querySelectorAll('.cb').forEach(e => { a[+e.getAttribute('data-i')] = e.value; }); return a; }
-    const el = document.querySelector('.din'); return el ? el.value : '';
+    const el = document.querySelector('.din'), ex = document.querySelector('.dexp');
+    const main = el ? el.value : '', p = ex ? String(ex.value || '').trim().replace(/[−–]/g, '-') : '';
+    return p && String(main).trim() ? String(main).trim() + 'x10^' + p : main;
   }
   check(v) {
     const st = this.state; if (!st.q || st.res) return;

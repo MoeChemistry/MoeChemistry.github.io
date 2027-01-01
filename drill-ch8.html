@@ -143,14 +143,20 @@ html.dark .nuc,html.dark .unit{color:#E2C46A!important}
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
 
-<div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320">Write the formula from the name, then work the problem on paper with the Mole V. Type just the number; the unit is already there. <strong>Use the correct number of sig figs.</strong> Use 1 for hydrogen and 6.02 × 10²³ particles/mol. Every 20 problems you get a code to submit to your teacher. <strong>Only submit a code if your teacher assigned this drill.</strong></div>
-
+<div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320">Pick your class first: Honors problems use the Honors polyatomic ions, the Latin names and hydrates. Write the formula from the name, then work the problem on paper with the Mole V. Type just the number; the unit is already there. <strong>Use the correct number of sig figs.</strong> Use 1 for hydrogen and 6.02 × 10²³ particles/mol. Every 20 problems you get a code to submit to your teacher. <strong>Only submit a code if your teacher assigned this drill.</strong></div>
+<div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+  <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">Pick your class</span>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+    <sc-for list="{{levels}}" as="l" hint-placeholder-count="2"><button type="button" class="{{l.cls}}" onClick="{{l.pick}}">{{l.label}}</button></sc-for>
+  </div>
+  
+</div>
 <sc-if value="{{hasLevel}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
   <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">What do you want to practice?</span>
   <div style="display: flex; flex-wrap: wrap; gap: 10px">
     <sc-for list="{{topicList}}" as="t" hint-placeholder-count="6"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}"><strong>{{t.label}}</strong><span>{{t.desc}}</span></button></sc-for>
   </div>
-  <span style="font-size: 15px; line-height: 1.5; color: #4A5868">Changing the topic starts the counter over.</span>
+  <span style="font-size: 15px; line-height: 1.5; color: #4A5868">Changing the class or topic starts the counter over.</span>
 </div></sc-if>
 <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="xwin" role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 12px; background: #F3EEFF; border: 2px solid #6B46C1; color: #2A1A4F">
   <span style="font-size: 20px; font-weight: 700; color: #4C2A9E">🎉 {{codeTotal}} questions done! You got {{codeRight}} out of {{codeTotal}}.</span>
@@ -477,6 +483,7 @@ const sfPick8 = (r) => pick8(r, [2, 3, 3, 3, 4]);
 
 // ---------- substances ----------
 function atomsIn(f) { // counts of each element, parentheses allowed
+  const hyd = f.split('·'); if (hyd.length > 1) { const base = atomsIn(hyd[0]); hyd.slice(1).forEach(h => { const m = h.match(/^(\d*)(.*)$/); const k = m[1] ? +m[1] : 1; const w = atomsIn(m[2]); for (const e in w) base[e] = (base[e] || 0) + w[e] * k; }); return base; }
   const out = {};
   const add = (e, k) => { out[e] = (out[e] || 0) + k; };
   let s = f;
@@ -489,18 +496,18 @@ const ELEMENTS8 = [['sodium', 'Na'], ['potassium', 'K'], ['iron', 'Fe'], ['coppe
   ['calcium', 'Ca'], ['lead', 'Pb'], ['tin', 'Sn'], ['carbon', 'C'], ['lithium', 'Li'], ['nickel', 'Ni'], ['platinum', 'Pt'], ['mercury', 'Hg'], ['uranium', 'U']];
 const MOLEC8 = [['oxygen gas', 'O2'], ['nitrogen gas', 'N2'], ['chlorine gas', 'Cl2'], ['hydrogen gas', 'H2'], ['bromine', 'Br2'], ['iodine', 'I2'], ['water', 'H2O'], ['ammonia', 'NH3'],
   ['methane', 'CH4'], ['ethane', 'C2H6'], ['propane', 'C3H8'], ['butane', 'C4H10'], ['pentane', 'C5H12'], ['hexane', 'C6H14'], ['heptane', 'C7H16'], ['octane', 'C8H18'], ['nonane', 'C9H20'], ['decane', 'C10H22']];
-function substance(r) {
+function substance(r, hon) {
   const x = r();
   if (x < 0.14) { const e = pick8(r, ELEMENTS8); return { name: e[0], f: e[1], word: 'atoms' }; }
   if (x < 0.26) { const m = pick8(r, MOLEC8); return { name: m[0], f: m[1], word: 'molecules' }; }
   let c;
   const y = r();
-  do { if (y < 0.4) c = makeBinary(r, false); else if (y < 0.8) c = makePolyCompound(r, false); else c = makeAcid(r, false); } while (/tellur|selen/.test(c.name));
+  do { if (y < 0.4) c = makeBinary(r, !!hon); else if (y < 0.8) c = makePolyCompound(r, !!hon); else c = makeAcid(r, !!hon); } while (/tellur|selen/.test(c.name));
   const word = c.type === 'III' || c.type === 'acid' ? 'molecules' : 'formula units';
   return { name: c.name, f: c.f, word };
 }
 function goodSubstance(r, needO) {
-  for (let k = 0; k < 60; k++) { const s = substance(r); const m = molarMass(s.f); if (isFinite(m) && m > 1.5 && (!needO || Object.keys(atomsIn(s.f)).length > 1)) { s.M = m; return s; } }
+  for (let k = 0; k < 60; k++) { const s = substance(r, HON8); const m = molarMass(s.f); if (isFinite(m) && m > 1.5 && (!needO || Object.keys(atomsIn(s.f)).length > 1)) { s.M = m; return s; } }
   return { name: 'water', f: 'H2O', word: 'molecules', M: molarMass('H2O') };
 }
 
@@ -510,18 +517,18 @@ const wordOr = (r, s) => (r() < 0.3 ? 'particles' : s.word);
 function qMolar(r) { const s = goodSubstance(r); return Q8('Find the molar mass of ' + s.name + '.', 'Molar mass', s.M, 'g/mol', 0, { mm: true }); }
 function qGM(r) {
   const s = goodSubstance(r);
-  if (r() < 0.5) { const [t, v, n] = measured(r, 0.05, 12, sfPick8(r)); return Q8('What is the mass of ' + t + ' mol of ' + s.name + '?', 'Moles → grams', v * s.M, 'g', n); }
-  const [t, v, n] = measured(r, 1, 600, sfPick8(r)); return Q8('How many moles are in ' + t + ' g of ' + s.name + '?', 'Grams → moles', v / s.M, 'mol', n);
+  if (r() < 0.5) { const [t, v, n] = measured(r, 0.05, 12, sfPick8(r)); return Q8('What is the mass of ' + t + ' mol of ' + s.name + '?', 'Mole conversion', v * s.M, 'g', n); }
+  const [t, v, n] = measured(r, 1, 600, sfPick8(r)); return Q8('How many moles are in ' + t + ' g of ' + s.name + '?', 'Mole conversion', v / s.M, 'mol', n);
 }
 function qPM(r) {
   const s = goodSubstance(r), w = wordOr(r, s);
-  if (r() < 0.5) { const [t, v, n] = measured(r, 0.05, 15, sfPick8(r)); return Q8('How many ' + w + ' are in ' + t + ' mol of ' + s.name + '?', 'Moles → particles', v * AVO, w, n); }
-  const [t, v, n] = measured(r, 21, 25, sfPick8(r), true); return Q8('How many moles are in ' + t + ' ' + w + ' of ' + s.name + '?', 'Particles → moles', v / AVO, 'mol', n);
+  if (r() < 0.5) { const [t, v, n] = measured(r, 0.05, 15, sfPick8(r)); return Q8('How many ' + w + ' are in ' + t + ' mol of ' + s.name + '?', 'Mole conversion', v * AVO, w, n); }
+  const [t, v, n] = measured(r, 21, 25, sfPick8(r), true); return Q8('How many moles are in ' + t + ' ' + w + ' of ' + s.name + '?', 'Mole conversion', v / AVO, 'mol', n);
 }
 function qGP(r) {
   const s = goodSubstance(r), w = wordOr(r, s);
-  if (r() < 0.5) { const [t, v, n] = measured(r, 1, 600, sfPick8(r)); return Q8('How many ' + w + ' are in ' + t + ' g of ' + s.name + '?', 'Grams → particles', v / s.M * AVO, w, n); }
-  const [t, v, n] = measured(r, 21, 25, sfPick8(r), true); return Q8('What is the mass of ' + t + ' ' + w + ' of ' + s.name + '?', 'Particles → grams', v / AVO * s.M, 'g', n);
+  if (r() < 0.5) { const [t, v, n] = measured(r, 1, 600, sfPick8(r)); return Q8('How many ' + w + ' are in ' + t + ' g of ' + s.name + '?', 'Mole conversion', v / s.M * AVO, w, n); }
+  const [t, v, n] = measured(r, 21, 25, sfPick8(r), true); return Q8('What is the mass of ' + t + ' ' + w + ' of ' + s.name + '?', 'Mole conversion', v / AVO * s.M, 'g', n);
 }
 const EL_NAMES = { O: 'oxygen', N: 'nitrogen', S: 'sulfur', Cl: 'chlorine', C: 'carbon', H: 'hydrogen', P: 'phosphorus', Br: 'bromine', F: 'fluorine', I: 'iodine' };
 function qEl(r) {
@@ -533,7 +540,9 @@ function qEl(r) {
   const [t, v, n] = measured(r, 5, 400, sfPick8(r)); return Q8('How many grams of ' + EL_NAMES[e] + ' are in ' + t + ' g of ' + s.name + '?', 'Mass of an element in a compound', v / s.M * per, 'g', n);
 }
 const MAKERS8 = { MM: qMolar, GM: qGM, PM: qPM, GP: qGP, EL: qEl };
-function makeMole(r, topic) {
+let HON8 = false;
+function makeMole(r, topic, hon) {
+  HON8 = !!hon;
   const k = topic === 'MIX' ? pick8(r, ['MM', 'GM', 'GM', 'PM', 'PM', 'GP', 'GP', 'EL']) : topic;
   let q, tries = 0;
   do { q = MAKERS8[k](r); tries++; } while ((!isFinite(q.val) || q.val <= 0) && tries < 40);
@@ -560,10 +569,10 @@ function gradeMole(q, v) {
   return { ok: true };
 }
 
-function makeQ(r, hon, topic) { const q = makeMole(r, topic); q.ph = 'number'; return q; }
+function makeQ(r, hon, topic) { const q = makeMole(r, topic, hon); q.ph = 'number'; return q; }
 function drillGrade(q, v) { return gradeMole(q, v); }
 
-const KEY = 'mch-drill8', CHAP = '8', TOPIC = 'MOLE', LEVELS = false, MODE = 'meas', TOPICS = [["MM", "Molar mass", "Find the molar mass from the name", ""], ["GM", "Grams \u2194 moles", "Both directions", ""], ["PM", "Moles \u2194 particles", "Both directions", ""], ["GP", "Grams \u2194 particles", "Both directions (two steps)", ""], ["EL", "Element in a compound", "Grams of one element in a compound", ""], ["MIX", "Mix", "All of the above", ""]];
+const KEY = 'mch-drill8', CHAP = '8', TOPIC = 'MOLE', LEVELS = true, MODE = 'meas', TOPICS = [["MM", "Molar mass", "Find the molar mass from the name", "Find the molar mass from the name (hydrates too)"], ["GM", "Grams \u2194 moles", "Both directions", "Both directions"], ["PM", "Moles \u2194 particles", "Both directions", "Both directions"], ["GP", "Grams \u2194 particles", "Both directions (two steps)", "Both directions (two steps)"], ["EL", "Element in a compound", "Grams of one element in a compound", "Grams of one element in a compound"], ["MIX", "Mix", "All of the above", "All of the above"]];
 const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kUCzKuD7l0efJ6poJywNJawRVxBHGWVKq3Oxe6iKTNRUNUo4QjlGRUNZRTUwOVhON1hTVFZFNFJNVy4u';
 const track = (path, title) => { try { const g = window.goatcounter; if (g && g.count) g.count({ path, title, event: true }); } catch (e) {} };
 const chk = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 46656).toString(36).toUpperCase().padStart(3, '0'); };
