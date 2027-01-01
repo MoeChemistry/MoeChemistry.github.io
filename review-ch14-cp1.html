@@ -127,6 +127,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
         <a href="lab-skills.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Labs</a>
         <a href="molar-mass.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Molar Mass</a>
+        <a href="my-progress.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">My Progress</a>
         <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
       </nav>
     </div>
@@ -1869,11 +1870,23 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":16000}}'>
-// mch-timer: quiet "Time on this page" line at the bottom; counts only while the page is showing.
+// mch-timer: quiet "Time on this page" line at the bottom, and the record My Progress reads.
+// Time counts only while the page is showing and the student has tapped, typed or scrolled in the last 5 minutes.
 (function () {
   if (window.__mchTimer) return; window.__mchTimer = true;
-  const KEYT = 'mch-time:' + document.title;
-  let secs = 0; try { secs = +window.localStorage.getItem(KEYT) || 0; } catch (e) {}
+  const STEM = 'ReviewSolidsCP1Practice', IDLE = 5 * 60 * 1000;
+  const KEYT = 'mch-time:' + document.title, KEYP = 'mch-p:' + STEM;
+  const get = (k, d) => { try { const v = window.localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const put = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
+  let secs = +get(KEYT, 0) || 0;
+  let rec = {}; try { rec = JSON.parse(get(KEYP, '{}')) || {}; } catch (e) { rec = {}; }
+  if (!(rec.t >= 0)) rec.t = secs;   // pages opened before My Progress existed keep the time they already had
+  window.__mchRec = rec;
+  const saveRec = () => put(KEYP, JSON.stringify(rec));
+  window.__mchSaveRec = saveRec;
+  let lastAct = Date.now();
+  ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lastAct = Date.now(); });
   const mins = () => Math.floor(secs / 60);
   window.__mchMinutes = mins;
   const label = () => { const m = mins(); if (m < 1) return 'less than 1 min'; if (m < 60) return m + ' min'; return Math.floor(m / 60) + ' hr ' + (m % 60) + ' min'; };
@@ -1888,17 +1901,35 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     const t = 'Time on this page: ' + label();
     if (el.textContent !== t) el.textContent = t;
   };
-  const store = () => { try { window.localStorage.setItem(KEYT, String(secs)); } catch (e) {} };
-  setInterval(() => { if (document.visibilityState === 'visible') { secs += 5; store(); } paint(); }, 5000);
-  setTimeout(paint, 300);
-  // Start over, or picking a different class or topic on a drill, starts the time over too
+  const readScore = () => {   // "Correct 45 / 50" or "Score 12 / 36" in the pill at the bottom
+    const s = document.querySelector('.score strong'); if (!s) return;
+    const m = /(\d+)\s*\/\s*(\d+)/.exec(s.textContent || ''); if (!m) return;
+    rec.r = +m[1]; rec.n = +m[2];
+  };
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const addDay = (n) => {
+    let days = {}; try { days = JSON.parse(get('mch-days', '{}')) || {}; } catch (e) { days = {}; }
+    const k = day(); days[k] = (days[k] || 0) + n;
+    const keys = Object.keys(days).sort(); while (keys.length > 400) delete days[keys.shift()];
+    put('mch-days', JSON.stringify(days));
+  };
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && Date.now() - lastAct < IDLE) {
+      secs += 5; put(KEYT, String(secs));
+      rec.t = (rec.t || 0) + 5; rec.last = Date.now(); readScore(); saveRec(); addDay(5);
+    }
+    paint();
+  }, 5000);
+  setTimeout(() => { paint(); readScore(); }, 300);
+  // Start over, or picking a different class or topic on a drill, starts the time on this page over (My Progress keeps the total)
   document.addEventListener('click', (ev) => {
     const b = ev.target && ev.target.closest ? ev.target.closest('button, a') : null; if (!b) return;
     const fresh = /^\s*Start over/i.test(b.textContent || '') ||
       ((b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
-    if (fresh) setTimeout(() => { secs = 0; store(); paint(); }, 0);
+    if (fresh) setTimeout(() => { secs = 0; put(KEYT, '0'); paint(); }, 0);
   }, true);
 })();
+// mch-timer-end
 
 const QS = {
  "q1": {

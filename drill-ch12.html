@@ -122,6 +122,7 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
         <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
         <a href="lab-skills.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Labs</a>
         <a href="molar-mass.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Molar Mass</a>
+        <a href="my-progress.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">My Progress</a>
         <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
       </nav>
     </div>
@@ -197,11 +198,23 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
-// mch-timer: quiet "Time on this page" line at the bottom; counts only while the page is showing.
+// mch-timer: quiet "Time on this page" line at the bottom, and the record My Progress reads.
+// Time counts only while the page is showing and the student has tapped, typed or scrolled in the last 5 minutes.
 (function () {
   if (window.__mchTimer) return; window.__mchTimer = true;
-  const KEYT = 'mch-time:' + document.title;
-  let secs = 0; try { secs = +window.localStorage.getItem(KEYT) || 0; } catch (e) {}
+  const STEM = 'DrillCh12', IDLE = 5 * 60 * 1000;
+  const KEYT = 'mch-time:' + document.title, KEYP = 'mch-p:' + STEM;
+  const get = (k, d) => { try { const v = window.localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const put = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
+  let secs = +get(KEYT, 0) || 0;
+  let rec = {}; try { rec = JSON.parse(get(KEYP, '{}')) || {}; } catch (e) { rec = {}; }
+  if (!(rec.t >= 0)) rec.t = secs;   // pages opened before My Progress existed keep the time they already had
+  window.__mchRec = rec;
+  const saveRec = () => put(KEYP, JSON.stringify(rec));
+  window.__mchSaveRec = saveRec;
+  let lastAct = Date.now();
+  ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lastAct = Date.now(); });
   const mins = () => Math.floor(secs / 60);
   window.__mchMinutes = mins;
   const label = () => { const m = mins(); if (m < 1) return 'less than 1 min'; if (m < 60) return m + ' min'; return Math.floor(m / 60) + ' hr ' + (m % 60) + ' min'; };
@@ -216,18 +229,124 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
     const t = 'Time on this page: ' + label();
     if (el.textContent !== t) el.textContent = t;
   };
-  const store = () => { try { window.localStorage.setItem(KEYT, String(secs)); } catch (e) {} };
-  setInterval(() => { if (document.visibilityState === 'visible') { secs += 5; store(); } paint(); }, 5000);
-  setTimeout(paint, 300);
-  // Start over, or picking a different class or topic on a drill, starts the time over too
+  const readScore = () => {   // "Correct 45 / 50" or "Score 12 / 36" in the pill at the bottom
+    const s = document.querySelector('.score strong'); if (!s) return;
+    const m = /(\d+)\s*\/\s*(\d+)/.exec(s.textContent || ''); if (!m) return;
+    rec.r = +m[1]; rec.n = +m[2];
+  };
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const addDay = (n) => {
+    let days = {}; try { days = JSON.parse(get('mch-days', '{}')) || {}; } catch (e) { days = {}; }
+    const k = day(); days[k] = (days[k] || 0) + n;
+    const keys = Object.keys(days).sort(); while (keys.length > 400) delete days[keys.shift()];
+    put('mch-days', JSON.stringify(days));
+  };
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && Date.now() - lastAct < IDLE) {
+      secs += 5; put(KEYT, String(secs));
+      rec.t = (rec.t || 0) + 5; rec.last = Date.now(); readScore(); saveRec(); addDay(5);
+    }
+    paint();
+  }, 5000);
+  setTimeout(() => { paint(); readScore(); }, 300);
+  // Start over, or picking a different class or topic on a drill, starts the time on this page over (My Progress keeps the total)
   document.addEventListener('click', (ev) => {
     const b = ev.target && ev.target.closest ? ev.target.closest('button, a') : null; if (!b) return;
     const fresh = /^\s*Start over/i.test(b.textContent || '') ||
       ((b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
-    if (fresh) setTimeout(() => { secs = 0; store(); paint(); }, 0);
+    if (fresh) setTimeout(() => { secs = 0; put(KEYT, '0'); paint(); }, 0);
   }, true);
 })();
+// mch-streak: how many in a row the student has right. Private to this device. Grows a flame, cheers milestones and new bests.
+(function () {
+  if (window.__mchStreak) return; window.__mchStreak = true;
+  const rec = window.__mchRec || {}, save = window.__mchSaveRec || (() => {});
+  const css = document.createElement('style');
+  css.textContent = `
+#mch-streak{position:fixed;bottom:16px;right:16px;z-index:51;display:none;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:#0B233C;color:#fff;font-size:15px;line-height:1;box-shadow:0 4px 14px rgba(11,35,60,.25);font-family:Inter,system-ui,sans-serif;user-select:none;transition:background .3s,box-shadow .3s}
+#mch-streak .fl{display:inline-block;font-size:20px;transition:font-size .25s,filter .25s}
+#mch-streak .n{font-size:20px;font-weight:800;min-width:14px;text-align:center}
+#mch-streak .w{font-size:13px;color:#D3DCE6}
+#mch-streak .bs{font-size:12px;font-weight:700;color:#0B233C;background:#E2C46A;border-radius:999px;padding:4px 8px;margin-left:2px}
+#mch-streak.z .fl{filter:grayscale(1);opacity:.55}
+#mch-streak.t2 .fl{font-size:24px}
+#mch-streak.t3{background:linear-gradient(90deg,#7A2E0B,#0B233C 70%);box-shadow:0 0 0 2px #F08A24,0 4px 18px rgba(240,138,36,.55)}#mch-streak.t3 .fl{font-size:27px}
+#mch-streak.t4{background:linear-gradient(90deg,#B3261E,#7A2E0B 45%,#0B233C);box-shadow:0 0 0 2px #FF6B3D,0 0 22px rgba(255,107,61,.75);animation:mchGlow 1.2s ease-in-out infinite}#mch-streak.t4 .fl{font-size:30px}
+#mch-streak.t5{background:linear-gradient(90deg,#8A6A00,#B3261E 50%,#0B233C);box-shadow:0 0 0 2px #FFD54A,0 0 28px rgba(255,213,74,.85);animation:mchGlow .9s ease-in-out infinite}#mch-streak.t5 .fl{font-size:33px}
+#mch-streak.pop .n,#mch-streak.pop .fl{animation:mchPop .35s ease-out}
+#mch-streak.shake{animation:mchShake .45s ease-in-out;background:#5C1A14!important;box-shadow:0 0 0 2px #B3261E!important}
+#mch-streak-toast{position:fixed;left:50%;bottom:96px;z-index:52;transform:translateX(-50%);pointer-events:none;display:none;padding:14px 24px;border-radius:16px;background:#0B233C;color:#fff;font-size:24px;font-weight:800;font-family:Inter,system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(11,35,60,.35);white-space:nowrap}
+#mch-streak-toast.best{background:linear-gradient(90deg,#8A6A00,#E2A400);color:#fff}
+#mch-streak-toast.end{background:#5C1A14;font-size:19px}
+#mch-streak-toast.go{display:block;animation:mchToast 1.9s ease-out forwards}
+.mch-spark{position:fixed;z-index:53;pointer-events:none;font-size:20px;animation:mchSpark .9s ease-out forwards}
+@keyframes mchPop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes mchGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes mchShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+@keyframes mchToast{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}22%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-24px)}}
+@keyframes mchSpark{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+@media print{#mch-streak,#mch-streak-toast{display:none!important}}`;
+  document.head.appendChild(css);
+  const pill = document.createElement('div'); pill.id = 'mch-streak'; pill.setAttribute('aria-live', 'polite');
+  pill.innerHTML = '<span class="fl" aria-hidden="true">🔥</span><span class="n">0</span><span class="w">in a row</span><span class="bs">Best 0</span>';
+  const toast = document.createElement('div'); toast.id = 'mch-streak-toast'; toast.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(pill); document.body.appendChild(toast);
+  const $n = pill.querySelector('.n'), $w = pill.querySelector('.w'), $b = pill.querySelector('.bs');
+  let cur = +rec.c || 0, best = +rec.b || 0, lastTotal = null, beatBest = false, hold = 0;
+  const MILES = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300, 400, 500];
+  const tier = (n) => n === 0 ? 'z' : n < 5 ? 't1' : n < 10 ? 't2' : n < 20 ? 't3' : n < 50 ? 't4' : 't5';
+  const show = () => {
+    $n.textContent = String(cur); $b.textContent = 'Best ' + best;
+    if (Date.now() > hold) $w.textContent = cur === 0 ? (best ? 'start a new streak' : 'get one right to start') : 'in a row';
+    const keep = ['pop', 'shake'].filter(c => pill.classList.contains(c));
+    pill.className = [tier(cur)].concat(keep).join(' ');
+  };
+  const flash = (cls) => { pill.classList.remove(cls); void pill.offsetWidth; pill.classList.add(cls); setTimeout(() => pill.classList.remove(cls), 500); };
+  const say = (txt, kind) => { toast.textContent = txt; toast.className = ''; void toast.offsetWidth; toast.className = 'go' + (kind ? ' ' + kind : ''); };
+  const sparks = (n) => {
+    const r = pill.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, set = ['🔥', '✨', '⭐', '💥'];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span'); s.className = 'mch-spark'; s.textContent = set[i % set.length];
+      const a = Math.PI * (1 + Math.random()), d = 60 + Math.random() * 80;
+      s.style.left = (x - 10) + 'px'; s.style.top = (y - 10) + 'px';
+      s.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px'); s.style.setProperty('--dy', Math.round(Math.sin(a) * d) + 'px');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+    }
+  };
+  const place = () => {   // sits to the left of the score pill; on a narrow phone it goes above it
+    const sc = document.querySelector('.score'); if (!sc) return;
+    const sw = sc.getBoundingClientRect().width, pw = pill.getBoundingClientRect().width;
+    if (window.innerWidth - sw - pw - 48 > 0) { pill.style.right = (16 + sw + 8) + 'px'; pill.style.bottom = '16px'; }
+    else { pill.style.right = '16px'; pill.style.bottom = '68px'; }
+  };
+  const store = () => { rec.c = cur; rec.b = best; save(); };
+  const drill = () => window.__drill || window.__drill2 || window.__drill5;
+  setInterval(() => {
+    const d = drill(), st = d && d.state; if (!st) return;
+    const total = +st.total || 0;
+    pill.style.display = (total > 0 || best > 0) ? 'flex' : 'none';
+    if (lastTotal === null) { lastTotal = total; show(); place(); return; }
+    if (total === lastTotal + 1 && (st.res === 'ok' || st.res === 'no')) {
+      rec.a = (rec.a || 0) + 1;
+      if (st.res === 'ok') {
+        rec.k = (rec.k || 0) + 1; cur += 1; flash('pop');
+        if (cur > best) {
+          const old = best; best = cur;
+          if (!beatBest && old >= 3) { beatBest = true; say('🏆 New best streak! ' + best, 'best'); sparks(14); }
+          else if (MILES.includes(cur)) { say('🔥 ' + cur + ' in a row!'); sparks(10); }
+        } else if (MILES.includes(cur)) { say('🔥 ' + cur + ' in a row!'); sparks(10); }
+      } else {
+        if (cur >= 3) { flash('shake'); $w.textContent = 'streak ended at ' + cur; hold = Date.now() + 2200; if (cur >= 10) say('Streak ended at ' + cur + '. Go again!', 'end'); }
+        cur = 0; beatBest = false;
+      }
+      store();
+    } else if (total < lastTotal) { cur = 0; beatBest = false; store(); }   // Start over, or a new class or topic
+    lastTotal = total; show(); place();
+  }, 250);
+  window.addEventListener('resize', place);
+})();
 drillCode = (function (orig) { return function () { const c = orig.apply(null, arguments), m = window.__mchMinutes ? window.__mchMinutes() : null; if (m == null) return c; const i = c.lastIndexOf('-'), old = c.slice(i + 1); return c.slice(0, i) + '-' + m + 'M-' + chk(old + '|' + m + '|moeller-time'); }; })(drillCode);
+// mch-timer-end
 
 const QS = [];
 const TQ = [];
