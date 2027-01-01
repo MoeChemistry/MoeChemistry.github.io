@@ -138,10 +138,20 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
   <div style="display: flex; flex-wrap: wrap; gap: 10px">
     <sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}"><strong>{{c.label}}</strong><span>{{c.desc}}</span></button></sc-for>
   </div>
+  <span style="font-size: 15px; line-height: 1.5; color: #4A5868">Each set is 20 questions. Finish a set to get a code you can submit to your teacher. Changing the class or topic starts a new set.</span>
   </sc-if>
 </div>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="xwin" role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 12px; background: #F3EEFF; border: 2px solid #6B46C1; color: #2A1A4F">
+  <span style="font-size: 20px; font-weight: 700; color: #4C2A9E">🎉 Set of 20 done! You got {{right}} out of 20.</span>
+  <span style="font-size: 16px">Your code:</span>
+  <span style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #ffffff; border: 2px dashed #6B46C1; font-size: 24px; font-weight: 800; letter-spacing: 0.06em; color: #2A1A4F; font-variant-numeric: tabular-nums; overflow-wrap: anywhere">{{code}}</span>
+  <a href="{{formUrl}}" onClick="{{submitted}}" target="_blank" rel="noopener" style="align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Submit your code ↗</a>
+  <span style="font-size: 15px">Sign in with your Moeller account, pick “Chapter 5 Drill” and type your code exactly as shown.</span>
+  <button type="button" class="go" onClick="{{newSet}}" style="align-self: flex-start">Start a new set of 20</button>
+</div></sc-if>
 <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+  <span style="font-size: 14px; font-weight: 700; color: #4A5868">Question {{qnum}} of 20</span>
   <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E5C8A">{{askLabel}}</span>
   <span class="prompt">{{prompt}}</span>
   <input class="din" type="text" value="{{ans}}" onChange="{{onAns}}" placeholder="{{ph}}" aria-label="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -153,10 +163,10 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
   <sc-if value="{{isRight}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 17px; font-weight: 600; color: #14532D">✓ Correct!</div></sc-if>
   <sc-if value="{{isWrong}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 17px; color: #5C1A14">✗ Not quite. The answer is <strong>{{show}}</strong></div></sc-if>
   <span style="font-size: 14px; line-height: 1.5; color: #4A5868">{{tip}}</span>
-  <button type="button" onClick="{{resetScore}}" style="align-self: flex-start; padding: 6px 0; border: none; background: none; color: #2E5C8A; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; text-decoration: underline">Start over (sets the counter back to 0)</button>
+  <button type="button" onClick="{{resetScore}}" style="align-self: flex-start; padding: 6px 0; border: none; background: none; color: #2E5C8A; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; text-decoration: underline">Start over (starts a new set of 20)</button>
 </div>
-<div class="score" role="status" aria-live="polite">Correct <strong>{{right}} / {{total}}</strong></div>
 </sc-if>
+<sc-if value="{{inSet}}" hint-placeholder-val="{{ false }}"><div class="score" role="status" aria-live="polite">Correct <strong>{{right}} / {{total}}</strong></div></sc-if>
 
       <a href="flashcards.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
   </div>
@@ -412,6 +422,16 @@ function check(q, input) {
 
 
 const KEY = 'mch-drill5';
+const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kUCzKuD7l0efJ6poJywNJawRVxBHGWVKq3Oxe6iKTNRUNUo4QjlGRUNZRTUwOVhON1hTVFZFNFJNVy4u';
+const track = (path, title) => { try { const g = window.goatcounter; if (g && g.count) g.count({ path, title, event: true }); } catch (e) {} };
+const chk = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 46656).toString(36).toUpperCase().padStart(3, '0'); };
+const TOPIC = { bin: 'BIN', poly: 'POLY', form: 'FORM', mix: 'MIX' };
+const SET = 20;
+function drillCode(level, cat, right) {
+  const L = level === 'hon' ? 'H' : 'C', T = TOPIC[cat];
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const id = A[Math.floor(Math.random() * A.length)] + A[Math.floor(Math.random() * A.length)];
+  return ['D5', L, T, right, SET, id, chk('drill5|' + L + '|' + T + '|' + right + '|' + SET + '|' + id + '|moeller-chem')].join('-');
+}
 const CATS = [['bin', 'Naming binary compounds'], ['poly', 'Naming polyatomic ions & acids'], ['form', 'Writing formulas'], ['mix', 'Mix of everything']];
 const DESC = {
   cp1: { bin: 'Type I, II and III', poly: 'Type I and II with polyatomic ions, plus acids', form: 'All types and acids', mix: 'Naming and formulas together' },
@@ -422,7 +442,7 @@ class Component extends DCLogic {
     super(props);
     let o = {}; try { o = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
     this.state = { level: ['cp1', 'hon'].indexOf(o.level) >= 0 ? o.level : '', cat: CATS.some(c => c[0] === o.cat) ? o.cat : '',
-      right: +o.right || 0, total: +o.total || 0, q: null, ans: '', res: '' };
+      right: +o.right || 0, total: +o.total || 0, code: typeof o.code === 'string' ? o.code : '', q: null, ans: '', res: '' };
     this.recent = [];
     window.__drill5 = this;
     if (!window.__drill5Keys) {
@@ -434,7 +454,7 @@ class Component extends DCLogic {
       });
     }
   }
-  save(st) { try { window.localStorage.setItem(KEY, JSON.stringify({ level: st.level, cat: st.cat, right: st.right, total: st.total })); } catch (e) {} }
+  save(st) { try { window.localStorage.setItem(KEY, JSON.stringify({ level: st.level, cat: st.cat, right: st.right, total: st.total, code: st.code })); } catch (e) {} }
   set(o) { const st = Object.assign({}, this.state, o); this.save(st); this.setState(o); }
   fresh(level, cat) {
     let q, tries = 0;
@@ -448,30 +468,40 @@ class Component extends DCLogic {
     const el = this.inputEl(); const val = el ? el.value : st.ans;
     if (!String(val || '').trim()) return;
     const ok = check(st.q, val);
-    this.set({ ans: val, res: ok ? 'ok' : 'no', right: st.right + (ok ? 1 : 0), total: st.total + 1 });
+    const right = st.right + (ok ? 1 : 0), total = st.total + 1;
+    this.set({ ans: val, res: ok ? 'ok' : 'no', right, total });
+    if (total >= SET) {
+      const code = drillCode(st.level, st.cat, right);
+      track('drill-code-ch5', 'Got a code: Chapter 5 drill');
+      setTimeout(() => this.set({ code, q: null, res: '', ans: '' }), 1200);
+    }
   }
   next() {
-    const st = this.state; if (!st.level || !st.cat) return;
+    const st = this.state; if (!st.level || !st.cat || st.code || st.total >= SET) return;
     this.setState({ q: this.fresh(st.level, st.cat), ans: '', res: '' });
     setTimeout(() => { const el = this.inputEl(); if (el) { el.value = ''; el.focus(); } }, 30);
   }
   choose(o) {
-    const st = Object.assign({}, this.state, o);
+    const cur = this.state, st = Object.assign({}, cur, o);
+    if ((o.level && o.level === cur.level) || (o.cat && o.cat === cur.cat)) return;
     const q = st.level && st.cat ? this.fresh(st.level, st.cat) : null;
-    this.set(Object.assign(o, { q, ans: '', res: '' }));
+    this.set(Object.assign(o, { q, ans: '', res: '', right: 0, total: 0, code: '' }));
     const el = this.inputEl(); if (el) el.value = '';
   }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
     const st = this.state, self = this;
-    if (st.level && st.cat && !st.q) { st.q = this.fresh(st.level, st.cat); }
+    if (st.level && st.cat && !st.q && !st.code && st.total < SET) { st.q = this.fresh(st.level, st.cat); }
     const q = st.q, hon = st.level === 'hon';
     return Object.assign(base, {
       levels: [['cp1', 'CP1'], ['hon', 'Honors']].map(([k, l]) => ({ label: l, cls: 'lvl' + (st.level === k ? ' lvlon' : ''), pick: () => self.choose({ level: k }) })),
       hasLevel: !!st.level,
       cats: CATS.map(([k, l]) => ({ label: l, desc: (DESC[st.level] || DESC.cp1)[k], cls: 'opt' + (st.cat === k ? ' opton' : ''), pick: () => self.choose({ cat: k }) })),
-      ready: !!(st.level && st.cat && q),
+      ready: !!(st.level && st.cat && q && !st.code), done: !!st.code, inSet: !!(st.level && st.cat && !st.code), code: st.code,
+      qnum: String(Math.min(SET, st.total + (st.res ? 0 : 1))),
+      formUrl: FORM_URL, submitted: () => track('drill-submit-ch5', 'Clicked Submit: Chapter 5 drill'),
+      newSet: () => { self.set({ right: 0, total: 0, code: '', q: self.fresh(st.level, st.cat), ans: '', res: '' }); },
       askLabel: q && q.ask === 'formula' ? 'Write the formula' : 'Write the name',
       prompt: q ? q.prompt : '',
       ph: q && q.ask === 'formula' ? 'for example Al2(SO4)3' : 'for example iron (III) chloride',
@@ -483,7 +513,7 @@ class Component extends DCLogic {
         ? 'Type numbers as regular numbers: Al2(SO4)3. Capital letters count.' + (hon ? ' For a hydrate use a dot: CuSO4·5H2O or CuSO4.5H2O.' : '')
         : 'Put Roman numerals in parentheses: iron (III) chloride.' + (hon ? ' For iron, copper, tin, lead and gold, the Latin name also counts.' : ''),
       right: String(st.right), total: String(st.total),
-      resetScore: () => self.set({ right: 0, total: 0 })
+      resetScore: () => self.set({ right: 0, total: 0, code: '', q: self.fresh(st.level, st.cat), ans: '', res: '' })
     });
   }
 }
