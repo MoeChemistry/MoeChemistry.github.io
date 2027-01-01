@@ -138,7 +138,7 @@ html.dark .nuc,html.dark .unit{color:#E2C46A!important}
       <a href="study-zone-1.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Study Zone</p>
       <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Chapter 9 Drill: Stoichiometry</h1>
-      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Moles, grams, particles, limiting reactants and percent yield. Every problem is new, so you can practice as long as you want.</p>
+      <p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Moles, grams, particles, limiting and excess reactants, and percent yield. Every problem is new, so you can practice as long as you want.</p>
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
@@ -533,36 +533,51 @@ function qPart(r) {
   if (kind === 'g2p') { const [t, v, n] = measX(r, 1, 400, sfPickX(r)); return QX(e.text + '\nHow many particles of ' + b.show + ' ' + rel(b, a) + ' ' + t + ' g of ' + a.show + '?', 'Stoichiometry', v / a.M * b.c / a.c * AVOX, 'particles', n); }
   const [t, v, n] = measX(r, 0.05, 15, sfPickX(r)); return QX(e.text + '\nHow many particles of ' + b.show + ' ' + rel(b, a) + ' ' + t + ' mol of ' + a.show + '?', 'Stoichiometry', v * b.c / a.c * AVOX, 'particles', n);
 }
-function qLimit(r) {
-  for (let k = 0; k < 60; k++) {
+// two reactant masses with a clear limiting reactant
+function lrSetup(r) {
+  for (let k = 0; k < 80; k++) {
     const e = eqX(r), re = e.all.filter(x => x.react), pr = e.all.filter(x => !x.react);
     if (re.length < 2) continue;
     const [x, y] = re, p = pickN(r, pr);
     const [xt, xv, xn] = measX(r, 2, 200, pickN(r, [3, 3, 4])), [yt, yv, yn] = measX(r, 2, 200, pickN(r, [3, 3, 4]));
     const fromX = xv / x.M / x.c, fromY = yv / y.M / y.c;
-    if (Math.abs(fromX / fromY - 1) < 0.15) continue; // a clear limiting reactant
-    const ext = Math.min(fromX, fromY) * p.c * p.M, sf = Math.min(xn, yn), kind = r();
-    if (kind < 0.25) { const lim = fromX < fromY ? x : y; return QX(e.text + '\n' + xt + ' g of ' + x.show + ' reacts with ' + yt + ' g of ' + y.show + '. How many grams of ' + p.show + ' can form?', 'Limiting reactant', ext, 'g', sf); }
-    if (kind < 0.6) { // excess reactant left over (Mr. Conlon's add/subtract rule on the subtraction)
-      const [lim, exc, limT, limN, excT] = fromX < fromY ? [x, y, xt, xn, yt] : [y, x, yt, yn, xt];
-      const used = valX(limT) / lim.M * exc.c / lim.c * exc.M, usedT = fmtX(used, limN);
-      if (usedT.indexOf('×') >= 0) continue;
-      const dp = Math.min(decN(excT), decN(usedT.replace(/,/g, ''))), left = (valX(excT) - valX(usedT)).toFixed(dp);
-      if (Number(left) <= 0 || (dp === 0 && /0$/.test(left))) continue;
-      return QX(e.text + '\n' + xt + ' g of ' + x.show + ' reacts with ' + yt + ' g of ' + y.show + '. How many grams of the excess reactant are left over after the reaction is complete?', 'Limiting reactant', Number(left), 'g', sfN(left));
-    }
+    if (Math.abs(fromX / fromY - 1) < 0.15) continue;
+    return { e, x, y, p, xt, xn, yt, yn, fromX, fromY, head: e.text + '\n' + xt + ' g of ' + x.show + ' reacts with ' + yt + ' g of ' + y.show + '. ' };
+  }
+  return null;
+}
+// limiting reactant: theoretical yield and percent yield
+function qLimit(r) {
+  for (let k = 0; k < 40; k++) {
+    const L = lrSetup(r); if (!L) continue;
+    const ext = Math.min(L.fromX, L.fromY) * L.p.c * L.p.M, sf = Math.min(L.xn, L.yn), kind = r();
+    if (kind < 0.25) return QX(L.head + 'How many grams of ' + L.p.show + ' can form?', 'Limiting reactant', ext, 'g', sf);
+    if (kind < 0.55) return QX(L.head + 'What is the theoretical yield (in grams) of ' + L.p.show + '?', 'Limiting reactant', ext, 'g', sf);
     const thT = fmtX(ext, sf); if (thT.indexOf('×') >= 0) continue;
     const [at, av, an] = measX(r, valX(thT) * 0.45, valX(thT) * 0.97, pickN(r, [3, 3, 4]));
-    return QX(e.text + '\n' + xt + ' g of ' + x.show + ' reacts with ' + yt + ' g of ' + y.show + '. The actual yield of ' + p.show + ' is ' + at + ' g. What is the percent yield?', 'Limiting reactant', av / valX(thT) * 100, '%', Math.min(an, sf));
+    return QX(L.head + 'The actual yield of ' + L.p.show + ' is ' + at + ' g. What is the percent yield?', 'Limiting reactant', av / valX(thT) * 100, '%', Math.min(an, sf));
   }
   return qGG(r);
 }
+// excess reactant left over (Mr. Conlon's add/subtract rule on the subtraction)
+function qExcess(r) {
+  for (let k = 0; k < 80; k++) {
+    const L = lrSetup(r); if (!L) continue;
+    const [lim, exc, limT, limN, excT] = L.fromX < L.fromY ? [L.x, L.y, L.xt, L.xn, L.yt] : [L.y, L.x, L.yt, L.yn, L.xt];
+    const used = valX(limT) / lim.M * exc.c / lim.c * exc.M, usedT = fmtX(used, limN);
+    if (usedT.indexOf('×') >= 0) continue;
+    const dp = Math.min(decN(excT), decN(usedT.replace(/,/g, ''))), left = (valX(excT) - valX(usedT)).toFixed(dp);
+    if (Number(left) <= 0 || (dp === 0 && /0$/.test(left))) continue;
+    return QX(L.head + 'How many grams of the excess reactant are left over after the reaction is complete?', 'Excess reactant', Number(left), 'g', sfN(left));
+  }
+  return qLimit(r);
+}
 const POLY_CP1 = [['NO3', 1], ['NO2', 1], ['ClO4', 1], ['ClO3', 1], ['ClO2', 1], ['ClO', 1], ['OH', 1], ['C2H3O2', 1], ['CN', 1], ['SCN', 1], ['HCO3', 1], ['MnO4', 1], ['SO4', 2], ['CO3', 2], ['SO3', 2], ['CrO4', 2], ['Cr2O7', 2], ['PO4', 3]];
 const POLY_HON = POLY_CP1.concat([['BrO3', 1], ['S2O3', 2], ['C2O4', 2]]);
-const MAKERS9 = { STO: (r) => pickN(r, [qMolMol, qMolG, qMolG, qGG, qGG, qGG, qPart])(r), LR: qLimit };
+const MAKERS9 = { STO: (r) => pickN(r, [qMolMol, qMolG, qMolG, qGG, qGG, qGG, qPart])(r), LR: qLimit, EXC: qExcess };
 function makeStoich(r, topic, hon) {
   POLYA = hon ? POLY_HON : POLY_CP1;
-  const k = topic === 'MIX' ? pickN(r, ['STO', 'STO', 'LR']) : topic;
+  const k = topic === 'MIX' ? pickN(r, ['STO', 'STO', 'STO', 'LR', 'EXC']) : topic;
   let q, t = 0; do { q = MAKERS9[k](r); t++; } while ((!isFinite(q.val) || q.val <= 0) && t < 40);
   return finishX(q);
 }
@@ -570,7 +585,7 @@ function makeStoich(r, topic, hon) {
 function makeQ(r, hon, topic) { return makeStoich(r, topic, hon); }
 function drillGrade(q, v) { return gradeX(q, v); }
 
-const KEY = 'mch-drill9', CHAP = '9', TOPIC = 'STO', LEVELS = true, MODE = 'meas', TOPICS = [["STO", "Stoichiometry", "Moles, grams and particles, any direction", "Moles, grams and particles, any direction"], ["LR", "Limiting reactant", "Theoretical yield, excess left over and percent yield", "Theoretical yield, excess left over and percent yield"], ["MIX", "Mix", "Both kinds", "Both kinds"]];
+const KEY = 'mch-drill9', CHAP = '9', TOPIC = 'STO', LEVELS = true, MODE = 'meas', TOPICS = [["STO", "Stoichiometry", "Moles, grams and particles, any direction", "Moles, grams and particles, any direction"], ["LR", "Limiting reactant", "Theoretical yield and percent yield", "Theoretical yield and percent yield"], ["EXC", "Excess reactant", "Grams of the excess reactant left over", "Grams of the excess reactant left over"], ["MIX", "Mix", "All three kinds", "All three kinds"]];
 const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kUCzKuD7l0efJ6poJywNJawRVxBHGWVKq3Oxe6iKTNRUNUo4QjlGRUNZRTUwOVhON1hTVFZFNFJNVy4u';
 const track = (path, title) => { try { const g = window.goatcounter; if (g && g.count) g.count({ path, title, event: true }); } catch (e) {} };
 const chk = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 46656).toString(36).toUpperCase().padStart(3, '0'); };
