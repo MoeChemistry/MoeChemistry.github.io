@@ -464,6 +464,49 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+// mch-activity: flashcard and puzzle time for My Progress (only while the page is showing and the student is working)
+(function () {
+  if (window.__mchAct) return; window.__mchAct = true;
+  const STEM = 'StudyZone2', IDLE = 5 * 60 * 1000;
+  const get = (k) => { try { return JSON.parse(window.localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const put = (k, v) => { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let lastAct = Date.now();
+  ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lastAct = Date.now(); });
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const addDay = (n) => {
+    const days = get('mch-days') || {}, k = day(); days[k] = (days[k] || 0) + n;
+    const keys = Object.keys(days).sort(); while (keys.length > 400) delete days[keys.shift()];
+    put('mch-days', days);
+  };
+  const puzTimes = () => {   // the crossword and sudoku timers keep their own seconds
+    const out = {};
+    try { for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (k && k.indexOf('mch-xwt-') === 0) { const o = get(k) || {}; out[k.slice(8)] = +o.t || 0; } } } catch (e) {}
+    return out;
+  };
+  let seen = STEM === 'Crossword' || STEM === 'Sudoku' ? puzTimes() : null;
+  setInterval(() => {
+    const active = document.visibilityState === 'visible' && Date.now() - lastAct < IDLE;
+    if (seen) {
+      const now = puzTimes();
+      Object.keys(now).forEach(pid => {
+        const d = Math.floor(now[pid] - (seen[pid] || 0));
+        if (d > 0 && d < 60) {
+          if (active) addDay(d);
+          const r = get('mch-p:XW:' + pid) || {}; r.last = Date.now(); put('mch-p:XW:' + pid, r);
+        }
+        if (d !== 0) seen[pid] = now[pid];
+      });
+      return;
+    }
+    const deck = window.__fcDeck;
+    if (!deck || !active) return;
+    const r = get('mch-p:FC:' + deck) || {}; r.t = (r.t || 0) + 5; r.last = Date.now(); put('mch-p:FC:' + deck, r);
+    addDay(5);
+  }, 5000);
+})();
+// mch-activity-end
+
 // Flashcard decks. Each card is { term, def }. (Chapter vocabulary is on Quizlet.)
 const DECKS = [
  {
@@ -2192,6 +2235,7 @@ class Component extends DCLogic {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     this.savePlace();
     const deck = DECKS[this.state.deck] || DECKS[0];
+    window.__fcDeck = this.state.view === 'study' ? deck.name : null;
     const knownList = (this.state.known || {})[deck.name] || [];
     const knownSet = new Set(knownList);
     const order = (this.state.order || deck.cards.map((_, j) => j)).filter(j => !knownSet.has(j));
