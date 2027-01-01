@@ -851,6 +851,37 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11000}}'>
+// mch-timer: quiet "Time on this page" line at the bottom; counts only while the page is showing.
+(function () {
+  if (window.__mchTimer) return; window.__mchTimer = true;
+  const KEYT = 'mch-time:' + document.title;
+  let secs = 0; try { secs = +window.localStorage.getItem(KEYT) || 0; } catch (e) {}
+  const mins = () => Math.floor(secs / 60);
+  window.__mchMinutes = mins;
+  const label = () => { const m = mins(); if (m < 1) return 'less than 1 min'; if (m < 60) return m + ' min'; return Math.floor(m / 60) + ' hr ' + (m % 60) + ' min'; };
+  const paint = () => {
+    let el = document.getElementById('mch-time');
+    if (!el) {
+      const foot = document.querySelector('footer'); if (!foot || !foot.parentNode) return;
+      el = document.createElement('div'); el.id = 'mch-time';
+      el.setAttribute('style', 'max-width: 1180px; margin: 0 auto; padding: 8px 24px 18px; text-align: center; font-size: 13px; color: #7A8794');
+      foot.parentNode.insertBefore(el, foot);
+    }
+    const t = 'Time on this page: ' + label();
+    if (el.textContent !== t) el.textContent = t;
+  };
+  const store = () => { try { window.localStorage.setItem(KEYT, String(secs)); } catch (e) {} };
+  setInterval(() => { if (document.visibilityState === 'visible') { secs += 5; store(); } paint(); }, 5000);
+  setTimeout(paint, 300);
+  // Start over, or picking a different class or topic on a drill, starts the time over too
+  document.addEventListener('click', (ev) => {
+    const b = ev.target && ev.target.closest ? ev.target.closest('button, a') : null; if (!b) return;
+    const fresh = /^\s*Start over/i.test(b.textContent || '') ||
+      ((b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
+    if (fresh) setTimeout(() => { secs = 0; store(); paint(); }, 0);
+  }, true);
+})();
+
 const QS = {
  "q1": {
   "id": "q1",
