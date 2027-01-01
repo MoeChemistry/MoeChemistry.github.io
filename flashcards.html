@@ -117,23 +117,13 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
   <section style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 28px">
 
 <sc-if value="{{inList}}" hint-placeholder-val="{{ true }}">
-<div class="wb" style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 14px; border: 2px solid #6B46C1; background: #F3EEFF">
-  <div style="display: flex; flex-direction: column; gap: 4px">
-    <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #2A1A4F">🏆 Crossword Winner Board</h2>
-    <span style="font-size: 16px; line-height: 1.5; color: #3B2D63">Solve a crossword or the sudoku online, then submit your completion code. Three ways to win: <strong>first to finish</strong> a puzzle, <strong>fastest time</strong> on a puzzle, and <strong>most puzzles solved</strong>.</span>
+<div class="wb" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; border-radius: 14px; border: 2px solid #6B46C1; background: #F3EEFF">
+  <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 420px">
+    <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; font-weight: 700; color: #2A1A4F">🏆 Crossword Winner Board</span>
+    <span style="font-size: 16px; line-height: 1.5; color: #3B2D63">{{wbLatest}}</span>
+    <span style="font-size: 14px; font-weight: 600; color: #4C2A9E">📅 New winners are posted every Friday morning by 9 AM.</span>
   </div>
-  <div class="wbt" style="overflow-x: auto; border-radius: 10px; border: 1px solid #CDBEF2; background: #ffffff">
-    <div style="min-width: 520px; font-size: 15px; color: #1B2733">
-      <div class="wbh" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; background: #E6DCFF; color: #2A1A4F; font-weight: 700"><span style="padding: 9px 12px">Puzzle</span><span style="padding: 9px 12px">🥇 First to finish</span><span style="padding: 9px 12px">⚡ Fastest time</span></div>
-      <sc-for list="{{wbRows}}" as="w" hint-placeholder-count="11"><div class="wbr" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1px solid #EEE8FB"><a href="{{w.href}}" style="padding: 8px 12px; font-weight: 600; color: #4C2A9E; text-decoration: none">{{w.title}}</a><span style="padding: 8px 12px">{{w.first}}</span><span style="padding: 8px 12px">{{w.fast}}</span></div></sc-for>
-    </div>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 16px; font-weight: 700; color: #2A1A4F">📚 Most puzzles solved</span>
-    <sc-if value="{{wbHasMost}}" hint-placeholder-val="{{ false }}"><ol style="margin: 0; padding-left: 24px; font-size: 16px; line-height: 1.6; color: #1B2733"><sc-for list="{{wbMost}}" as="m" hint-placeholder-count="3"><li><strong>{{m.name}}</strong> – {{m.n}}</li></sc-for></ol></sc-if>
-    <sc-if value="{{wbNoMost}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: #4A3F66">No one yet. Be the first!</span></sc-if>
-  </div>
-  <span style="font-size: 15px; font-weight: 600; color: #4C2A9E">📅 {{wbUpdated}}</span>
+  <a href="winner-board.html" style="padding: 12px 18px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap">See the full Winner Board →</a>
 </div>
 <div class="qz" style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 14px; border: 2px solid #4255FF; background: #EEF0FF">
   <div style="display: flex; flex-direction: column; gap: 4px">
@@ -2051,7 +2041,7 @@ const DECKS = [
 
 const COMIC_SLOTS = [1, 1];
 // Winner Board: first name + last initial only. Update after checking Microsoft Forms results.
-const WINNERS = { updated: '', first: {}, fast: {}, most: [] };
+const WINNERS = { updated: '', first: {}, fast: {}, most: [], latest: [] };
 const XW_TITLES = [["measurement","Measurement (Ch 2)"],["elements","55 Elements (Ch 3 & 4)"],["ions-honors","Polyatomic Ions – Honors (Ch 5)"],["ions-cp1","Polyatomic Ions – CP1 (Ch 5)"],["naming","Naming Compounds (Ch 5)"],["reactions","Reactions (Ch 6 & 7)"],["mole","The Mole (Ch 8)"],["stoichiometry","Stoichiometry (Ch 9)"],["energy","Energy (Ch 10)"],["electrons","Electron Configurations (Ch 11)"],["bonding","Chemical Bonding (Ch 12)"],["gases","Gases (Ch 13)"],["liquids-solids","Liquids & Solids (Ch 14)"],["solutions","Solutions (Ch 15)"],["year-honors","Whole Year – Honors"],["year-cp1","Whole Year – CP1"],["sudoku-c","Chemistry Sudoku (C elements)"]];
 const XW_IDS = {"images/crossword-reactions-1.png?v=b8de15ff|images/crossword-reactions-2.png?v=330ca831": "reactions", "images/crossword-mole-1.png?v=b4b8c2cf|images/crossword-mole-2.png?v=7f199a1b": "mole", "images/crossword-stoichiometry-1.png?v=783df761|images/crossword-stoichiometry-2.png?v=9865e226": "stoichiometry", "images/crossword-solutions-1.png?v=4bd0aab3|images/crossword-solutions-2.png?v=23749be0": "solutions", "images/crossword-energy-1.png?v=d1cbf6f0|images/crossword-energy-2.png?v=2d62a912": "energy", "images/crossword-measurement-1.png?v=159492bf|images/crossword-measurement-2.png?v=b55eb4c0": "measurement", "images/crossword-elements-1.png?v=490b0e3f|images/crossword-elements-2.png?v=d79381b2": "elements", "images/crossword-ions-honors-1.png?v=4573f883|images/crossword-ions-honors-2.png?v=379b410f": "ions-honors", "images/crossword-ions-cp1-1.png?v=62d1a5b0|images/crossword-ions-cp1-2.png?v=63ea452c": "ions-cp1", "images/crossword-naming-1.png?v=145e0b86|images/crossword-naming-2.png?v=ca8bfab2": "naming", "images/crossword-electrons-1.png?v=effbeb1d|images/crossword-electrons-2.png?v=8aa7f144": "electrons", "images/crossword-bonding-1.png?v=379fc059|images/crossword-bonding-2.png?v=86839c15": "bonding", "images/crossword-gases-1.png?v=d3137e5e|images/crossword-gases-2.png?v=8a544acb": "gases", "images/crossword-liquids-solids-1.png?v=2c7a41d0|images/crossword-liquids-solids-2.png?v=d0fa1a19": "liquids-solids", "images/crossword-vocab-honors-1.png?v=0aa1855e|images/crossword-vocab-honors-2.png?v=daa7e536": "year-honors", "images/crossword-vocab-cp1-1.png?v=9bb628c8|images/crossword-vocab-cp1-2.png?v=d09a3c59": "year-cp1"};
 const PZ_KEYS = ["images/crossword-elements-1.png?v=490b0e3f|images/crossword-elements-2.png?v=d79381b2", "images/crossword-ions-honors-1.png?v=4573f883|images/crossword-ions-honors-2.png?v=379b410f", "images/crossword-ions-cp1-1.png?v=62d1a5b0|images/crossword-ions-cp1-2.png?v=63ea452c", "images/crossword-naming-1.png?v=145e0b86|images/crossword-naming-2.png?v=ca8bfab2", "images/crossword-vocab-honors-1.png?v=0aa1855e|images/crossword-vocab-honors-2.png?v=daa7e536", "images/crossword-vocab-cp1-1.png?v=9bb628c8|images/crossword-vocab-cp1-2.png?v=d09a3c59", "images/sudoku-c-elements.png?v=ad8e53ea", "images/crossword-electrons-1.png?v=effbeb1d|images/crossword-electrons-2.png?v=8aa7f144", "images/crossword-bonding-1.png?v=379fc059|images/crossword-bonding-2.png?v=86839c15", "images/crossword-gases-1.png?v=d3137e5e|images/crossword-gases-2.png?v=8a544acb", "images/crossword-liquids-solids-1.png?v=2c7a41d0|images/crossword-liquids-solids-2.png?v=d0fa1a19", "images/crossword-measurement-1.png?v=159492bf|images/crossword-measurement-2.png?v=b55eb4c0"];
@@ -2250,9 +2240,7 @@ class Component extends DCLogic {
       back: () => this.goList(),
       getSudoku1: () => { this.setState({ view: 'puzzle', pzName: 'Chemistry Sudoku · Challenging', pzImgs: ['images/sudoku-c-elements.png?v=ad8e53ea'] }); try { window.scrollTo(0, 0); } catch (e) {} },
       pzIsCross: (this.state.pzImgs || []).length > 1,
-      wbRows: XW_TITLES.map(([id, title]) => ({ title, href: id === 'sudoku-c' ? 'sudoku.html' : 'crossword.html?p=' + id, first: WINNERS.first[id] || '—', fast: WINNERS.fast[id] ? WINNERS.fast[id][0] + ' · ' + WINNERS.fast[id][1] : '—' })),
-      wbMost: WINNERS.most.map(([name, n]) => ({ name, n: n + (n === 1 ? ' crossword' : ' crosswords') })),
-      wbHasMost: WINNERS.most.length > 0, wbNoMost: WINNERS.most.length === 0,
+      wbLatest: WINNERS.latest.length ? 'Latest winners: ' + WINNERS.latest.map(([n, w]) => n + ' (' + w + ')').join(' · ') : 'No winners yet. Solve a crossword or the sudoku online and be the first!',
       wbUpdated: (WINNERS.updated ? 'Last updated ' + WINNERS.updated + '. ' : '') + 'New winners are posted every Friday morning by 9 AM.',
       pzOnline: 'crossword.html?p=' + (XW_IDS[(this.state.pzImgs || []).join('|')] || ''),
       pzIsOther: (this.state.pzImgs || []).length === 1,
