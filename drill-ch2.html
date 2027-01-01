@@ -133,13 +133,14 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
 
-<div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320">Count the significant figures in each number and tap your answer. Every 20 questions you get a code to submit to your teacher. Need a reminder? See the <a href='math-sig-figs.html' style='color: #2E5C8A; font-weight: 700'>Significant Figures</a> page.</div>
+<div style="padding: 14px 18px; border-radius: 10px; background: #FFF9E8; border: 1px solid #E8D59A; font-size: 16px; line-height: 1.6; color: #3A3320">Count the significant figures in each number and tap your answer. Every 20 questions you get a code. <strong>Only submit a code if your teacher assigned this drill.</strong> Need a reminder? See the <a href='math-sig-figs.html' style='color: #2E5C8A; font-weight: 700'>Significant Figures</a> page.</div>
 <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="xwin" role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 12px; background: #F3EEFF; border: 2px solid #6B46C1; color: #2A1A4F">
   <span style="font-size: 20px; font-weight: 700; color: #4C2A9E">🎉 {{codeTotal}} questions done! You got {{codeRight}} out of {{codeTotal}}.</span>
   <span style="font-size: 16px">Your code:</span>
   <span style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #ffffff; border: 2px dashed #6B46C1; font-size: 24px; font-weight: 800; letter-spacing: 0.06em; color: #2A1A4F; font-variant-numeric: tabular-nums; overflow-wrap: anywhere">{{code}}</span>
   <a href="{{formUrl}}" onClick="{{submitted}}" target="_blank" rel="noopener" style="align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Submit your code ↗</a>
   <span style="font-size: 15px">Sign in with your Moeller account, pick “Chapter 2 Drill” and type your code exactly as shown.</span>
+  <span style="font-size: 15px"><strong>Only submit a code if your teacher assigned this drill.</strong> Otherwise just keep practicing.</span>
   <span style="align-self: flex-start; padding: 8px 14px; border-radius: 8px; background: #FFE98A; border: 1.5px solid #D9B44A; color: #3A2F00; font-size: 16px; font-weight: 700">👉 Or keep going! The next question is right below. Every 20 questions you get a new code with your new total.</span>
 </div></sc-if>
 <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">

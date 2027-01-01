@@ -138,7 +138,7 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
   <div style="display: flex; flex-wrap: wrap; gap: 10px">
     <sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}"><strong>{{c.label}}</strong><span>{{c.desc}}</span></button></sc-for>
   </div>
-  <span style="font-size: 15px; line-height: 1.5; color: #4A5868">Keep going as long as you want. Every 20 questions you get a code with your total to submit to your teacher. Changing the class or topic starts the counter over.</span>
+  <span style="font-size: 15px; line-height: 1.5; color: #4A5868">Keep going as long as you want. Every 20 questions you get a code with your total. Only submit a code if your teacher assigned this drill. Changing the class or topic starts the counter over.</span>
   </sc-if>
 </div>
 <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="xwin" role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 12px; background: #F3EEFF; border: 2px solid #6B46C1; color: #2A1A4F">
@@ -147,6 +147,7 @@ html.dark .go{background:#E2C46A!important;color:#0B233C!important}
   <span style="align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: #ffffff; border: 2px dashed #6B46C1; font-size: 24px; font-weight: 800; letter-spacing: 0.06em; color: #2A1A4F; font-variant-numeric: tabular-nums; overflow-wrap: anywhere">{{code}}</span>
   <a href="{{formUrl}}" onClick="{{submitted}}" target="_blank" rel="noopener" style="align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: #6B46C1; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Submit your code ↗</a>
   <span style="font-size: 15px">Sign in with your Moeller account, pick “Chapter 5 Drill” and type your code exactly as shown.</span>
+  <span style="font-size: 15px"><strong>Only submit a code if your teacher assigned this drill.</strong> Otherwise just keep practicing.</span>
   <span style="align-self: flex-start; padding: 8px 14px; border-radius: 8px; background: #FFE98A; border: 1.5px solid #D9B44A; color: #3A2F00; font-size: 16px; font-weight: 700">👉 Or keep going! The next question is right below. Every 20 questions you get a new code with your new total.</span>
 </div></sc-if>
 <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
