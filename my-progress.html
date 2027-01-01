@@ -99,6 +99,8 @@ html.dark .scene{background:#E9EEF3!important}html.dark .scene span{color:#0B233
 .note{padding:16px 18px;border-radius:12px;background:#FFF7E0;border-left:5px solid #E2A400;font-size:16px;line-height:1.55;color:#3A2F00}
 .pgbtn{align-self:flex-start;padding:12px 20px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
 .empty{font-size:17px;line-height:1.55;color:#1B2733}
+.pgmain{background:#0B233C;color:#ffffff}
+html.dark .pgmain{background:#E2C46A!important;color:#0B233C!important;border-color:#E2C46A!important}html.dark .pghint{color:#B8C4D0!important}
 @media (max-width:640px){.prow{grid-template-columns:1fr 1fr;row-gap:4px}.prow.h{display:none}.prow .nm{grid-column:1 / -1}.bars{height:120px}.bar b{font-size:10px}.bard span{font-size:11px}.bard small{display:none}.bars,.bard{gap:3px}}
 html.dark .tile,html.dark .pgbox,html.dark .pgbtn{background:#17212C!important;border-color:#33465A!important}
 html.dark .tile .v,html.dark .pgbox h2,html.dark .prow a,html.dark .bar b,html.dark .pgbtn{color:#E2C46A!important}
@@ -106,7 +108,7 @@ html.dark .tile .k,html.dark .tile .s,html.dark .prow.h,html.dark .meter em,html
 html.dark .prow,html.dark .empty{color:#E6EDF5!important;border-color:#2A3A4B!important}html.dark .meter u{background:#2A3A4B!important}
 html.dark .tile.hot{background:#E2C46A!important}html.dark .tile.hot .v,html.dark .tile.hot .k,html.dark .tile.hot .s{color:#0B233C!important}
 html.dark .note{background:#2E2712!important;color:#F3E6BF!important}
-@media print{.pgbtn,header nav{display:none!important}.tile,.pgbox{break-inside:avoid}}
+@media print{.pgbtn,.pghint,header nav{display:none!important}.tile,.pgbox{break-inside:avoid}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -164,7 +166,14 @@ html.dark .note{background:#2E2712!important;color:#F3E6BF!important}
       <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3"><div class="prow"><a class="nm" href="{{r.href}}">{{r.name}}</a><span>{{r.time}}</span><div class="meter"><em>{{r.prog}}</em><sc-if value="{{r.bar}}" hint-placeholder-val="{{ false }}"><u><i style="width: {{r.pct}}"></i></u></sc-if></div><span>{{r.last}}</span></div></sc-for>
   </div></sc-for>
   <div class="note"><strong>For parents:</strong> this page shows only what was done on this phone or computer, in this browser. Each phone, computer and browser keeps its own record, and clearing the browser’s history or using a private window erases it. Time counts only while a page is open <strong>and</strong> the student is working on it. It stops after 5 minutes without a tap, a keystroke or a scroll.</div>
-  <button type="button" class="pgbtn" onClick="{{print}}">🖨️ Print this page</button>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <button type="button" class="pgbtn pgmain" onClick="{{email}}">✉️ Email to a parent or teacher</button>
+      <button type="button" class="pgbtn" onClick="{{copy}}">{{copyLabel}}</button>
+      <button type="button" class="pgbtn" onClick="{{print}}">🖨️ Print this page</button>
+    </div>
+    <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="pghint"><strong>Email</strong> opens your email app with a summary already written, so you just add who it goes to. If nothing opens, tap <strong>Copy summary</strong> and paste it into an email.</span>
+  </div>
 
   </div>
 
@@ -269,7 +278,7 @@ function ago(ms) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tick: 0 }; setInterval(() => { if (document.visibilityState === 'visible') this.setState({ tick: Date.now() }); }, 10000); }
+  constructor(props) { super(props); this.state = { tick: 0, copied: 0 }; setInterval(() => { if (document.visibilityState === 'visible') this.setState({ tick: Date.now() }); }, 10000); }
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
@@ -296,6 +305,17 @@ class Component extends DCLogic {
       (byG[g] = byG[g] || []).push({ name, href, time: hm(r.t), prog, bar, pct, last: ago(r.last), lastMs: r.last || 0 });
     });
     const groups = GROUPS.filter(([g]) => byG[g]).map(([g, title, col]) => ({ title, col, rows: byG[g] }));
+    const asOf = now.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const worked = list.filter(x => x.s >= 60).map(x => x.d.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' }) + ' (' + hm(x.s) + ')');
+    const lines = ['My chemistry practice on MoeChemistry (moechemistry.com), as of ' + asOf, '',
+      'Today: ' + hm(list[13].s), 'Last 7 days: ' + hm(week) + ' (worked on ' + active7 + (active7 === 1 ? ' day)' : ' days)'), 'All time: ' + hm(all),
+      'Drill questions: ' + asked + ' answered' + (asked ? ', ' + right + ' right (' + Math.round(100 * right / asked) + '%)' : ''),
+      'Best streak: ' + best + (best ? ' in a row (' + bestName + ')' : '')];
+    if (worked.length) lines.push('Days worked in the last 2 weeks: ' + worked.join(', '));
+    groups.forEach(gr => { lines.push('', gr.title.replace(/^[^A-Za-z]+/, '')); gr.rows.forEach(r => lines.push('- ' + r.name + ': ' + r.time + ' · ' + r.prog + ' · last worked ' + r.last)); });
+    if (!groups.length) lines.push('', 'Nothing practiced yet on this device.');
+    lines.push('', 'Time counts only while a page is open and I am working on it (it stops after 5 minutes without a tap, keystroke or scroll). This is from one phone or computer only.');
+    const summary = lines.join('\n');
     return Object.assign(base, {
       today: hm(list[13].s), todayS: list[13].s >= 60 ? 'Nice work today!' : 'Nothing yet today',
       week: hm(week), weekS: 'Worked on ' + active7 + (active7 === 1 ? ' day' : ' days') + ' this week',
@@ -306,7 +326,14 @@ class Component extends DCLogic {
         wd: x.d.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 2), dt: i === 13 ? 'Today' : (x.d.getMonth() + 1) + '/' + x.d.getDate() })),
       barsLabel: 'Minutes practiced each of the last 14 days: ' + list.map(x => Math.floor(x.s / 60)).join(', '),
       none: started === 0, groups,
-      print: () => window.print()
+      print: () => window.print(),
+      email: () => { window.location.href = 'mailto:?subject=' + encodeURIComponent('My chemistry progress on MoeChemistry') + '&body=' + encodeURIComponent(summary); },
+      copyLabel: this.state.copied && Date.now() - this.state.copied < 4000 ? '✓ Copied! Paste it into an email' : '📋 Copy summary',
+      copy: () => {
+        const done = () => { this.setState({ copied: Date.now() }); setTimeout(() => this.setState({ tick: Date.now() }), 4100); };
+        const fallback = () => { const t = document.createElement('textarea'); t.value = summary; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(summary).then(done, fallback); else fallback(); } catch (e) { fallback(); }
+      }
     });
   }
 }
