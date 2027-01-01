@@ -894,6 +894,26 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}"><h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Possible bonus type of problem</h2></sc-if>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">{{renum0}}</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">A 7.00 gram sample of a dry mixture of potassium carbonate and potassium chloride is reacted with 0.750 liter of HCl solution. A 194 milliliter sample of dry CO₂ gas, measured at 24 °C and 865 torr, is obtained from the reaction. What is the percentage of potassium carbonate in the mixture? Potassium carbonate reacts with hydrochloric acid to form potassium chloride, carbon dioxide gas and liquid water.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q27.val}}" onChange="{{q27.onInput}}" onKeyDown="{{q27.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">%</span>
+            <button type="button" class="btn" onClick="{{q27.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q27.toggle}}">{{q27.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q27.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q27.okmsg}}</div></sc-if>
+          <sc-if value="{{q27.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q27.fb}}</div></sc-if>
+          <sc-if value="{{q27.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 17.9%</strong></span>
+              <span>K₂CO₃ + 2HCl → 2KCl + CO₂ + H₂O. The KCl in the mixture doesn’t make any gas, so all the CO₂ comes from K₂CO₃.</span><div class="c13flow"><span class="c13box">194 mL CO₂</span><span class="c13op"><span>PV = nRT</span><span class="c13arr">→</span></span><span class="c13box">0.00906 mol CO₂</span><span class="c13op"><span>1 K₂CO₃ : 1 CO₂</span><span class="c13arr">→</span></span><span class="c13box">× 138.2 g/mol</span><span class="c13op"><span>1.25 g K₂CO₃</span><span class="c13arr">→</span></span><span class="c13box">÷ 7.00 g × 100</span><span class="c13op"><span><strong>17.9%</strong></span><span class="c13arr">→</span></span></div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">n = <span class="fr"><span>(1.138 atm)(0.194 L)</span><span>(0.0821)(297 K)</span></span> = 0.00906 mol &nbsp;&nbsp; <span class="fr"><span>1.25 g</span><span>7.00 g</span></span> × 100 = <strong>17.9%</strong></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
       <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div class="honcard" style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
         <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">28</span>
         <div style="display: flex; flex-direction: column; gap: 12px">
@@ -917,28 +937,8 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
           </sc-if>
         </div>
       </div></sc-if>
-      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Possible bonus type of problem</h2>
-      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">27*</span>
-        <div style="display: flex; flex-direction: column; gap: 12px">
-          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">A 7.00 gram sample of a dry mixture of potassium carbonate and potassium chloride is reacted with 0.750 liter of HCl solution. A 194 milliliter sample of dry CO₂ gas, measured at 24 °C and 865 torr, is obtained from the reaction. What is the percentage of potassium carbonate in the mixture? Potassium carbonate reacts with hydrochloric acid to form potassium chloride, carbon dioxide gas and liquid water.</span>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-            <input type="text" class="ans" value="{{q27.val}}" onChange="{{q27.onInput}}" onKeyDown="{{q27.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">%</span>
-            <button type="button" class="btn" onClick="{{q27.check}}">Check</button>
-            <button type="button" class="btn2" onClick="{{q27.toggle}}">{{q27.toggleLabel}}</button>
-          </div>
-          <sc-if value="{{q27.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q27.okmsg}}</div></sc-if>
-          <sc-if value="{{q27.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q27.fb}}</div></sc-if>
-          <sc-if value="{{q27.shown}}" hint-placeholder-val="{{ false }}">
-            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
-              <span><strong style="color: #0B233C">Answer: 17.9%</strong></span>
-              <span>K₂CO₃ + 2HCl → 2KCl + CO₂ + H₂O. The KCl in the mixture doesn’t make any gas, so all the CO₂ comes from K₂CO₃.</span><div class="c13flow"><span class="c13box">194 mL CO₂</span><span class="c13op"><span>PV = nRT</span><span class="c13arr">→</span></span><span class="c13box">0.00906 mol CO₂</span><span class="c13op"><span>1 K₂CO₃ : 1 CO₂</span><span class="c13arr">→</span></span><span class="c13box">× 138.2 g/mol</span><span class="c13op"><span>1.25 g K₂CO₃</span><span class="c13arr">→</span></span><span class="c13box">÷ 7.00 g × 100</span><span class="c13op"><span><strong>17.9%</strong></span><span class="c13arr">→</span></span></div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">n = <span class="fr"><span>(1.138 atm)(0.194 L)</span><span>(0.0821)(297 K)</span></span> = 0.00906 mol &nbsp;&nbsp; <span class="fr"><span>1.25 g</span><span>7.00 g</span></span> × 100 = <strong>17.9%</strong></div>
-            </div>
-          </sc-if>
-        </div>
-      </div>
       <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div class="honcard" style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">29*</span>
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">29</span>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 18px; line-height: 1.55; color: #1B2733">If 123 mL HSiCl₃ (density = 1.34 g/mL) is isolated when 95,000 mL HCl(g) at 101.3 kPa and 22 °C is used, what is the percent yield of HSiCl₃?<br>Si(s) + 3HCl(g) → HSiCl₃(l) + H₂(g)</span>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
@@ -2102,13 +2102,14 @@ class Component extends DCLogic {
     });
     const isHon = st.level === 'H';
     const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
-    out.isHon = isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
     out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
     out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
     out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
     out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
       : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
       : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    out.renum0 = isHon ? '27' : '27*';
     const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon || !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
