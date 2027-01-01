@@ -113,25 +113,25 @@ html.dark .wb{background:#221B38!important;border-color:#A78BFA!important}html.d
     </div>
   </section>
   <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
-<div class="wb" style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 14px; border: 2px solid #6B46C1; background: #F3EEFF">
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.55; color: #1B2733"><span><strong>Three ways to win:</strong> first to finish a puzzle, fastest time on a puzzle, and most puzzles solved. Each semester has its own board, so everyone gets a fresh start in January.</span><span style="font-weight: 600; color: #4C2A9E">📅 {{wbUpdated}}</span></div>
+<sc-for list="{{sems}}" as="s" hint-placeholder-count="2"><div class="wb" style="display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 14px; border: 2px solid #6B46C1; background: #F3EEFF">
   <div style="display: flex; flex-direction: column; gap: 4px">
-    <span style="font-size: 16px; line-height: 1.5; color: #3B2D63">Three ways to win: <strong>first to finish</strong> a puzzle, <strong>fastest time</strong> on a puzzle, and <strong>most puzzles solved</strong>.</span>
+    <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #2A1A4F">{{s.name}}</h2>
+    <span style="font-size: 15px; color: #3B2D63">{{s.which}}</span>
   </div>
-  <sc-if value="{{wbAny}}" hint-placeholder-val="{{ false }}"><div class="wbt" style="overflow-x: auto; border-radius: 10px; border: 1px solid #CDBEF2; background: #ffffff">
+  <sc-if value="{{s.any}}" hint-placeholder-val="{{ false }}"><div class="wbt" style="overflow-x: auto; border-radius: 10px; border: 1px solid #CDBEF2; background: #ffffff">
     <div style="min-width: 520px; font-size: 15px; color: #1B2733">
       <div class="wbh" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; background: #E6DCFF; color: #2A1A4F; font-weight: 700"><span style="padding: 9px 12px">Puzzle</span><span style="padding: 9px 12px">🥇 First to finish</span><span style="padding: 9px 12px">⚡ Fastest time</span></div>
-      <sc-for list="{{wbRows}}" as="w" hint-placeholder-count="3"><div class="wbr" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1px solid #EEE8FB"><a href="{{w.href}}" style="padding: 8px 12px; font-weight: 600; color: #4C2A9E; text-decoration: none">{{w.title}}</a><span style="padding: 8px 12px">{{w.first}}</span><span style="padding: 8px 12px">{{w.fast}}</span></div></sc-for>
+      <sc-for list="{{s.rows}}" as="w" hint-placeholder-count="3"><div class="wbr" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1px solid #EEE8FB"><a href="{{w.href}}" style="padding: 8px 12px; font-weight: 600; color: #4C2A9E; text-decoration: none">{{w.title}}</a><span style="padding: 8px 12px">{{w.first}}</span><span style="padding: 8px 12px">{{w.fast}}</span></div></sc-for>
     </div>
-  </div>
-  </sc-if>
-  <sc-if value="{{wbNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; color: #3B2D63">No winners yet. Solve a crossword or the sudoku online and be the first!</span></sc-if>
+  </div></sc-if>
+  <sc-if value="{{s.none}}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; color: #3B2D63">No winners yet. Be the first!</span></sc-if>
   <div style="display: flex; flex-direction: column; gap: 6px">
     <span style="font-size: 16px; font-weight: 700; color: #2A1A4F">📚 Most puzzles solved</span>
-    <sc-if value="{{wbHasMost}}" hint-placeholder-val="{{ false }}"><ol style="margin: 0; padding-left: 24px; font-size: 16px; line-height: 1.6; color: #1B2733"><sc-for list="{{wbMost}}" as="m" hint-placeholder-count="3"><li><strong>{{m.name}}</strong> – {{m.n}}</li></sc-for></ol></sc-if>
-    <sc-if value="{{wbNoMost}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: #4A3F66">No one yet. Be the first!</span></sc-if>
+    <sc-if value="{{s.hasMost}}" hint-placeholder-val="{{ false }}"><ol style="margin: 0; padding-left: 24px; font-size: 16px; line-height: 1.6; color: #1B2733"><sc-for list="{{s.most}}" as="m" hint-placeholder-count="3"><li><strong>{{m.name}}</strong> – {{m.n}}</li></sc-for></ol></sc-if>
+    <sc-if value="{{s.noMost}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: #4A3F66">No one yet.</span></sc-if>
   </div>
-  <span style="font-size: 15px; font-weight: 600; color: #4C2A9E">📅 {{wbUpdated}}</span>
-</div>
+</div></sc-for>
       <a href="flashcards.html" style="align-self: flex-start; margin-top: 24px; padding: 14px 22px; border-radius: 10px; background: #0B233C; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
   </div>
 
@@ -221,19 +221,25 @@ function __mchDark(set) {
   return on;
 }
 
-const WINNERS = { updated: '', first: {}, fast: {}, most: [], latest: [] };
+const WINNERS = { updated: '', first: {}, fast: {}, most1: [], most2: [], latest: [] };
 const XW_TITLES = [["measurement","Measurement (Ch 2)"],["elements","55 Elements (Ch 3 & 4)"],["ions-honors","Polyatomic Ions – Honors (Ch 5)"],["ions-cp1","Polyatomic Ions – CP1 (Ch 5)"],["naming","Naming Compounds (Ch 5)"],["reactions","Reactions (Ch 6 & 7)"],["mole","The Mole (Ch 8)"],["stoichiometry","Stoichiometry (Ch 9)"],["energy","Energy (Ch 10)"],["electrons","Electron Configurations (Ch 11)"],["bonding","Chemical Bonding (Ch 12)"],["gases","Gases (Ch 13)"],["liquids-solids","Liquids & Solids (Ch 14)"],["solutions","Solutions (Ch 15)"],["year-honors","Whole Year – Honors"],["year-cp1","Whole Year – CP1"],["sudoku-c","Chemistry Sudoku (C elements)"]];
 
 class Component extends DCLogic {
   renderVals() {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
-    const rows = XW_TITLES.filter(([id]) => WINNERS.first[id] || WINNERS.fast[id]);
+    const S2 = ['energy', 'electrons', 'bonding', 'gases', 'liquids-solids', 'solutions', 'year-honors', 'year-cp1', 'sudoku-c'];
+    const sem = (two) => {
+      const rows = XW_TITLES.filter(([id]) => S2.includes(id) === two && (WINNERS.first[id] || WINNERS.fast[id]));
+      const most = (two ? WINNERS.most2 : WINNERS.most1) || [];
+      return { name: two ? '🏆 Semester 2' : '🏆 Semester 1', which: two ? 'Chapters 10–15, the whole-year crosswords and the sudoku' : 'Chapters 2–9',
+        rows: rows.map(([id, title]) => ({ title, href: id === 'sudoku-c' ? 'sudoku.html' : 'crossword.html?p=' + id, first: WINNERS.first[id] || '—', fast: WINNERS.fast[id] ? WINNERS.fast[id][0] + ' · ' + WINNERS.fast[id][1] : '—' })),
+        any: rows.length > 0, none: rows.length === 0,
+        most: most.map(([name, n]) => ({ name, n: n + (n === 1 ? ' puzzle' : ' puzzles') })), hasMost: most.length > 0, noMost: most.length === 0 };
+    };
+    const now = new Date(), sem2 = now.getMonth() < 6;
     return Object.assign(base, {
-      wbRows: rows.map(([id, title]) => ({ title, href: id === 'sudoku-c' ? 'sudoku.html' : 'crossword.html?p=' + id, first: WINNERS.first[id] || '—', fast: WINNERS.fast[id] ? WINNERS.fast[id][0] + ' · ' + WINNERS.fast[id][1] : '—' })),
-      wbAny: rows.length > 0, wbNone: rows.length === 0,
-      wbMost: WINNERS.most.map(([name, n]) => ({ name, n: n + (n === 1 ? ' puzzle' : ' puzzles') })),
-      wbHasMost: WINNERS.most.length > 0, wbNoMost: WINNERS.most.length === 0,
+      sems: sem2 ? [sem(true), sem(false)] : [sem(false), sem(true)],
       wbUpdated: (WINNERS.updated ? 'Last updated ' + WINNERS.updated + '. ' : '') + 'New winners are posted every Friday morning by 9 AM.'
     });
   }
