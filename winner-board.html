@@ -230,6 +230,7 @@ class Component extends DCLogic {
     const base = { toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark' };
     base.szHref = (() => { const d = new Date(), m = d.getMonth(); return (m >= 6 && m < 11) || (m === 11 && d.getDate() < 19) ? 1 : 2; })() === 1 ? 'study-zone-1.html' : 'study-zone-2.html';
     base.szHref = (() => { const d = new Date(), m = d.getMonth(); return (m >= 6 && m < 11) || (m === 11 && d.getDate() < 19) ? 1 : 2; })() === 1 ? 'study-zone-1.html' : 'study-zone-2.html';
+    base.szHref = (() => { const d = new Date(), m = d.getMonth(); return (m >= 6 && m < 11) || (m === 11 && d.getDate() < 19) ? 1 : 2; })() === 1 ? 'study-zone-1.html' : 'study-zone-2.html';
     const S2 = ['energy', 'electrons', 'bonding', 'gases', 'liquids-solids', 'solutions', 'year-honors', 'year-cp1', 'sudoku-c'];
     const sem = (two) => {
       const rows = XW_TITLES.filter(([id]) => S2.includes(id) === two && (WINNERS.first[id] || WINNERS.fast[id]));
