@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Gases – CP1 · Practice · MoeChemistry</title>
+<title>Gases · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -100,6 +100,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -134,7 +142,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-2.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 13 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Gases – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Gases – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 13 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -145,6 +153,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         Round each answer to the correct number of sig figs. Each <strong>Show work</strong> has a diagram to help you picture what the gas is doing.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Problems 1–13</h2>
@@ -881,6 +894,29 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div class="honcard" style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">28</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Oxygen gas is a light blue color, chlorine gas will expand to fill the entire container that it is placed in, hydrogen has a density of 0.08988 g/L, and fluorine gas is highly reactive. Which of these statements is a chemical property?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h28_o0.cls}}" onClick="{{h28_o0.pick}}">Oxygen gas is a light blue color.</button>
+            <button type="button" class="{{h28_o1.cls}}" onClick="{{h28_o1.pick}}">Chlorine gas expands to fill its container.</button>
+            <button type="button" class="{{h28_o2.cls}}" onClick="{{h28_o2.pick}}">Hydrogen has a density of 0.08988 g/L.</button>
+            <button type="button" class="{{h28_o3.cls}}" onClick="{{h28_o3.pick}}">Fluorine gas is highly reactive.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h28.check}}">Check</button><button type="button" class="btn2" onClick="{{h28.toggle}}">{{h28.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h28.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h28.okmsg}}</div></sc-if>
+          <sc-if value="{{h28.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h28.fb}}</div></sc-if>
+          <sc-if value="{{h28.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Fluorine gas is highly reactive.</strong></span>
+              <span>A <strong>chemical property</strong> describes how a substance reacts and turns into a new substance. Being highly reactive is about reacting, so that’s chemical.</span><span>The others are <strong>physical properties</strong>: color, filling a container and density can all be seen or measured without changing the gas into something new.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Possible bonus type of problem</h2>
       <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
         <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">27*</span>
@@ -901,6 +937,25 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div class="honcard" style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">29*</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">If 123 mL HSiCl₃ (density = 1.34 g/mL) is isolated when 95,000 mL HCl(g) at 101.3 kPa and 22 °C is used, what is the percent yield of HSiCl₃?<br>Si(s) + 3HCl(g) → HSiCl₃(l) + H₂(g)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{h29.val}}" onChange="{{h29.onInput}}" onKeyDown="{{h29.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">%</span>
+            <button type="button" class="btn" onClick="{{h29.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h29.toggle}}">{{h29.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h29.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h29.okmsg}}</div></sc-if>
+          <sc-if value="{{h29.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h29.fb}}</div></sc-if>
+          <sc-if value="{{h29.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 93%</strong></span>
+              <span>Si + 3HCl → HSiCl₃ + H₂. Find the moles of HCl gas with PV = nRT, then use the mole ratio to get the theoretical mass of HSiCl₃. The actual mass comes from the liquid’s volume and density.</span><div class="c13flow"><span class="c13box">95,000 mL HCl</span><span class="c13op"><span>PV = nRT</span><span class="c13arr">→</span></span><span class="c13box">3.92 mol HCl</span><span class="c13op"><span>1 HSiCl₃ : 3 HCl</span><span class="c13arr">→</span></span><span class="c13box">1.31 mol HSiCl₃</span><span class="c13op"><span>× 135.4 g/mol</span><span class="c13arr">→</span></span><span class="c13box">177 g (theoretical)</span></div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">P = 101.3 kPa = 1.00 atm, &nbsp; V = 95.0 L, &nbsp; T = 22 + 273 = 295 K &nbsp;&nbsp; n = <span class="fr"><span>(1.00 atm)(95.0 L)</span><span>(0.0821)(295 K)</span></span> = 3.92 mol HCl</div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">Actual: 123 mL × <span class="fr"><span>1.34 g</span><span>1 mL</span></span> = 165 g &nbsp;&nbsp; % yield = <span class="fr"><span>165 g</span><span>177 g</span></span> × 100 = <strong>93%</strong></div><span>95,000 mL has 2 sig figs (the zeros have no decimal point), so the answer has 2 sig figs.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
         <a href="study-zone-2.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
         <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
@@ -974,14 +1029,16 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
   // Start over, or picking a different class or topic on a drill, starts the time on this page over (My Progress keeps the total)
   document.addEventListener('click', (ev) => {
     const b = ev.target && ev.target.closest ? ev.target.closest('button, a') : null; if (!b) return;
-    const fresh = /^\s*Start over/i.test(b.textContent || '') ||
-      ((b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
+    const fresh = /^\s*Start over/i.test(b.textContent || '') || (STEM.indexOf('Drill') === 0 &&
+      (b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
     if (fresh) setTimeout(() => { secs = 0; put(KEYT, '0'); paint(); }, 0);
   }, true);
 })();
 // mch-timer-end
 
 const QS = {
+ "h28": {"kind": "mc", "ans": 3, "n": 4, "hasHow": true, "fb": ["Color can be seen without changing the gas, so it’s a physical property.", "Filling a container is how every gas behaves. Nothing new forms, so it’s physical.", "Density is measured without changing the substance, so it’s physical.", ""], "id": "h28", "hon": true},
+ "h29": {"kind": "num", "val": 93.07344460161038, "sf": 2, "hasHow": true, "sfmsg": "Right number! 95,000 mL has only 2 sig figs (trailing zeros with no decimal point), so round to 2 sig figs: 93%.", "traps": [[31.024481533870123, "Use the mole ratio: 3 mol HCl make 1 mol HSiCl₃, so divide the moles of HCl by 3."], [6.941070444865857, "Gas law temperatures must be in kelvins: 22 °C + 273 = 295 K."], [69.45779447881371, "The 123 mL is a volume. Use the density to change it to grams: 123 mL × 1.34 g/mL = 165 g."], [107.4420318577849, "Flip it: percent yield = actual ÷ theoretical × 100."], [0.9187901737572595, "Change 101.3 kPa to atm first: 101.3 kPa = 1.00 atm."]], "id": "h29", "hon": true},
  "q1": {
   "id": "q1",
   "kind": "num",
@@ -1959,7 +2016,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewGasesCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -2041,7 +2100,16 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon || !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };

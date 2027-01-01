@@ -354,8 +354,8 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
   // Start over, or picking a different class or topic on a drill, starts the time on this page over (My Progress keeps the total)
   document.addEventListener('click', (ev) => {
     const b = ev.target && ev.target.closest ? ev.target.closest('button, a') : null; if (!b) return;
-    const fresh = /^\s*Start over/i.test(b.textContent || '') ||
-      ((b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
+    const fresh = /^\s*Start over/i.test(b.textContent || '') || (STEM.indexOf('Drill') === 0 &&
+      (b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
     if (fresh) setTimeout(() => { secs = 0; put(KEYT, '0'); paint(); }, 0);
   }, true);
 })();
