@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Reactions – CP1 · Practice · MoeChemistry</title>
+<title>Reactions · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -109,6 +109,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -143,7 +151,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-1.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 6–7 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Reactions – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Reactions – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 6–7 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -154,6 +162,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         Leave a coefficient blank empty when it would be 1. Type formulas with plain numbers, like Na2O (capital letters matter). For the choice questions, tap your answer and then tap Check.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Balancing & Writing Equations</h2>
@@ -748,6 +761,196 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">11</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">particles in solution.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Calcium nitrate solution reacts with ammonium sulfate solution. On paper, draw two beakers: show each ion as it exists in solution <strong>before</strong> the reaction, and the particles <strong>after</strong> the reaction.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{h11a.toggle}}">{{h11a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h11a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: See the description below</strong></span>
+              <span><strong>Before:</strong> the two salts dissociate into separate ions spread evenly through the water: Ca²⁺ and NO₃⁻ (two NO₃⁻ for every Ca²⁺), and NH₄⁺ and SO₄²⁻ (two NH₄⁺ for every SO₄²⁻). No ions are stuck together.</span><span><strong>After:</strong> Ca²⁺ and SO₄²⁻ have joined to form solid <strong>CaSO₄</strong>, drawn as a solid at the bottom of the beaker. NH₄⁺ and NO₃⁻ are still floating separately in the water – they are the spectator ions.</span><span>Ca(NO₃)₂(aq) + (NH₄)₂SO₄(aq) → CaSO₄(s) + 2NH₄NO₃(aq)</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> After the reaction, which particles are in the beaker? <em>Choose all that apply, then tap Check.</em></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h11b_o0.cls}}" onClick="{{h11b_o0.pick}}">Ca²⁺ ions floating in the water</button>
+            <button type="button" class="{{h11b_o1.cls}}" onClick="{{h11b_o1.pick}}">NO₃⁻ ions floating in the water</button>
+            <button type="button" class="{{h11b_o2.cls}}" onClick="{{h11b_o2.pick}}">NH₄⁺ ions floating in the water</button>
+            <button type="button" class="{{h11b_o3.cls}}" onClick="{{h11b_o3.pick}}">SO₄²⁻ ions floating in the water</button>
+            <button type="button" class="{{h11b_o4.cls}}" onClick="{{h11b_o4.pick}}">Solid CaSO₄</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h11b.check}}">Check</button><button type="button" class="btn2" onClick="{{h11b.toggle}}">{{h11b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h11b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h11b.okmsg}}</div></sc-if>
+          <sc-if value="{{h11b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h11b.fb}}</div></sc-if>
+          <sc-if value="{{h11b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: NO₃⁻ ions, NH₄⁺ ions and solid CaSO₄</strong></span>
+              <span>Calcium sulfate is insoluble, so Ca²⁺ and SO₄²⁻ come out of solution as solid CaSO₄. NH₄⁺ and NO₃⁻ stay dissolved: they are the spectator ions.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">12</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Redox reactions.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Is this a redox reaction? Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h12a_o0.cls}}" onClick="{{h12a_o0.pick}}">Yes – zinc loses electrons and copper gains electrons.</button>
+            <button type="button" class="{{h12a_o1.cls}}" onClick="{{h12a_o1.pick}}">Yes – the sulfate ion loses electrons and zinc gains electrons.</button>
+            <button type="button" class="{{h12a_o2.cls}}" onClick="{{h12a_o2.pick}}">No – a single replacement reaction never transfers electrons.</button>
+            <button type="button" class="{{h12a_o3.cls}}" onClick="{{h12a_o3.pick}}">No – none of the charges change.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h12a.check}}">Check</button><button type="button" class="btn2" onClick="{{h12a.toggle}}">{{h12a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h12a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h12a.okmsg}}</div></sc-if>
+          <sc-if value="{{h12a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h12a.fb}}</div></sc-if>
+          <sc-if value="{{h12a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Yes: Zn is oxidized and Cu is reduced</strong></span>
+              <span>Zinc goes from 0 (the element) to 2+ in ZnSO₄: it loses 2 electrons, so it is <strong>oxidized</strong>. Copper goes from 2+ in CuSO₄ to 0 (the element): it gains 2 electrons, so it is <strong>reduced</strong>.</span><span>Sulfate (SO₄²⁻) is the same on both sides, so it is a spectator. Every single replacement reaction is a redox reaction.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Which element is oxidized, and which is reduced?</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Oxidized: <input type="text" class="blank wide" value="{{h12b_b0.val}}" onChange="{{h12b_b0.onInput}}" onKeyDown="{{h12b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">&nbsp;&nbsp;Reduced: <input type="text" class="blank wide" value="{{h12b_b1.val}}" onChange="{{h12b_b1.onInput}}" onKeyDown="{{h12b.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h12b.check}}">Check</button><button type="button" class="btn2" onClick="{{h12b.toggle}}">{{h12b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h12b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h12b.okmsg}}</div></sc-if>
+          <sc-if value="{{h12b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h12b.fb}}</div></sc-if>
+          <sc-if value="{{h12b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Oxidized: zinc. Reduced: copper.</strong></span>
+              <span><strong>OIL RIG</strong>: Oxidation Is Loss, Reduction Is Gain (of electrons). Zn: 0 → 2+ (loses 2 e⁻). Cu: 2+ → 0 (gains 2 e⁻).</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> In Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g), which element is oxidized?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{h12c_o0.cls}}" onClick="{{h12c_o0.pick}}" style="width: auto; display: inline-block">Mg</button>
+            <button type="button" class="{{h12c_o1.cls}}" onClick="{{h12c_o1.pick}}" style="width: auto; display: inline-block">H</button>
+            <button type="button" class="{{h12c_o2.cls}}" onClick="{{h12c_o2.pick}}" style="width: auto; display: inline-block">Cl</button>
+            <button type="button" class="{{h12c_o3.cls}}" onClick="{{h12c_o3.pick}}" style="width: auto; display: inline-block">Nothing is oxidized.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h12c.check}}">Check</button><button type="button" class="btn2" onClick="{{h12c.toggle}}">{{h12c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h12c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h12c.okmsg}}</div></sc-if>
+          <sc-if value="{{h12c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h12c.fb}}</div></sc-if>
+          <sc-if value="{{h12c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Mg</strong></span>
+              <span>Magnesium goes from 0 to 2+ in MgCl₂: it loses electrons, so it is oxidized. Hydrogen goes from 1+ in HCl to 0 in H₂: it is reduced. Chloride stays 1− (a spectator).</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">13</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Equilibrium.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> This reaction takes place in a closed container: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Is it an example of equilibrium? How do you know?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h13a_o0.cls}}" onClick="{{h13a_o0.pick}}">Yes – the double arrow shows the reaction is reversible.</button>
+            <button type="button" class="{{h13a_o1.cls}}" onClick="{{h13a_o1.pick}}">Yes – equal amounts of N₂, H₂ and NH₃ are present.</button>
+            <button type="button" class="{{h13a_o2.cls}}" onClick="{{h13a_o2.pick}}">No – all of the reactants turn into product.</button>
+            <button type="button" class="{{h13a_o3.cls}}" onClick="{{h13a_o3.pick}}">No – it is a synthesis reaction.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h13a.check}}">Check</button><button type="button" class="btn2" onClick="{{h13a.toggle}}">{{h13a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h13a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h13a.okmsg}}</div></sc-if>
+          <sc-if value="{{h13a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h13a.fb}}</div></sc-if>
+          <sc-if value="{{h13a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Yes: the double arrow (⇌) shows it is reversible</strong></span>
+              <span>The equilibrium arrows tell you the reaction goes both ways. In a closed container, NH₃ forms and also breaks back down into N₂ and H₂.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> What does the double arrow (⇌) mean in this reaction?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h13b_o0.cls}}" onClick="{{h13b_o0.pick}}">The reaction goes in both the forward and the reverse directions.</button>
+            <button type="button" class="{{h13b_o1.cls}}" onClick="{{h13b_o1.pick}}">The reaction only happens when it is heated.</button>
+            <button type="button" class="{{h13b_o2.cls}}" onClick="{{h13b_o2.pick}}">The reactants and products are present in equal amounts.</button>
+            <button type="button" class="{{h13b_o3.cls}}" onClick="{{h13b_o3.pick}}">The reaction goes forward and then stops.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h13b.check}}">Check</button><button type="button" class="btn2" onClick="{{h13b.toggle}}">{{h13b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h13b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h13b.okmsg}}</div></sc-if>
+          <sc-if value="{{h13b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h13b.fb}}</div></sc-if>
+          <sc-if value="{{h13b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: The reaction goes both forward and in reverse</strong></span>
+              <span>Forward: N₂ and H₂ make NH₃. Reverse: NH₃ breaks back down into N₂ and H₂. Both happen at the same time.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> At equilibrium, what is equal?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h13c_o0.cls}}" onClick="{{h13c_o0.pick}}">The rates of the forward and reverse reactions</button>
+            <button type="button" class="{{h13c_o1.cls}}" onClick="{{h13c_o1.pick}}">The concentrations of the reactants and the products</button>
+            <button type="button" class="{{h13c_o2.cls}}" onClick="{{h13c_o2.pick}}">The masses of the reactants and the products</button>
+            <button type="button" class="{{h13c_o3.cls}}" onClick="{{h13c_o3.pick}}">The number of molecules on each side of the equation</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h13c.check}}">Check</button><button type="button" class="btn2" onClick="{{h13c.toggle}}">{{h13c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h13c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h13c.okmsg}}</div></sc-if>
+          <sc-if value="{{h13c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h13c.fb}}</div></sc-if>
+          <sc-if value="{{h13c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: The rates of the forward and reverse reactions</strong></span>
+              <span>At equilibrium the forward and reverse reactions happen at the <strong>same rate</strong>, so the concentrations of reactants and products stay <strong>constant</strong> – but they are usually not equal to each other.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">14</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Classify this reaction as two types of reactions: 4NH₃(g) + 3O₂(g) → 2N₂(g) + 6H₂O(g) <em>Choose all that apply, then tap Check.</em></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h14_o0.cls}}" onClick="{{h14_o0.pick}}">Synthesis</button>
+            <button type="button" class="{{h14_o1.cls}}" onClick="{{h14_o1.pick}}">Decomposition</button>
+            <button type="button" class="{{h14_o2.cls}}" onClick="{{h14_o2.pick}}">Single replacement</button>
+            <button type="button" class="{{h14_o3.cls}}" onClick="{{h14_o3.pick}}">Double replacement</button>
+            <button type="button" class="{{h14_o4.cls}}" onClick="{{h14_o4.pick}}">Combustion</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h14.check}}">Check</button><button type="button" class="btn2" onClick="{{h14.toggle}}">{{h14.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h14.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h14.okmsg}}</div></sc-if>
+          <sc-if value="{{h14.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h14.fb}}</div></sc-if>
+          <sc-if value="{{h14.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Single replacement and combustion</strong></span>
+              <span><strong>Single replacement:</strong> an element (O₂) replaces another element (N) in a compound: oxygen takes the hydrogen, and nitrogen is left as the element N₂.</span><span><strong>Combustion:</strong> a substance reacts with oxygen gas. Combustion isn’t only a hydrocarbon burning – any reaction that uses up O₂ is a combustion reaction.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
         <a href="study-zone-1.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
         <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
@@ -829,6 +1032,15 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 // mch-timer-end
 
 const QS = {
+ "h11a": {"kind": "write", "btn": "Show answer", "hasHow": true, "id": "h11a", "hon": true},
+ "h11b": {"kind": "multi", "ans": [1, 2, 4], "n": 5, "fb": ["The Ca²⁺ ions joined with SO₄²⁻ to make the solid.", "", "", "The SO₄²⁻ ions joined with Ca²⁺ to make the solid.", ""], "missmsg": "You found some of them, but not all. There are 3.", "hasHow": true, "id": "h11b", "hon": true},
+ "h12a": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "Sulfate is SO₄²⁻ on both sides, so it doesn’t change.", "Single replacement reactions always transfer electrons: one element goes from 0 to an ion, the other from an ion to 0.", "Look again: zinc goes from 0 to 2+ and copper goes from 2+ to 0."], "hasHow": true, "id": "h12a", "hon": true},
+ "h12b": {"kind": "blanks", "blanks": [{"type": "word", "acc": ["zn", "zinc"], "traps": [["cu", "Copper gains electrons (2+ → 0), so it is reduced."], ["copper", "Copper gains electrons (2+ → 0), so it is reduced."]], "nomsg": "Oxidized = loses electrons (its charge goes up)."}, {"type": "word", "acc": ["cu", "copper", "cu2+", "cu+2"], "traps": [["zn", "Zinc loses electrons (0 → 2+), so it is oxidized."], ["zinc", "Zinc loses electrons (0 → 2+), so it is oxidized."]], "nomsg": "Reduced = gains electrons (its charge goes down)."}], "hasHow": true, "id": "h12b", "hon": true},
+ "h12c": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "Hydrogen goes from 1+ to 0, so it gains electrons: it is reduced.", "Chlorine is 1− in HCl and 1− in MgCl₂, so it doesn’t change.", "Magnesium’s charge changes from 0 to 2+."], "hasHow": true, "id": "h12c", "hon": true},
+ "h13a": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "Equilibrium doesn’t mean equal amounts. The arrows are what tell you.", "With the double arrow, the reaction never goes all the way to products.", "It is a synthesis reaction, and it can still be at equilibrium. Look at the arrow."], "hasHow": true, "id": "h13a", "hon": true},
+ "h13b": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "The arrow says nothing about heating.", "The amounts stay constant at equilibrium, but they are usually not equal.", "It keeps going both ways; it doesn’t stop."], "hasHow": true, "id": "h13b", "hon": true},
+ "h13c": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "The concentrations stay constant, but they are usually not equal.", "The masses stay constant, but they aren’t equal to each other.", "Here 4 molecules of reactants make 2 of product, so the numbers aren’t equal."], "hasHow": true, "id": "h13c", "hon": true},
+ "h14": {"kind": "multi", "ans": [2, 4], "n": 5, "fb": ["Two reactants make two products, so it isn’t synthesis.", "There are two reactants, so it isn’t decomposition.", "", "Only one compound trades a partner here; O₂ is an element.", ""], "missmsg": "You found one. There are 2 types.", "hasHow": true, "id": "h14", "hon": true},
  "q1a": {
   "id": "q1a",
   "kind": "blanks",
@@ -1707,7 +1919,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewReactCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -1789,7 +2003,17 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    const CPO = (typeof CP1_ONLY !== 'undefined') ? CP1_ONLY : [];
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon ? CPO.indexOf(k) < 0 : !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };

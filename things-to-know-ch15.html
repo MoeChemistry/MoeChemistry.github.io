@@ -148,6 +148,7 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Solutions</h2>
       <button type="button" class="{{k0.cls}}" onClick="{{k0.toggle}}" aria-pressed="{{k0.pressed}}"><span class="bx">{{k0.mark}}</span><span class="tx">I understand what <strong>solutions, solvents and solutes</strong> are.</span></button>
       <button type="button" class="{{k1.cls}}" onClick="{{k1.toggle}}" aria-pressed="{{k1.pressed}}"><span class="bx">{{k1.mark}}</span><span class="tx">I understand the <strong>energy changes</strong> that happen when a solution forms.</span></button>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h2.cls}}" onClick="{{h2.toggle}}" aria-pressed="{{h2.pressed}}"><span class="bx">{{h2.mark}}</span><span class="tx">I can explain what happens when an <strong>ionic solid</strong> dissolves in water (it breaks apart into ions) and when a <strong>molecular solid</strong> dissolves (the molecules stay whole).</span></button></sc-if>
       <button type="button" class="{{k2.cls}}" onClick="{{k2.toggle}}" aria-pressed="{{k2.pressed}}"><span class="bx">{{k2.mark}}</span><span class="tx">I know what <strong>“like dissolves like”</strong> means and can apply it.</span></button>
       <button type="button" class="{{k3.cls}}" onClick="{{k3.toggle}}" aria-pressed="{{k3.pressed}}"><span class="bx">{{k3.mark}}</span><span class="tx">I understand <strong>saturated, unsaturated, supersaturated, concentrated</strong> and <strong>dilute</strong> solutions.</span></button>
       <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h0.cls}}" onClick="{{h0.toggle}}" aria-pressed="{{h0.pressed}}"><span class="bx">{{h0.mark}}</span><span class="tx">I can use a <strong>solubility curve</strong> to tell if a solution is saturated, unsaturated or supersaturated.</span></button></sc-if>
@@ -180,7 +181,7 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
-const HIDS = ["h0", "h1"];
+const HIDS = ["h0", "h1", "h2"];
 const IDS = ["k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8", "k9", "k10", "k11", "k12"];
 const KEY = "mch-ttk-Ch15";
 function __mchDark(set) {

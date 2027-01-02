@@ -89,6 +89,15 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 .so-btn{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}html.dark .so-btn{background:#17212C!important;color:#E6EDF5!important;border-color:#4A5D72!important}html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
+.tk .honbadge{margin-left:8px}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -130,6 +139,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
   </section>
   <div style="max-width: 900px; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-direction: column; gap: 10px">
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2 so-btn" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">Start over unchecks <strong>everything</strong> on this list.</span></div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
+      </div>
       <div role="status" aria-live="polite" style="display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border-radius: 12px; background: #EEF4FB; border: 1px solid #C9DAEE"><div style="font-size: 18px; font-weight: 700; color: #0B233C">You know <span>{{done}}</span> of <span>{{total}}</span></div><div class="tk-bar"><div class="tk-fill" style="width: {{pct}}"></div></div><div style="font-size: 15px; color: #3A4756">{{msg}}</div></div>
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Matter</h2>
       <button type="button" class="{{k0.cls}}" onClick="{{k0.toggle}}" aria-pressed="{{k0.pressed}}"><span class="bx">{{k0.mark}}</span><span class="tx">I know the <strong>states of matter</strong> (solid, liquid, gas).</span></button>
@@ -155,6 +169,9 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
       <button type="button" class="{{k17.cls}}" onClick="{{k17.toggle}}" aria-pressed="{{k17.pressed}}"><span class="bx">{{k17.mark}}</span><span class="tx">I know the <strong>charge each family</strong> forms.</span></button>
       <button type="button" class="{{k18.cls}}" onClick="{{k18.toggle}}" aria-pressed="{{k18.pressed}}"><span class="bx">{{k18.mark}}</span><span class="tx">I can write the <strong>formula for a simple ionic compound</strong>.</span></button>
       <button type="button" class="{{k19.cls}}" onClick="{{k19.toggle}}" aria-pressed="{{k19.pressed}}"><span class="bx">{{k19.mark}}</span><span class="tx">I can count the <strong>atoms of each element</strong> in a formula, including parentheses (like the 12 oxygen atoms in Al<sub>2</sub>(CrO<sub>4</sub>)<sub>3</sub>).</span></button>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Nuclear chemistry</h2></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h0.cls}}" onClick="{{h0.toggle}}" aria-pressed="{{h0.pressed}}"><span class="bx">{{h0.mark}}</span><span class="tx">I know the three types of <strong>nuclear radiation</strong> – alpha (a helium nucleus), beta (an electron) and gamma (energy) – and which is the most and least penetrating.</span></button></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h1.cls}}" onClick="{{h1.toggle}}" aria-pressed="{{h1.pressed}}"><span class="bx">{{h1.mark}}</span><span class="tx">I can write and balance a <strong>nuclear equation</strong> for <strong>alpha decay</strong> and <strong>beta decay</strong>.</span></button></sc-if>
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Before the test</h2>
       <button type="button" class="{{k20.cls}}" onClick="{{k20.toggle}}" aria-pressed="{{k20.pressed}}"><span class="bx">{{k20.mark}}</span><span class="tx">I know all of the chapter vocabulary.</span></button>
       <button type="button" class="{{k21.cls}}" onClick="{{k21.toggle}}" aria-pressed="{{k21.pressed}}"><span class="bx">{{k21.mark}}</span><span class="tx">I understand the homework questions and the in-class practice problems.</span></button>
@@ -176,6 +193,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+const HIDS = ["h0", "h1"];
 const IDS = ["k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8", "k9", "k10", "k11", "k12", "k13", "k14", "k15", "k16", "k17", "k18", "k19", "k20", "k21", "k22", "k23"];
 const KEY = "mch-ttk-Ch34";
 function __mchDark(set) {
@@ -195,7 +213,9 @@ class Component extends DCLogic {
     super(props);
     let saved = {};
     try { saved = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-    this.state = { on: saved };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { on: saved, level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : '') };
   }
   save(on) { try { window.localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {} }
   renderVals() {
@@ -207,14 +227,23 @@ class Component extends DCLogic {
     if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
     const st = this.state;
     const out = {};
-    IDS.forEach(id => {
+    IDS.concat(HIDS).forEach(id => {
       const v = !!st.on[id];
       out[id] = { cls: v ? 'tk tk-on' : 'tk', mark: v ? '✓' : '', pressed: v ? 'true' : 'false',
         toggle: () => { const on = Object.assign({}, this.state.on, { [id]: !this.state.on[id] }); this.save(on); this.setState({ on }); } };
     });
-    const done = IDS.filter(id => st.on[id]).length;
-    out.done = done; out.total = IDS.length; out.pct = Math.round(done / IDS.length * 100) + '%';
-    out.msg = done === IDS.length ? 'Everything checked – you’re ready! Try the practice review to prove it.' : (done === 0 ? 'Tap each one you can already do.' : 'Study the ones that are still unchecked.');
+    const isHon = st.level === 'H', LIST = isHon ? IDS.concat(HIDS) : IDS;
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: this is the list for your class.'
+      : st.level === 'C' ? 'CP1: this is the list for your class.'
+      : 'Pick your class to see the list for your test. You can switch any time.';
+    const done = LIST.filter(id => st.on[id]).length;
+    out.done = done; out.total = LIST.length; out.pct = Math.round(done / LIST.length * 100) + '%';
+    out.msg = done === LIST.length ? 'Everything checked – you’re ready! Try the practice review to prove it.' : (done === 0 ? 'Tap each one you can already do.' : 'Study the ones that are still unchecked.');
     out.clearAll = () => { this.save({}); this.setState({ on: {} }); };
     return {
       toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', ...out };

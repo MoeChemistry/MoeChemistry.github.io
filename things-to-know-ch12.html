@@ -156,6 +156,7 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
       <button type="button" class="{{k6.cls}}" onClick="{{k6.toggle}}" aria-pressed="{{k6.pressed}}"><span class="bx">{{k6.mark}}</span><span class="tx">I can draw <strong>double and triple bonds</strong> and <strong>resonance structures</strong> (delocalized electrons), and compare the <strong>strength</strong> of single, double and triple bonds.</span></button>
       <button type="button" class="{{k7.cls}}" onClick="{{k7.toggle}}" aria-pressed="{{k7.pressed}}"><span class="bx">{{k7.mark}}</span><span class="tx">I can count the <strong>sigma and pi bonds</strong> in a molecule.</span></button>
       <button type="button" class="{{k8.cls}}" onClick="{{k8.toggle}}" aria-pressed="{{k8.pressed}}"><span class="bx">{{k8.mark}}</span><span class="tx">I know the <strong>exceptions to the octet rule</strong>: odd-electron species, fewer than an octet, more than an octet.</span></button>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h2.cls}}" onClick="{{h2.toggle}}" aria-pressed="{{h2.pressed}}"><span class="bx">{{h2.mark}}</span><span class="tx">I understand <strong>formal charge</strong> and can use it to choose the best Lewis structure.</span></button></sc-if>
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Shapes</h2>
       <button type="button" class="{{k9.cls}}" onClick="{{k9.toggle}}" aria-pressed="{{k9.pressed}}"><span class="bx">{{k9.mark}}</span><span class="tx">I understand <strong>VSEPR</strong>.</span></button>
       <button type="button" class="{{k10.cls}}" onClick="{{k10.toggle}}" aria-pressed="{{k10.pressed}}"><span class="bx">{{k10.mark}}</span><span class="tx">For a molecule, I know the <strong>electron domain geometry, molecular geometry, bond angle and polarity</strong>.</span></button>
@@ -165,6 +166,7 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
       <button type="button" class="{{k12.cls}}" onClick="{{k12.toggle}}" aria-pressed="{{k12.pressed}}"><span class="bx">{{k12.mark}}</span><span class="tx">I know what an <strong>isomer</strong> is, can draw isomers of organic molecules, and can name them (IUPAC).</span></button>
       <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h0.cls}}" onClick="{{h0.toggle}}" aria-pressed="{{h0.pressed}}"><span class="bx">{{h0.mark}}</span><span class="tx">I can name a <strong>branched alkane</strong> from its structure (IUPAC), and draw and name an <strong>isomer</strong> of it.</span></button></sc-if>
       <button type="button" class="{{k13.cls}}" onClick="{{k13.toggle}}" aria-pressed="{{k13.pressed}}"><span class="bx">{{k13.mark}}</span><span class="tx">I know the <strong>first ten hydrocarbons</strong> (alkanes, table below).</span></button>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{h3.cls}}" onClick="{{h3.toggle}}" aria-pressed="{{h3.pressed}}"><span class="bx">{{h3.mark}}</span><span class="tx">I can use the <strong>-ane, -ene and -yne</strong> endings to name hydrocarbons and write their formulas.</span></button></sc-if>
       <h2 style="margin: 18px 0 2px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; font-weight: 700; color: #0B233C">Before the test</h2>
       <button type="button" class="{{k14.cls}}" onClick="{{k14.toggle}}" aria-pressed="{{k14.pressed}}"><span class="bx">{{k14.mark}}</span><span class="tx">I know all of the chapter vocabulary.</span></button>
       <button type="button" class="{{k15.cls}}" onClick="{{k15.toggle}}" aria-pressed="{{k15.pressed}}"><span class="bx">{{k15.mark}}</span><span class="tx">I understand the homework questions and the in-class practice problems.</span></button>
@@ -186,7 +188,7 @@ html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
-const HIDS = ["h1", "h0"];
+const HIDS = ["h1", "h0", "h2", "h3"];
 const IDS = ["k0", "k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8", "k9", "k10", "k11", "k12", "k13", "k14", "k15", "k16", "k17"];
 const KEY = "mch-ttk-Ch12";
 function __mchDark(set) {

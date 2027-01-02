@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Thermochemistry – CP1 · Practice · MoeChemistry</title>
+<title>Thermochemistry · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -93,6 +93,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -127,7 +135,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-2.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 10 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Thermochemistry – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Thermochemistry – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 10 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -138,6 +146,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         The units are already there, so just type the number. Use <strong>−</strong> for a negative ΔH, and round to the correct sig figs.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Problems 1–18</h2>
@@ -644,9 +657,9 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
       </div>
-      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Extra Problems</h2>
+      <sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}"><h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Extra Problems</h2></sc-if>
       <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">22*</span>
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">{{renum0}}</span>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Determine the final temperature when 21.0 g of water at 24.9 °C mixes with 31.2 g of water at 50.8 °C.</span>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
@@ -665,7 +678,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         </div>
       </div>
       <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">23*</span>
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">{{renum1}}</span>
         <div style="font-size: 18px; line-height: 1.6; color: #1B2733">If 12.0 g of hydrogen gas reacts with 12.0 g of oxygen gas to form water, determine the enthalpy change for the reaction.<div style="margin-top: 10px; font-size: 18px; color: #0B233C"><strong>2 H₂(g) + O₂(g) → 2 H₂O(l) &nbsp;&nbsp; ΔH = −571.6 kJ</strong></div></div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
@@ -1371,7 +1384,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewThermoCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -1453,7 +1468,19 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    const CPO = (typeof CP1_ONLY !== 'undefined') ? CP1_ONLY : [];
+    out.renum0 = isHon ? '22' : '22*';
+    out.renum1 = isHon ? '23' : '23*';
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon ? CPO.indexOf(k) < 0 : !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };

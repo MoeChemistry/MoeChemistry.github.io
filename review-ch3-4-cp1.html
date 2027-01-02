@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Atoms & Matter – CP1 · Practice · MoeChemistry</title>
+<title>Atoms & Matter · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -109,6 +109,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -143,7 +151,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-1.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 3–4 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Atoms & Matter – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Atoms & Matter – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 3–4 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -154,6 +162,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         For the choice questions, tap your answer and then tap Check. Some questions let you choose more than one. Type chemical formulas with plain numbers, like Na2O.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Problems 1–15</h2>
@@ -1238,6 +1251,138 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">31</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Nuclear chemistry: alpha and beta decay.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Write a balanced nuclear equation for strontium-90 undergoing <strong>alpha decay</strong>. Give the mass number, atomic number and symbol of the new element.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>90</span><span>38</span></span><span>Sr</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> +&nbsp;&nbsp;<span style="display: inline-flex; align-items: center; gap: 4px">mass number <input type="text" class="blank" value="{{h31a_b0.val}}" onChange="{{h31a_b0.onInput}}" onKeyDown="{{h31a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> atomic number <input type="text" class="blank" value="{{h31a_b1.val}}" onChange="{{h31a_b1.onInput}}" onKeyDown="{{h31a.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> symbol <input type="text" class="blank wide" value="{{h31a_b2.val}}" onChange="{{h31a_b2.onInput}}" onKeyDown="{{h31a.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h31a.check}}">Check</button><button type="button" class="btn2" onClick="{{h31a.toggle}}">{{h31a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h31a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h31a.okmsg}}</div></sc-if>
+          <sc-if value="{{h31a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h31a.fb}}</div></sc-if>
+          <sc-if value="{{h31a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>86</span><span>36</span></span><span>Kr</span></span> (krypton-86)</strong></span>
+              <span><strong>Alpha decay</strong> gives off an alpha particle, <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> (a helium nucleus). The mass number goes down by 4 and the atomic number goes down by 2.</span><span>90 − 4 = <strong>86</strong>, 38 − 2 = <strong>36</strong>. Element 36 is krypton: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>90</span><span>38</span></span><span>Sr</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> + <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>86</span><span>36</span></span><span>Kr</span></span></span><span>Check: the mass numbers on both sides add up to the same total, and so do the atomic numbers.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Write a balanced nuclear equation for strontium-90 undergoing <strong>beta decay</strong>. Give the mass number, atomic number and symbol of the new element.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>90</span><span>38</span></span><span>Sr</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> +&nbsp;&nbsp;<span style="display: inline-flex; align-items: center; gap: 4px">mass number <input type="text" class="blank" value="{{h31b_b0.val}}" onChange="{{h31b_b0.onInput}}" onKeyDown="{{h31b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> atomic number <input type="text" class="blank" value="{{h31b_b1.val}}" onChange="{{h31b_b1.onInput}}" onKeyDown="{{h31b.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> symbol <input type="text" class="blank wide" value="{{h31b_b2.val}}" onChange="{{h31b_b2.onInput}}" onKeyDown="{{h31b.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h31b.check}}">Check</button><button type="button" class="btn2" onClick="{{h31b.toggle}}">{{h31b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h31b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h31b.okmsg}}</div></sc-if>
+          <sc-if value="{{h31b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h31b.fb}}</div></sc-if>
+          <sc-if value="{{h31b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>90</span><span>39</span></span><span>Y</span></span> (yttrium-90)</strong></span>
+              <span><strong>Beta decay</strong> gives off a beta particle, <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> (a high-energy electron). A neutron turns into a proton, so the mass number stays the same and the atomic number goes up by 1.</span><span>Mass stays <strong>90</strong>, 38 + 1 = <strong>39</strong>. Element 39 is yttrium: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>90</span><span>38</span></span><span>Sr</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> + <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>90</span><span>39</span></span><span>Y</span></span></span><span>Check: the mass numbers on both sides add up to the same total, and so do the atomic numbers.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">32</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Which type of nuclear radiation is the least harmful (from outside the body)?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{h32a_o0.cls}}" onClick="{{h32a_o0.pick}}" style="width: auto; display: inline-block">Alpha</button>
+            <button type="button" class="{{h32a_o1.cls}}" onClick="{{h32a_o1.pick}}" style="width: auto; display: inline-block">Beta</button>
+            <button type="button" class="{{h32a_o2.cls}}" onClick="{{h32a_o2.pick}}" style="width: auto; display: inline-block">Gamma</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h32a.check}}">Check</button><button type="button" class="btn2" onClick="{{h32a.toggle}}">{{h32a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h32a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h32a.okmsg}}</div></sc-if>
+          <sc-if value="{{h32a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h32a.fb}}</div></sc-if>
+          <sc-if value="{{h32a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Alpha</strong></span>
+              <span>Alpha particles are large, heavy helium nuclei, so they are the <strong>least penetrating</strong>: a sheet of paper or your skin stops them.</span><span>Beta particles get through paper but are stopped by aluminum foil or wood. Gamma rays are the most penetrating and need thick lead or concrete.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Which type of nuclear radiation has no mass and no charge?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{h32b_o0.cls}}" onClick="{{h32b_o0.pick}}" style="width: auto; display: inline-block">Alpha</button>
+            <button type="button" class="{{h32b_o1.cls}}" onClick="{{h32b_o1.pick}}" style="width: auto; display: inline-block">Beta</button>
+            <button type="button" class="{{h32b_o2.cls}}" onClick="{{h32b_o2.pick}}" style="width: auto; display: inline-block">Gamma</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h32b.check}}">Check</button><button type="button" class="btn2" onClick="{{h32b.toggle}}">{{h32b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h32b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h32b.okmsg}}</div></sc-if>
+          <sc-if value="{{h32b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h32b.fb}}</div></sc-if>
+          <sc-if value="{{h32b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Gamma</strong></span>
+              <span>A <strong>gamma ray</strong> is high-energy electromagnetic radiation, not a particle: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>0</span></span><span>γ</span></span>. An alpha particle is <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> (mass 4, charge 2+) and a beta particle is <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> (mass 0, charge 1−).</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">33</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">More practice with nuclear equations.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Carbon-14 (used to date fossils) undergoes <strong>beta decay</strong>. Give the mass number, atomic number and symbol of the new element.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>14</span><span>6</span></span><span>C</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> +&nbsp;&nbsp;<span style="display: inline-flex; align-items: center; gap: 4px">mass number <input type="text" class="blank" value="{{h33a_b0.val}}" onChange="{{h33a_b0.onInput}}" onKeyDown="{{h33a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> atomic number <input type="text" class="blank" value="{{h33a_b1.val}}" onChange="{{h33a_b1.onInput}}" onKeyDown="{{h33a.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> symbol <input type="text" class="blank wide" value="{{h33a_b2.val}}" onChange="{{h33a_b2.onInput}}" onKeyDown="{{h33a.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h33a.check}}">Check</button><button type="button" class="btn2" onClick="{{h33a.toggle}}">{{h33a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h33a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h33a.okmsg}}</div></sc-if>
+          <sc-if value="{{h33a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h33a.fb}}</div></sc-if>
+          <sc-if value="{{h33a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>14</span><span>7</span></span><span>N</span></span> (nitrogen-14)</strong></span>
+              <span><strong>Beta decay</strong> gives off a beta particle, <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> (a high-energy electron). A neutron turns into a proton, so the mass number stays the same and the atomic number goes up by 1.</span><span>Mass stays <strong>14</strong>, 6 + 1 = <strong>7</strong>. Element 7 is nitrogen: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>14</span><span>6</span></span><span>C</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>0</span><span>−1</span></span><span>e</span></span> + <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>14</span><span>7</span></span><span>N</span></span></span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Uranium-238 undergoes <strong>alpha decay</strong>. Give the mass number, atomic number and symbol of the new element.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>238</span><span>92</span></span><span>U</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> +&nbsp;&nbsp;<span style="display: inline-flex; align-items: center; gap: 4px">mass number <input type="text" class="blank" value="{{h33b_b0.val}}" onChange="{{h33b_b0.onInput}}" onKeyDown="{{h33b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> atomic number <input type="text" class="blank" value="{{h33b_b1.val}}" onChange="{{h33b_b1.onInput}}" onKeyDown="{{h33b.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> symbol <input type="text" class="blank wide" value="{{h33b_b2.val}}" onChange="{{h33b_b2.onInput}}" onKeyDown="{{h33b.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h33b.check}}">Check</button><button type="button" class="btn2" onClick="{{h33b.toggle}}">{{h33b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h33b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h33b.okmsg}}</div></sc-if>
+          <sc-if value="{{h33b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h33b.fb}}</div></sc-if>
+          <sc-if value="{{h33b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>234</span><span>90</span></span><span>Th</span></span> (thorium-234)</strong></span>
+              <span><strong>Alpha decay</strong> gives off an alpha particle, <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> (a helium nucleus). The mass number goes down by 4 and the atomic number goes down by 2.</span><span>238 − 4 = <strong>234</strong>, 92 − 2 = <strong>90</strong>. Element 90 is thorium: <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>238</span><span>92</span></span><span>U</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span> + <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>234</span><span>90</span></span><span>Th</span></span></span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> What particle is missing?&nbsp; <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>226</span><span>88</span></span><span>Ra</span></span><span style="margin: 0 6px">→</span><span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>222</span><span>86</span></span><span>Rn</span></span> + ?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{h33c_o0.cls}}" onClick="{{h33c_o0.pick}}" style="width: auto; display: inline-block">An alpha particle</button>
+            <button type="button" class="{{h33c_o1.cls}}" onClick="{{h33c_o1.pick}}" style="width: auto; display: inline-block">A beta particle</button>
+            <button type="button" class="{{h33c_o2.cls}}" onClick="{{h33c_o2.pick}}" style="width: auto; display: inline-block">A gamma ray</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h33c.check}}">Check</button><button type="button" class="btn2" onClick="{{h33c.toggle}}">{{h33c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h33c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h33c.okmsg}}</div></sc-if>
+          <sc-if value="{{h33c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h33c.fb}}</div></sc-if>
+          <sc-if value="{{h33c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: An alpha particle, <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span></strong></span>
+              <span>Mass: 226 − 222 = 4. Atomic number: 88 − 86 = 2. A particle with mass 4 and atomic number 2 is <span style="display: inline-flex; align-items: center"><span style="display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.1; margin-right: 1px"><span>4</span><span>2</span></span><span>He</span></span>, an <strong>alpha particle</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
         <a href="study-zone-1.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
         <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
@@ -1319,6 +1464,13 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 // mch-timer-end
 
 const QS = {
+ "h31a": {"kind": "blanks", "blanks": [{"acc": [86], "traps": [[90, "In alpha decay the mass number drops by 4: 90 − 4."], [94, "An alpha particle leaves, so subtract 4 from the mass number."]]}, {"acc": [36], "traps": [[40, "The atomic number goes down by 2 (an alpha particle carries 2 protons away)."], [39, "That’s beta decay. In alpha decay the atomic number drops by 2."]]}, {"type": "word", "acc": ["kr", "krypton"], "nomsg": "Use the new atomic number to find the element on the periodic table."}], "hasHow": true, "id": "h31a", "hon": true},
+ "h31b": {"kind": "blanks", "blanks": [{"acc": [90], "traps": [[86, "That’s alpha decay. A beta particle has almost no mass, so the mass number stays 90."], [89, "A beta particle’s mass number is 0, so the mass number doesn’t change."]]}, {"acc": [39], "traps": [[37, "Subtracting −1 is the same as adding 1: 38 − (−1) = 39."], [36, "That’s alpha decay. In beta decay the atomic number goes up by 1."], [38, "A neutron turns into a proton, so the atomic number goes up by 1."]]}, {"type": "word", "acc": ["y", "yttrium"], "nomsg": "Use the new atomic number to find the element on the periodic table."}], "hasHow": true, "id": "h31b", "hon": true},
+ "h32a": {"kind": "mc", "ans": 0, "n": 3, "fb": ["", "Beta particles are small, fast electrons, so they get through more than alpha particles.", "Gamma rays are the most penetrating, so they are the most harmful."], "hasHow": true, "id": "h32a", "hon": true},
+ "h32b": {"kind": "mc", "ans": 2, "n": 3, "fb": ["An alpha particle is a helium nucleus: mass 4 and a 2+ charge.", "A beta particle is an electron, so it has a 1− charge.", ""], "hasHow": true, "id": "h32b", "hon": true},
+ "h33a": {"kind": "blanks", "blanks": [{"acc": [14], "traps": [[10, "That’s alpha decay. In beta decay the mass number stays the same."]]}, {"acc": [7], "traps": [[5, "Subtracting −1 is the same as adding 1: 6 − (−1) = 7."], [4, "That’s alpha decay. In beta decay the atomic number goes up by 1."]]}, {"type": "word", "acc": ["n", "nitrogen"], "nomsg": "Use the new atomic number to find the element on the periodic table."}], "hasHow": true, "id": "h33a", "hon": true},
+ "h33b": {"kind": "blanks", "blanks": [{"acc": [234], "traps": [[236, "The alpha particle takes 4 from the mass number, not 2."], [238, "An alpha particle leaves, so subtract 4 from the mass number."]]}, {"acc": [90], "traps": [[88, "The alpha particle takes 2 protons, not 4: 92 − 2."], [93, "That’s beta decay. In alpha decay the atomic number drops by 2."]]}, {"type": "word", "acc": ["th", "thorium"], "nomsg": "Use the new atomic number to find the element on the periodic table."}], "hasHow": true, "id": "h33b", "hon": true},
+ "h33c": {"kind": "mc", "ans": 0, "n": 3, "fb": ["", "A beta particle would leave the mass the same and raise the atomic number. Here the mass drops by 4.", "A gamma ray has no mass, but the mass number dropped by 4."], "hasHow": true, "id": "h33c", "hon": true},
  "q1": {
   "id": "q1",
   "kind": "blanks",
@@ -2579,7 +2731,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewAtomsCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -2661,7 +2815,17 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    const CPO = (typeof CP1_ONLY !== 'undefined') ? CP1_ONLY : [];
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon ? CPO.indexOf(k) < 0 : !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };

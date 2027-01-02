@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nomenclature – CP1 · Practice · MoeChemistry</title>
+<title>Nomenclature · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -109,6 +109,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -143,7 +151,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-1.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 5 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Nomenclature – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Nomenclature – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 5 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -154,6 +162,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         Name each compound or write its formula, then tap Check. Names don’t care about capitals; formulas do (type Na2O, not na2o). For the choice questions, tap your answer and then tap Check.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 1 – Name or Write the Formula</h2>
@@ -434,7 +447,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
         <div class="sep"></div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}">        <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>18.</strong> Fe₂S₃</span> <input type="text" class="blank wide" value="{{q18_b0.val}}" onChange="{{q18_b0.onInput}}" onKeyDown="{{q18.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <button type="button" class="btn" onClick="{{q18.check}}">Check</button>
@@ -448,7 +461,22 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
               <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Fe), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Fe³⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">S²⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">Fe₂S₃</strong><span style="font-size: 14px; color: #4A5868">three S²⁻ (−6) → each Fe is 3+</span></div><span>Metal + nonmetal (or polyatomic ion) → ionic. Name: <strong>iron(III) sulfide</strong>. Transition metals (and tin and lead) need their charge as a Roman numeral.</span>
             </div>
           </sc-if>
-        </div>
+        </div></sc-if>
+<sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}">        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>18.</strong> Fe₂S₃ · 5H₂O</span> <input type="text" class="blank wide" value="{{h18_b0.val}}" onChange="{{h18_b0.onInput}}" onKeyDown="{{h18.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h18.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h18.toggle}}">{{h18.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h18.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h18.okmsg}}</div></sc-if>
+          <sc-if value="{{h18.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h18.fb}}</div></sc-if>
+          <sc-if value="{{h18.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: iron(III) sulfide pentahydrate</strong></span>
+              <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Fe), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Fe³⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">S²⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">Fe₂S₃</strong><span style="font-size: 14px; color: #4A5868">three S²⁻ (−6) → each Fe is 3+</span></div><span>Metal + nonmetal (or polyatomic ion) → ionic. Name: <strong>iron(III) sulfide</strong>. Transition metals (and tin and lead) need their charge as a Roman numeral.</span><span><strong>Hydrate:</strong> the “· 5H₂O” means 5 water molecules are attached to each formula unit. Name the ionic compound, then add a prefix for the number of waters + <strong>hydrate</strong>: 5 = <strong>pentahydrate</strong>.</span>
+            </div>
+          </sc-if>
+        </div></sc-if>
         <div class="sep"></div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>19.</strong> HBr</span> <input type="text" class="blank wide" value="{{q19_b0.val}}" onChange="{{q19_b0.onInput}}" onKeyDown="{{q19.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
@@ -710,7 +738,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
         <div class="sep"></div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}">        <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>35.</strong> Iron(II) bromide</span> <input type="text" class="blank wide" value="{{q35_b0.val}}" onChange="{{q35_b0.onInput}}" onKeyDown="{{q35.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <button type="button" class="btn" onClick="{{q35.check}}">Check</button>
@@ -724,7 +752,22 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
               <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Fe), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Fe²⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Br⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">FeBr₂</strong><span style="font-size: 14px; color: #4A5868">two Br⁻ balance one Fe²⁺</span></div><span>The total positive charge must equal the total negative charge. Use parentheses around a polyatomic ion when you need more than one.</span>
             </div>
           </sc-if>
-        </div>
+        </div></sc-if>
+<sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}">        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>35.</strong> Ferrous bromide</span> <input type="text" class="blank wide" value="{{h35_b0.val}}" onChange="{{h35_b0.onInput}}" onKeyDown="{{h35.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h35.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h35.toggle}}">{{h35.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h35.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h35.okmsg}}</div></sc-if>
+          <sc-if value="{{h35.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h35.fb}}</div></sc-if>
+          <sc-if value="{{h35.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: FeBr₂</strong></span>
+              <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Fe), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Fe²⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Br⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">FeBr₂</strong><span style="font-size: 14px; color: #4A5868">two Br⁻ balance one Fe²⁺</span></div><span>The total positive charge must equal the total negative charge. Use parentheses around a polyatomic ion when you need more than one.</span><span><strong>Ferrous</strong> is the Latin name for iron(II): the <strong>-ous</strong> ending is the lower charge, Fe²⁺.</span><span><strong>Latin system:</strong> the Latin root ends in <strong>-ic</strong> for the higher charge and <strong>-ous</strong> for the lower charge. Iron: ferric (Fe³⁺), ferrous (Fe²⁺). Copper: cupric (Cu²⁺), cuprous (Cu⁺). Tin: stannic (Sn⁴⁺), stannous (Sn²⁺). Lead: plumbic (Pb⁴⁺), plumbous (Pb²⁺). Gold: auric (Au³⁺), aurous (Au⁺).</span>
+            </div>
+          </sc-if>
+        </div></sc-if>
         <div class="sep"></div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>36.</strong> NaCl</span> <input type="text" class="blank wide" value="{{q36_b0.val}}" onChange="{{q36_b0.onInput}}" onKeyDown="{{q36.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
@@ -872,7 +915,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
         <div class="sep"></div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}">        <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>45.</strong> SnS₂</span> <input type="text" class="blank wide" value="{{q45_b0.val}}" onChange="{{q45_b0.onInput}}" onKeyDown="{{q45.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <button type="button" class="btn" onClick="{{q45.check}}">Check</button>
@@ -886,7 +929,22 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
               <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Sn), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Sn⁴⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">S²⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">SnS₂</strong><span style="font-size: 14px; color: #4A5868">two S²⁻ (−4) → tin is 4+</span></div><span>Metal + nonmetal (or polyatomic ion) → ionic. Name: <strong>tin(IV) sulfide</strong>. Transition metals (and tin and lead) need their charge as a Roman numeral.</span>
             </div>
           </sc-if>
-        </div>
+        </div></sc-if>
+<sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}">        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>45.</strong> SnS₂ (give both the IUPAC and the Latin name)</span> <span style="font-size: 16px; color: #4A5868">IUPAC:</span> <input type="text" class="blank wide" value="{{h45_b0.val}}" onChange="{{h45_b0.onInput}}" onKeyDown="{{h45.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> <span style="font-size: 16px; color: #4A5868">Latin:</span> <input type="text" class="blank wide" value="{{h45_b1.val}}" onChange="{{h45_b1.onInput}}" onKeyDown="{{h45.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h45.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h45.toggle}}">{{h45.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h45.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h45.okmsg}}</div></sc-if>
+          <sc-if value="{{h45.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h45.fb}}</div></sc-if>
+          <sc-if value="{{h45.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: tin(IV) sulfide; stannic sulfide</strong></span>
+              <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Sn), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Sn⁴⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">S²⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">SnS₂</strong><span style="font-size: 14px; color: #4A5868">two S²⁻ (−4) → tin is 4+</span></div><span>Metal + nonmetal (or polyatomic ion) → ionic. Name: <strong>tin(IV) sulfide</strong>. Transition metals (and tin and lead) need their charge as a Roman numeral.</span><span>Tin’s two charges are 2+ and 4+. Here tin is 4+, the higher charge, so the Latin name ends in <strong>-ic</strong>: <strong>stannic sulfide</strong>.</span><span><strong>Latin system:</strong> the Latin root ends in <strong>-ic</strong> for the higher charge and <strong>-ous</strong> for the lower charge. Iron: ferric (Fe³⁺), ferrous (Fe²⁺). Copper: cupric (Cu²⁺), cuprous (Cu⁺). Tin: stannic (Sn⁴⁺), stannous (Sn²⁺). Lead: plumbic (Pb⁴⁺), plumbous (Pb²⁺). Gold: auric (Au³⁺), aurous (Au⁺).</span>
+            </div>
+          </sc-if>
+        </div></sc-if>
         <div class="sep"></div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>46.</strong> Hydrofluoric acid</span> <input type="text" class="blank wide" value="{{q46_b0.val}}" onChange="{{q46_b0.onInput}}" onKeyDown="{{q46.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
@@ -920,7 +978,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
         <div class="sep"></div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}">        <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>48.</strong> Silver sulfate</span> <input type="text" class="blank wide" value="{{q48_b0.val}}" onChange="{{q48_b0.onInput}}" onKeyDown="{{q48.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <button type="button" class="btn" onClick="{{q48.check}}">Check</button>
@@ -934,7 +992,22 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
               <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type I</span>because it starts with Ag (only one charge, like Ag, Zn, Al and NH₄⁺).</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Ag⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">SO₄²⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">Ag₂SO₄</strong><span style="font-size: 14px; color: #4A5868">two Ag⁺ balance one SO₄²⁻</span></div><span>The total positive charge must equal the total negative charge. Use parentheses around a polyatomic ion when you need more than one.</span>
             </div>
           </sc-if>
-        </div>
+        </div></sc-if>
+<sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}">        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>48.</strong> Silver sulfate tetrahydrate</span> <input type="text" class="blank wide" value="{{h48_b0.val}}" onChange="{{h48_b0.onInput}}" onKeyDown="{{h48.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h48.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h48.toggle}}">{{h48.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h48.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h48.okmsg}}</div></sc-if>
+          <sc-if value="{{h48.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h48.fb}}</div></sc-if>
+          <sc-if value="{{h48.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Ag₂SO₄ · 4H₂O</strong></span>
+              <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type I</span>because it starts with Ag (only one charge, like Ag, Zn, Al and NH₄⁺).</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Ag⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">SO₄²⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">Ag₂SO₄</strong><span style="font-size: 14px; color: #4A5868">two Ag⁺ balance one SO₄²⁻</span></div><span>The total positive charge must equal the total negative charge. Use parentheses around a polyatomic ion when you need more than one.</span><span><strong>Hydrate:</strong> the “· 4H₂O” means 4 water molecules are attached to each formula unit. Name the ionic compound, then add a prefix for the number of waters + <strong>hydrate</strong>: 4 = <strong>tetrahydrate</strong>.</span>
+            </div>
+          </sc-if>
+        </div></sc-if>
         <div class="sep"></div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>49.</strong> Calcium bromide</span> <input type="text" class="blank wide" value="{{q49_b0.val}}" onChange="{{q49_b0.onInput}}" onKeyDown="{{q49.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
@@ -1114,7 +1187,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
         <div class="sep"></div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{notHon}}" hint-placeholder-val="{{ true }}">        <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>60.</strong> Gold(III) thiocyanate</span> <input type="text" class="blank wide" value="{{q60_b0.val}}" onChange="{{q60_b0.onInput}}" onKeyDown="{{q60.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
             <button type="button" class="btn" onClick="{{q60.check}}">Check</button>
@@ -1128,7 +1201,22 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
               <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Au), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Au³⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">SCN⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">Au(SCN)₃</strong><span style="font-size: 14px; color: #4A5868">three SCN⁻ balance one Au³⁺</span></div><span>The total positive charge must equal the total negative charge. Use parentheses around a polyatomic ion when you need more than one.</span>
             </div>
           </sc-if>
-        </div>
+        </div></sc-if>
+<sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}">        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 18px; min-width: 220px; display: inline-block"><strong>60.</strong> Auric thiocyanate</span> <input type="text" class="blank wide" value="{{h60_b0.val}}" onChange="{{h60_b0.onInput}}" onKeyDown="{{h60.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h60.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h60.toggle}}">{{h60.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h60.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h60.okmsg}}</div></sc-if>
+          <sc-if value="{{h60.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h60.fb}}</div></sc-if>
+          <sc-if value="{{h60.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Au(SCN)₃</strong></span>
+              <div style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #1B2733"><span style="display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px; background: #0B233C; color: #ffffff; font-size: 14px; font-weight: 800">Type II</span>because it starts with a metal that can have more than one charge (Au), so it needs a Roman numeral.</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; margin: 6px 0"><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">Au³⁺</span><span style="font-size: 16px; color: #4A5868">+</span><span style="padding: 6px 12px; border-radius: 9px; border: 1.5px solid #2E5C8A; background: #EEF4FB; color: #0B233C; font-weight: 700">SCN⁻</span><span style="font-size: 22px; color: #2E5C8A">→</span><strong style="font-size: 22px">Au(SCN)₃</strong><span style="font-size: 14px; color: #4A5868">three SCN⁻ balance one Au³⁺</span></div><span>The total positive charge must equal the total negative charge. Use parentheses around a polyatomic ion when you need more than one.</span><span><strong>Auric</strong> is the Latin name for gold(III): <strong>-ic</strong> is the higher charge, Au³⁺.</span><span><strong>Latin system:</strong> the Latin root ends in <strong>-ic</strong> for the higher charge and <strong>-ous</strong> for the lower charge. Iron: ferric (Fe³⁺), ferrous (Fe²⁺). Copper: cupric (Cu²⁺), cuprous (Cu⁺). Tin: stannic (Sn⁴⁺), stannous (Sn²⁺). Lead: plumbic (Pb⁴⁺), plumbous (Pb²⁺). Gold: auric (Au³⁺), aurous (Au⁺).</span>
+            </div>
+          </sc-if>
+        </div></sc-if>
       </div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 2 – Concepts</h2>
       <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
@@ -1393,7 +1481,13 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 })();
 // mch-timer-end
 
+const CP1_ONLY = ["q18", "q35", "q45", "q48", "q60"];
 const QS = {
+ "h18": {"kind": "blanks", "hasHow": true, "blanks": [{"type": "word", "wide": true, "acc": ["iron(iii)sulfidepentahydrate"], "traps": [["iron(iii)sulfide", "Don’t forget the waters: · 5H₂O adds “pentahydrate”."], ["ironsulfidepentahydrate", "Iron needs its charge as a Roman numeral: iron(III)."], ["iron(iii)sulfidehydrate", "Give the number of waters with a prefix: 5 = pentahydrate."]], "nomsg": "Name the ionic compound first, then add a prefix for the number of waters + hydrate."}], "id": "h18", "hon": true},
+ "h35": {"kind": "blanks", "hasHow": true, "blanks": [{"type": "formula", "wide": true, "acc": ["FeBr2"], "traps": [["FeBr3", "Ferrous is the lower charge of iron, Fe²⁺ (ferric is Fe³⁺)."], ["FeBr", "Ferrous is Fe²⁺, so you need 2 Br⁻."]], "nomsg": "Ferrous = iron(II). Write the ions, then balance the charges."}], "id": "h35", "hon": true},
+ "h45": {"kind": "blanks", "hasHow": true, "blanks": [{"type": "word", "wide": true, "acc": ["tin(iv)sulfide"], "traps": [["tinsulfide", "Tin needs its charge as a Roman numeral."], ["tin(ii)sulfide", "Two S²⁻ give −4, so tin is 4+: tin(IV)."]], "nomsg": "IUPAC name: the metal with its Roman numeral, then the anion."}, {"type": "word", "wide": true, "acc": ["stannicsulfide"], "traps": [["stannoussulfide", "Tin is 4+ here, its higher charge, so use -ic: stannic."], ["tin(iv)sulfide", "That’s the IUPAC name. The Latin name uses stann- with -ic or -ous."]], "nomsg": "Latin name: stann- + -ic (higher charge) or -ous (lower charge)."}], "id": "h45", "hon": true},
+ "h48": {"kind": "blanks", "hasHow": true, "blanks": [{"type": "formula", "wide": true, "acc": ["Ag2SO4·4H2O", "Ag2SO4*4H2O", "Ag2SO4.4H2O", "Ag2SO4•4H2O", "Ag2SO4-4H2O", "Ag2SO4x4H2O", "Ag2SO4X4H2O", "Ag2SO4∙4H2O", "Ag2SO4⋅4H2O"], "traps": [["Ag2SO4", "Add the waters: tetrahydrate = · 4H₂O."], ["AgSO4·4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4*4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4.4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4•4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4-4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4x4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4X4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4∙4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."], ["AgSO4⋅4H2O", "Silver is Ag⁺, so you need 2 for one SO₄²⁻."]], "nomsg": "Write the ionic formula, then a dot and 4H₂O (type it like Ag2SO4·4H2O or Ag2SO4*4H2O)."}], "id": "h48", "hon": true},
+ "h60": {"kind": "blanks", "hasHow": true, "blanks": [{"type": "formula", "wide": true, "acc": ["Au(SCN)3"], "traps": [["AuSCN", "Auric is the higher charge of gold, Au³⁺, so you need 3 SCN⁻ (aurous is Au⁺)."], ["AuSCN3", "Put parentheses around the thiocyanate: Au(SCN)₃."]], "nomsg": "Auric = gold(III). Write the ions, then balance the charges."}], "id": "h60", "hon": true},
  "q1": {
   "id": "q1",
   "kind": "blanks",
@@ -2881,7 +2975,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewNamingCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -2963,7 +3059,17 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    const CPO = (typeof CP1_ONLY !== 'undefined') ? CP1_ONLY : [];
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon ? CPO.indexOf(k) < 0 : !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
