@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Solutions – CP1 · Practice · MoeChemistry</title>
+<title>Solutions · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -103,6 +103,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -137,7 +145,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-2.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 15 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Solutions – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Solutions – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 15 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -148,6 +156,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         For the matching and choice questions, tap your answer and then tap Check. Round numbers to the correct sig figs. Each <strong>Show work</strong> has a diagram to help you picture it.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 1 – Matching</h2>
@@ -805,6 +818,67 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           </sc-if>
         </div>
       </div>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Part 5 – Solubility Curves and Beer’s Law</h2></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">25</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Use the solubility curves to answer: 20.0 g of sodium chloride is added to 100 g of water at 10 °C (no extra heat is added). Is the solution saturated, unsaturated or supersaturated?<svg viewBox="0 0 500 390" role="img" aria-label="Solubility curves for NaCl, KCl, KNO3 and KClO3 from 0 to 100 °C. NaCl is nearly flat, rising from about 36 g to about 40 g per 100 g of water." style="display: block; width: 100%; max-width: 500px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg"><line x1="60.0" y1="20" x2="60.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="60.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">0</text><line x1="102.0" y1="20" x2="102.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="102.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">10</text><line x1="144.0" y1="20" x2="144.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="144.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">20</text><line x1="186.0" y1="20" x2="186.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="186.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">30</text><line x1="228.0" y1="20" x2="228.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="228.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">40</text><line x1="270.0" y1="20" x2="270.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="270.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">50</text><line x1="312.0" y1="20" x2="312.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="312.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">60</text><line x1="354.0" y1="20" x2="354.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="354.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">70</text><line x1="396.0" y1="20" x2="396.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="396.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">80</text><line x1="438.0" y1="20" x2="438.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="438.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">90</text><line x1="480.0" y1="20" x2="480.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="480.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">100</text><line x1="60" y1="320.0" x2="480" y2="320.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0</text><line x1="60" y1="290.0" x2="480" y2="290.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="294.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">10</text><line x1="60" y1="260.0" x2="480" y2="260.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="264.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">20</text><line x1="60" y1="230.0" x2="480" y2="230.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="234.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">30</text><line x1="60" y1="200.0" x2="480" y2="200.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="204.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">40</text><line x1="60" y1="170.0" x2="480" y2="170.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="174.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">50</text><line x1="60" y1="140.0" x2="480" y2="140.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="144.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">60</text><line x1="60" y1="110.0" x2="480" y2="110.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">70</text><line x1="60" y1="80.0" x2="480" y2="80.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="84.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">80</text><line x1="60" y1="50.0" x2="480" y2="50.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="54.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">90</text><line x1="60" y1="20.0" x2="480" y2="20.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="24.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">100</text><rect x="60" y="20" width="420" height="300" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M60.0,212.9 L144.0,212.0 L228.0,210.2 L312.0,208.1 L396.0,204.8 L480.0,200.6" fill="none" stroke="#2B8CD6" stroke-width="3" stroke-linejoin="round"/><text x="303.6" y="227.0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2B8CD6">NaCl</text><path d="M60.0,237.2 L144.0,218.0 L228.0,200.0 L312.0,183.5 L396.0,166.7 L480.0,149.9" fill="none" stroke="#1E5AA8" stroke-width="3" stroke-linejoin="round"/><text x="278.4" y="179.0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1E5AA8">KCl</text><path d="M60.0,280.1 L102.0,257.3 L144.0,225.2 L186.0,182.6 L228.0,128.3 L270.0,63.5 L291.0,27.5" fill="none" stroke="#1E7A46" stroke-width="3" stroke-linejoin="round"/><text x="299.4" y="41.0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1E7A46">KNO₃</text><path d="M60.0,310.1 L144.0,298.1 L228.0,278.3 L312.0,248.6 L396.0,207.5 L480.0,151.1" fill="none" stroke="#B0630C" stroke-width="3" stroke-linejoin="round"/><text x="412.8" y="230.0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#B0630C">KClO₃</text><text x="270.0" y="364" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="currentColor">Temperature (°C)</text><text x="18" y="170.0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="currentColor" transform="rotate(-90 18 170.0)">Solubility (g of salt per 100 g H₂O)</text></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h25_o0.cls}}" onClick="{{h25_o0.pick}}">Saturated</button>
+            <button type="button" class="{{h25_o1.cls}}" onClick="{{h25_o1.pick}}">Unsaturated</button>
+            <button type="button" class="{{h25_o2.cls}}" onClick="{{h25_o2.pick}}">Supersaturated</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h25.check}}">Check</button><button type="button" class="btn2" onClick="{{h25.toggle}}">{{h25.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h25.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h25.okmsg}}</div></sc-if>
+          <sc-if value="{{h25.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h25.fb}}</div></sc-if>
+          <sc-if value="{{h25.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Unsaturated</strong></span>
+              <span>Read the NaCl curve at 10 °C: about 36 g of NaCl can dissolve in 100 g of water.</span><span>20.0 g is less than 36 g, so more could still dissolve. The solution is <strong>unsaturated</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">26</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Use the calibration curve for a yellow dye. A student found the absorbance of a yellow Powerade drink to be 0.115. What is the concentration of yellow dye in the Powerade (in micromolar)?<svg viewBox="0 0 500 390" role="img" aria-label="Beer’s law calibration curve for a yellow dye: absorbance versus concentration from 0 to 30 micromolar is a straight line through the origin, y = 0.027x." style="display: block; width: 100%; max-width: 500px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg"><line x1="60.0" y1="20" x2="60.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="60.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">0</text><line x1="130.0" y1="20" x2="130.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="130.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">5</text><line x1="200.0" y1="20" x2="200.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="200.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">10</text><line x1="270.0" y1="20" x2="270.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="270.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">15</text><line x1="340.0" y1="20" x2="340.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="340.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">20</text><line x1="410.0" y1="20" x2="410.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="410.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">25</text><line x1="480.0" y1="20" x2="480.0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><text x="480.0" y="340" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">30</text><line x1="60" y1="320.0" x2="480" y2="320.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.0</text><line x1="60" y1="282.5" x2="480" y2="282.5" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="286.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.1</text><line x1="60" y1="245.0" x2="480" y2="245.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="249.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.2</text><line x1="60" y1="207.5" x2="480" y2="207.5" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="211.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.3</text><line x1="60" y1="170.0" x2="480" y2="170.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="174.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.4</text><line x1="60" y1="132.5" x2="480" y2="132.5" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="136.5" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.5</text><line x1="60" y1="95.00000000000003" x2="480" y2="95.00000000000003" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="99.00000000000003" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.6</text><line x1="60" y1="57.50000000000006" x2="480" y2="57.50000000000006" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="61.50000000000006" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.7</text><line x1="60" y1="20.0" x2="480" y2="20.0" stroke="currentColor" stroke-opacity="0.15"/><text x="52" y="24.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="currentColor">0.8</text><rect x="60" y="20" width="420" height="300" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="60.0" y1="320.0" x2="466.0" y2="26.375" stroke="#B0630C" stroke-width="2.5"/><rect x="55.0" y="315.0" width="10" height="10" transform="rotate(45 60.0 320.0)" fill="currentColor"/><rect x="94.19999999999999" y="286.65" width="10" height="10" transform="rotate(45 99.19999999999999 291.65)" fill="currentColor"/><rect x="133.39999999999998" y="258.3" width="10" height="10" transform="rotate(45 138.39999999999998 263.3)" fill="currentColor"/><rect x="172.60000000000002" y="229.95" width="10" height="10" transform="rotate(45 177.60000000000002 234.95)" fill="currentColor"/><rect x="211.79999999999998" y="201.6" width="10" height="10" transform="rotate(45 216.79999999999998 206.6)" fill="currentColor"/><rect x="290.20000000000005" y="144.9" width="10" height="10" transform="rotate(45 295.20000000000005 149.9)" fill="currentColor"/><rect x="368.59999999999997" y="88.19999999999999" width="10" height="10" transform="rotate(45 373.59999999999997 93.19999999999999)" fill="currentColor"/><rect x="447.0" y="31.5" width="10" height="10" transform="rotate(45 452.0 36.5)" fill="currentColor"/><text x="186.0" y="65.0" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="currentColor">y = 0.027x</text><text x="270.0" y="364" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="currentColor">Concentration of yellow dye (µM)</text><text x="18" y="170.0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="currentColor" transform="rotate(-90 18 170.0)">Absorbance</text></svg></span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{h26.val}}" onChange="{{h26.onInput}}" onKeyDown="{{h26.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit">µM</span>
+            <button type="button" class="btn" onClick="{{h26.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h26.toggle}}">{{h26.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h26.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h26.okmsg}}</div></sc-if>
+          <sc-if value="{{h26.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h26.fb}}</div></sc-if>
+          <sc-if value="{{h26.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 4.26 µM</strong></span>
+              <span>The line’s equation is y = 0.027x, where y is the absorbance and x is the concentration in µM. Put in the absorbance and solve for x.</span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">x = <span class="fr"><span>0.115</span><span>0.027</span></span> = <strong>4.26 µM</strong></div>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">27</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">If the concentration of a solution is 22.3 µM, the path length of the cuvette is 2.0 cm, and the molar absorptivity constant is 9,015 M⁻¹cm⁻¹, calculate the absorbance of the solution.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{h27.val}}" onChange="{{h27.onInput}}" onKeyDown="{{h27.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{h27.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{h27.toggle}}">{{h27.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h27.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h27.okmsg}}</div></sc-if>
+          <sc-if value="{{h27.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h27.fb}}</div></sc-if>
+          <sc-if value="{{h27.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 0.402</strong></span>
+              <span>Beer’s law: A = εbc. Change µM to M first: 22.3 µM × <span class="fr"><span>1 M</span><span>10⁶ µM</span></span> = 2.23 × 10⁻⁵ M.</span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">A = (9,015 M⁻¹cm⁻¹)(2.0 cm)(2.23 × 10⁻⁵ M) = <strong>0.402</strong></div><span>Absorbance has no units: the M⁻¹cm⁻¹ cancels the cm and the M.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
         <a href="study-zone-2.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
         <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
@@ -886,6 +960,9 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 // mch-timer-end
 
 const QS = {
+ "h25": {"kind": "mc", "ans": 1, "n": 3, "fb": ["Try again.", "", "Supersaturated means more than the curve shows. 20.0 g is less than the 36 g that can dissolve."], "hasHow": true, "id": "h25", "hon": true},
+ "h26": {"kind": "num", "val": 4.2592592592592595, "sf": 0, "traps": [[0.003105, "Solve for x: divide the absorbance by 0.027, don’t multiply."]], "hasHow": true, "id": "h26", "hon": true},
+ "h27": {"kind": "num", "val": 0.402069, "sf": 0, "traps": [[402069.0, "Change µM to M first: 22.3 µM = 2.23 × 10⁻⁵ M."], [0.2010345, "Use the path length too: A = εbc, and b = 2.0 cm."]], "hasHow": true, "id": "h27", "hon": true},
  "q1": {
   "id": "q1",
   "kind": "mc",
@@ -1680,7 +1757,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewSolutionsCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -1762,7 +1841,16 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon || !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };

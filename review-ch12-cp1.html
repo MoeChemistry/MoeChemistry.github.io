@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bonding – CP1 · Practice · MoeChemistry</title>
+<title>Bonding · Practice · MoeChemistry</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MoeChemistry">
@@ -105,6 +105,14 @@ html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
 @media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
 html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
 html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+.lvpick{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:12px;border:2px solid #E2C46A;background:#FFF9E8}
+.lvrow{display:flex;flex-wrap:wrap;gap:10px}
+.lvb{padding:12px 26px;border-radius:10px;border:2px solid #0B233C;background:#ffffff;color:#0B233C;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.lvb.on{background:#0B233C;color:#ffffff}
+.honbadge{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#E2C46A;color:#0B233C;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;vertical-align:middle}
+html.dark .lvpick{background:#2E2712!important;border-color:#8A6D1F!important;color:#F3E6BF!important}
+html.dark .lvb{background:#17212C!important;color:#E2C46A!important;border-color:#E2C46A!important}
+html.dark .lvb.on{background:#E2C46A!important;color:#0B233C!important}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
@@ -139,7 +147,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
     <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
       <a href="study-zone-2.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapter 12 test review · Practice</p>
-      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Bonding – CP1</h1>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Bonding – {{lvName}}</h1>
       <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Chapter 12 review. Check your answers as you go and get help on the mistakes students make most.</p>
       
     </div>
@@ -150,6 +158,11 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
         Draw Lewis structures on paper, then type the rest. For shapes, type words like <strong>trigonal pyramidal</strong>.
         Stuck? Tap <strong>Show work</strong>.
         <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="lvpick">
+        <strong style="font-size: 18px; color: #0B233C" class="lvq">Which class are you in?</strong>
+        <div class="lvrow"><button type="button" class="{{lvCp1Cls}}" onClick="{{pickCp1}}" aria-pressed="{{lvCp1On}}">CP1</button><button type="button" class="{{lvHonCls}}" onClick="{{pickHon}}" aria-pressed="{{lvHonOn}}">Honors</button></div>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5868" class="lvnote">{{lvNote}}</span>
       </div>
       <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
       <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Problems 1–16</h2>
@@ -698,8 +711,80 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
           <sc-if value="{{q15b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15b.fb}}</div></sc-if>
         </div>
       </div>
+      <sc-if value="{{isHon}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">16</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Name this alkane using the IUPAC system.<svg viewBox="0 0 520 110" role="img" aria-label="Structure a: a seven-carbon chain, H3C–CH2–CH–CH2–CH2–CH2–CH3, with a CH2–CH3 group on the third carbon." style="display: block; width: 100%; max-width: 520px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg"><text x="10" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">H₃C</text><text x="88" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH₂</text><text x="166" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH</text><text x="232" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH₂</text><text x="310" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH₂</text><text x="388" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH₂</text><text x="466" y="96" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH₃</text><line x1="50" y1="89" x2="80" y2="89" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="128" y1="89" x2="158" y2="89" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="196" y1="89" x2="224" y2="89" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="272" y1="89" x2="302" y2="89" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="350" y1="89" x2="380" y2="89" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="428" y1="89" x2="458" y2="89" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="181" y1="70" x2="181" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><text x="150" y="38" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">H₂C</text><line x1="196" y1="31" x2="222" y2="31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><text x="230" y="38" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="currentColor">CH₃</text></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h16a_o0.cls}}" onClick="{{h16a_o0.pick}}">3-ethylheptane</button>
+            <button type="button" class="{{h16a_o1.cls}}" onClick="{{h16a_o1.pick}}">5-ethylheptane</button>
+            <button type="button" class="{{h16a_o2.cls}}" onClick="{{h16a_o2.pick}}">3-ethyloctane</button>
+            <button type="button" class="{{h16a_o3.cls}}" onClick="{{h16a_o3.pick}}">2-ethylheptane</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h16a.check}}">Check</button><button type="button" class="btn2" onClick="{{h16a.toggle}}">{{h16a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h16a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h16a.okmsg}}</div></sc-if>
+          <sc-if value="{{h16a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h16a.fb}}</div></sc-if>
+          <sc-if value="{{h16a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 3-ethylheptane</strong></span>
+              <span>Find the longest chain: 7 carbons, so the parent is <strong>heptane</strong>. Number from the end closest to the branch, so the ethyl group (–CH₂CH₃) is on carbon 3.</span><span>Name: <strong>3-ethylheptane</strong> (C₉H₂₀).</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Draw an isomer of the alkane in part a on paper, and give its IUPAC name.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{h16b.toggle}}">{{h16b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h16b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Any other C₉H₂₀ alkane</strong></span>
+              <span>An isomer has the same molecular formula but a different structure. Both of these alkanes are C₉H₂₀, so any other C₉H₂₀ alkane works.</span><span>Examples: <strong>nonane</strong> (a straight chain of 9 carbons), <strong>2-methyloctane</strong> or <strong>2,2-dimethylheptane</strong>. Check that yours has 9 carbons and 20 hydrogens.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> Name this alkane using the IUPAC system.<svg viewBox="0 0 300 175" role="img" aria-label="Structure b: a zigzag line structure with six carbons in the main chain, two methyl groups on one carbon and one methyl group on the next carbon." style="display: block; width: 100%; max-width: 300px; height: auto; margin: 6px 0; color: inherit" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="110" x2="70" y2="60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="60" x2="120" y2="110" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="120" y1="110" x2="170" y2="60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="60" x2="220" y2="110" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="220" y1="110" x2="270" y2="60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="120" y1="110" x2="120" y2="165" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="60" x2="145" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="60" x2="195" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{h16c_o0.cls}}" onClick="{{h16c_o0.pick}}">3,3,4-trimethylhexane</button>
+            <button type="button" class="{{h16c_o1.cls}}" onClick="{{h16c_o1.pick}}">3,4,4-trimethylhexane</button>
+            <button type="button" class="{{h16c_o2.cls}}" onClick="{{h16c_o2.pick}}">3,3,4-methylhexane</button>
+            <button type="button" class="{{h16c_o3.cls}}" onClick="{{h16c_o3.pick}}">2-ethyl-2,3-dimethylpentane</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{h16c.check}}">Check</button><button type="button" class="btn2" onClick="{{h16c.toggle}}">{{h16c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h16c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{h16c.okmsg}}</div></sc-if>
+          <sc-if value="{{h16c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{h16c.fb}}</div></sc-if>
+          <sc-if value="{{h16c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 3,3,4-trimethylhexane</strong></span>
+              <span>In a line structure, every corner and end is a carbon. The longest chain has 6 carbons, so the parent is <strong>hexane</strong>.</span><span>Number from the end that gives the branches the lowest numbers: methyl groups on carbons 3, 3 and 4. Three methyl groups = <strong>trimethyl</strong>.</span><span>Name: <strong>3,3,4-trimethylhexane</strong> (C₉H₂₀).</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">d.</strong> Draw an isomer of the alkane in part c on paper, and give its IUPAC name.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{h16d.toggle}}">{{h16d.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{h16d.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Any other C₉H₂₀ alkane</strong></span>
+              <span>An isomer has the same molecular formula but a different structure. Both of these alkanes are C₉H₂₀, so any other C₉H₂₀ alkane works.</span><span>Examples: <strong>2,2-dimethylheptane</strong>, <strong>3-ethylheptane</strong> or <strong>nonane</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div></sc-if>
       <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">16*</span>
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">{{renum0}}</span>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Consider the compound XO₃, which is 60.0% oxygen by mass. Identify element X, then draw the Lewis structure for XO₃ on paper.</span>
           <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="pair">Element X: <input type="text" class="blank wide" value="{{q16_b0.val}}" onChange="{{q16_b0.onInput}}" onKeyDown="{{q16.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span></div>
@@ -798,6 +883,10 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 // mch-timer-end
 
 const QS = {
+ "h16a": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "Number the chain from the end closest to the branch. That puts the ethyl group on carbon 3, not 5.", "The longest chain has 7 carbons, not 8. The two carbons in the ethyl group are the branch.", "Count again from the left end: the branch is on the third carbon."], "hasHow": true, "id": "h16a", "hon": true},
+ "h16b": {"kind": "write", "btn": "Show answer", "hasHow": true, "id": "h16b", "hon": true},
+ "h16c": {"kind": "mc", "ans": 0, "n": 4, "fb": ["", "Number from the other end: that gives 3,3,4, which is lower than 3,4,4.", "There are three methyl groups, so the name needs the prefix tri-: trimethyl.", "Use the longest chain: it has 6 carbons, so the parent is hexane."], "hasHow": true, "id": "h16c", "hon": true},
+ "h16d": {"kind": "write", "btn": "Show answer", "hasHow": true, "id": "h16d", "hon": true},
  "q1a": {
   "id": "q1a",
   "kind": "blanks",
@@ -2189,7 +2278,9 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewBondingCP1Practice') || 'null'); } catch (e) { saved = null; }
     const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
-    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    let lv = ''; try { lv = window.localStorage.getItem('mch-level') || ''; } catch (e) {}
+    // mch-honors
+    this.state = { level: lv === 'H' ? 'H' : (lv === 'C' ? 'C' : ''), vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
     this.__saved = saved ? JSON.stringify(saved) : '';
   }
   saveWork() {
@@ -2271,7 +2362,17 @@ class Component extends DCLogic {
         }
       }
     });
-    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    const isHon = st.level === 'H';
+    const setLv = (v) => { try { window.localStorage.setItem('mch-level', v); } catch (e) {} this.setState({ level: v }); };
+    out.isHon = isHon; out.notHon = !isHon; out.lvName = isHon ? 'Honors' : 'CP1';
+    out.lvCp1Cls = 'lvb' + (st.level === 'C' ? ' on' : ''); out.lvHonCls = 'lvb' + (isHon ? ' on' : '');
+    out.lvCp1On = st.level === 'C' ? 'true' : 'false'; out.lvHonOn = isHon ? 'true' : 'false';
+    out.pickCp1 = () => setLv('C'); out.pickHon = () => setLv('H');
+    out.lvNote = isHon ? 'Honors: you’ll see every problem for the Honors test. Your score counts all of them.'
+      : st.level === 'C' ? 'CP1: you’ll see every problem for the CP1 test.'
+      : 'Pick your class to see the problems for your test. You can switch any time, and your answers stay saved.';
+    out.renum0 = isHon ? '17' : '16*';
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write' && (isHon || !QS[k].hon));
     out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
     out.scoreTotal = graded.length;
     out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };

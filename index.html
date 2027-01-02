@@ -104,7 +104,7 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
       <sc-if value="{{hasTests}}" hint-placeholder-val="false"><div class="nxt" style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
         <sc-for list="{{nextTests}}" as="t" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,0.08); border-left: 5px solid #E2C46A">
           <span style="font-size: 18px; font-weight: 800; color: #E2C46A">📝 Next {{t.level}} Test:</span>
-          <span style="font-size: 18px; font-weight: 700; color: #ffffff">{{t.chapter}}</span>
+          <a href="{{t.href}}" style="font-size: 18px; font-weight: 700; color: #ffffff; text-decoration: underline; text-decoration-color: #E2C46A; text-decoration-thickness: 2px; text-underline-offset: 4px">{{t.chapter}} &rarr;</a>
           <span style="font-size: 17px; color: #D3DCE6">{{t.when}}</span>
         </div></sc-for>
         <span style="font-size: 14px; color: #B8C4D0">Estimated dates. The exact day is posted under assignments on MoeCampus.</span>
@@ -114,6 +114,13 @@ html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DC
 
   <section style="background: #F3F5F8">
     <div style="max-width: 1180px; margin: 0 auto; padding: 36px 24px 48px; display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <label for="mch-q" style="font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Search the site</label>
+        <input id="mch-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try: limiting reactant, sig figs, naming acids" style="width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; border: 1.5px solid #B9C5D2; background: #ffffff; color: #0B233C; font-family: inherit; font-size: 17px">
+        <div id="mch-r" style="display: flex; flex-direction: column; gap: 6px"></div>
+      </div>
+
+
       <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
           <h2 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-size: 28px; font-weight: 700; color: #0B233C">Get help from a person</h2>
@@ -396,6 +403,13 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const dParse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
 const dFmt = (d) => DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+// Sends each test to its chapter card in the right Study Zone. Derived from the chapter
+// text above, so adding or renaming a test needs no change here.
+function testHref(ch) {
+  const nums = String(ch).split(/\s[\u2013\u2014-]\s/)[0].match(/\d+/g) || [];
+  if (!nums.length) return 'study-zone-2.html';
+  return (+nums[0] <= 9 ? 'study-zone-1.html' : 'study-zone-2.html') + '#ch' + nums.join('-');
+}
 function nextTests() {
   const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const out = [];
@@ -404,7 +418,7 @@ function nextTests() {
       .filter(t => (t.b || t.a) >= today).sort((x, y) => x.a - y.a);
     if (!list.length) continue;
     const t = list[0];
-    out.push({ level, chapter: t.ch, when: t.b ? 'A day: ' + dFmt(t.a) + ' · B day: ' + dFmt(t.b) : dFmt(t.a) });
+    out.push({ level, chapter: t.ch, href: testHref(t.ch), when: t.b ? 'A day: ' + dFmt(t.a) + ' · B day: ' + dFmt(t.b) : dFmt(t.a) });
   }
   return out;
 }
@@ -419,5 +433,90 @@ class Component extends DCLogic {
   }
 }
 </script>
+
+<script>
+// ===== SITE SEARCH =====
+// Reads search-index.json (built by build-search-index.py) the first time
+// someone types. Re-run that script after adding or renaming a page.
+(function () {
+  var idx = null, loading = false;
+  var norm = function (v) { return String(v || '').toLowerCase(); };
+
+  // Students type "naming acids" where the page says "name acids", and
+  // "gas laws" where it says "Gas Law". Match light stems as well as the word.
+  function stems(w) {
+    var out = [w], sfx = ['ing', 'es', 'ed', 's'], i, sf;
+    for (i = 0; i < sfx.length; i++) {
+      sf = sfx[i];
+      if (w.length > sf.length + 2 && w.slice(-sf.length) === sf) out.push(w.slice(0, -sf.length));
+    }
+    return out;
+  }
+
+  function draw(list, q) {
+    var box = document.getElementById('mch-r');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!q) return;
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.style.cssText = 'margin:0;padding:10px 2px;font-size:15px;color:#4A5868';
+      p.textContent = 'Nothing matched \u201C' + q + '\u201D. Try a shorter word, or ask your chemistry teacher.';
+      box.appendChild(p);
+      return;
+    }
+    list.slice(0, 8).forEach(function (e) {
+      var a = document.createElement('a');
+      a.href = e.p;
+      a.style.cssText = 'display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:10px;border:1px solid #D5DDE6;background:#ffffff;color:#0B233C;text-decoration:none;font-size:16px';
+      var t = document.createElement('span');
+      t.style.cssText = 'font-weight:600';
+      t.textContent = e.t.length > 96 ? e.t.slice(0, 95) + '\u2026' : e.t;
+      var m = document.createElement('span');
+      m.style.cssText = 'font-size:13px;color:#4A5868';
+      m.textContent = e.c ? e.s + ' \u00B7 ' + e.c : e.s;
+      a.appendChild(t); a.appendChild(m); box.appendChild(a);
+    });
+  }
+
+  function run() {
+    var input = document.getElementById('mch-q');
+    if (!input) return;
+    var q = input.value.trim();
+    if (!q) { draw([], ''); return; }
+    if (!idx) { draw([], ''); return; }
+    var words = norm(q).split(/\s+/).filter(Boolean);
+    var hits = idx.filter(function (e) {
+      var hay = norm(e.t) + ' ' + norm(e.s) + ' ' + norm(e.c);
+      return words.every(function (w) {
+        return stems(w).some(function (c) { return hay.indexOf(c) !== -1; });
+      });
+    });
+    // Whole-phrase matches first, then shorter (more specific) entries.
+    var phrase = norm(q);
+    hits.sort(function (a, b) {
+      var pa = norm(a.t).indexOf(phrase) !== -1 ? 0 : 1;
+      var pb = norm(b.t).indexOf(phrase) !== -1 ? 0 : 1;
+      return pa - pb || a.t.length - b.t.length;
+    });
+    draw(hits, q);
+  }
+
+  function load() {
+    if (idx || loading) return;
+    loading = true;
+    fetch('search-index.json').then(function (r) { return r.json(); })
+      .then(function (d) { idx = d; run(); })
+      .catch(function () { loading = false; });
+  }
+
+  document.addEventListener('focusin', function (e) { if (e.target && e.target.id === 'mch-q') load(); });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'mch-q') { load(); run(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && e.target && e.target.id === 'mch-q') { e.target.value = ''; run(); }
+  });
+})();
+</script>
+
 </body>
 </html>

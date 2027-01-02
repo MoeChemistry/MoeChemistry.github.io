@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acids &amp; Bases, Equilibrium &amp; Redox – Honors · Practice · MoeChemistry</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MoeChemistry">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none}</style>
+<script>try{var s=localStorage.getItem("mch-dark");if(s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<script src="dc-lite.js"></script>
+<script data-goatcounter="https://moechemistry.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d69ee9510814f6ba2b5a4efa7ed0b2e"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0B233C}a:hover{color:#2E5C8A}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:7px;border:1px solid #B7C4D3;border-bottom-width:3px;background:#fff;font-size:15px;font-weight:700;color:#0B233C;box-sizing:border-box}
+.key2{background:#E8F0FA;border-color:#8FB0D6;color:#1D4E89}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 4px}
+.fr>span:first-child{border-bottom:2px solid #1B2733;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.btn{padding:11px 18px;border-radius:8px;border:1.5px solid #0B233C;background:#0B233C;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn2{padding:11px 16px;border-radius:8px;border:1.5px solid #B7C4D3;background:#fff;color:#0B233C;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.exp{width:58px;padding:6px 8px;margin-top:-10px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:15px;font-family:inherit;color:#1B2733;box-sizing:border-box;text-align:center}
+.ans{padding:11px 14px;border-radius:8px;border:1.5px solid #B7C4D3;font-size:16px;font-family:inherit;color:#1B2733;width:170px;box-sizing:border-box}
+.opt{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:10px;border:1.5px solid #B7C4D3;background:#fff;font-size:16px;line-height:1.45;font-family:inherit;color:#1B2733;cursor:pointer;box-sizing:border-box}
+.opt:hover{border-color:#2E5C8A}
+.opt-on{border-color:#2E5C8A;background:#EEF4FB}
+.opt-ok{border-color:#1E7A46;background:#E7F5EC}
+.opt-no{border-color:#B3261E;background:#FDECEA}
+.blank{width:70px;padding:7px 8px;border-radius:7px;border:1.5px solid #B7C4D3;font-size:17px;font-family:inherit;color:#1B2733;text-align:center;box-sizing:border-box}
+.blank.wide{width:110px}
+.ta{width:100%;min-height:120px;padding:12px 14px;border-radius:10px;border:1.5px solid #B7C4D3;font-size:16px;line-height:1.5;font-family:inherit;color:#1B2733;box-sizing:border-box;resize:vertical}
+.unit{font-size:17px;font-weight:600;color:#0B233C}
+.hess{margin-top:12px;display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:8px 28px;font-size:18px;color:#0B233C;overflow-x:auto}
+html.dark .opt,html.dark .blank,html.dark .ta{background:#17212C;color:#DDE4EC;border-color:#3A4A5C}
+html.dark .opt-on{background:#1A2B3D;border-color:#8DB8E8}
+html.dark .opt-ok{background:#12301F;border-color:#4CC07A}
+html.dark .opt-no{background:#3A1A17;border-color:#E5786D}
+html.dark .unit,html.dark .hess{color:#E6EDF5}
+.score{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#0B233C;color:#ffffff;font-size:15px;box-shadow:0 4px 14px rgba(11,35,60,0.25)}
+.score strong{font-size:17px;color:#E2C46A}
+html.dark .score{background:#E2C46A;color:#0B233C}
+html.dark .score strong{color:#0B233C}
+.sep{height:1px;background:#E1E6EC}
+html.dark .sep{background:#2A3846}
+.ans.cfg{width:320px;max-width:100%}
+.orb{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-right:12px;vertical-align:middle}
+.orb .bx{display:inline-flex}
+.orb .bx span{width:30px;height:30px;border:1.5px solid currentColor;margin-left:-1.5px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:-2px}
+.orb small{font-size:14px;font-weight:600}
+.c13flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.c13box{padding:8px 12px;border-radius:9px;border:1.5px solid #2E5C8A;background:#EEF4FB;color:#0B233C;font-size:15px;font-weight:600}
+.c13op{display:inline-flex;flex-direction:column;align-items:center;font-size:12.5px;color:#4A5868;line-height:1.2;padding:0 2px}
+.c13arr{font-size:20px;color:#2E5C8A;line-height:1}
+html.dark .c13box{background:#1A2B3D;border-color:#8DB8E8;color:#E6EDF5}
+html.dark .c13op{color:#B5C2D0}
+html.dark .c13arr{color:#8DB8E8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:900px}
+.chips .opt{width:auto;display:inline-block;padding:8px 14px;border-radius:999px;font-size:15px}
+.blank.wide{width:170px;max-width:100%}
+.pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-right:16px;max-width:100%}
+.brow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/*mch-dark-v3*/
+html.dark body{background:#101820!important}
+html.dark [style*="background: #FFFFFF"],html.dark [style*="background: #ffffff"],html.dark [style*="background: rgb(255, 255, 255)"]{background:#17212C!important}
+html.dark [style*="background: #F3F5F8"],html.dark [style*="background: #f3f5f8"],html.dark [style*="background: rgb(243, 245, 248)"]{background:#1D2935!important}
+html.dark [style*="background: #F7F9FB"],html.dark [style*="background: #f7f9fb"],html.dark [style*="background: rgb(247, 249, 251)"]{background:#1A2531!important}
+html.dark [style*="background: #FBF1D3"],html.dark [style*="background: #fbf1d3"],html.dark [style*="background: rgb(251, 241, 211)"],html.dark [style*="background: #FFF9E8"],html.dark [style*="background: #fff9e8"],html.dark [style*="background: rgb(255, 249, 232)"],html.dark [style*="background: #FFF6DD"],html.dark [style*="background: #fff6dd"],html.dark [style*="background: rgb(255, 246, 221)"],html.dark [style*="background: #F6E6B4"],html.dark [style*="background: #f6e6b4"],html.dark [style*="background: rgb(246, 230, 180)"]{background:#33290F!important}
+html.dark [style*="background: #E7F5EC"],html.dark [style*="background: #e7f5ec"],html.dark [style*="background: rgb(231, 245, 236)"],html.dark [style*="background: #E6F4EA"],html.dark [style*="background: #e6f4ea"],html.dark [style*="background: rgb(230, 244, 234)"]{background:#12301F!important}
+html.dark [style*="background: #FDECEA"],html.dark [style*="background: #fdecea"],html.dark [style*="background: rgb(253, 236, 234)"]{background:#3A1A17!important}
+html.dark [style*="background: #E3ECF6"],html.dark [style*="background: #e3ecf6"],html.dark [style*="background: rgb(227, 236, 246)"],html.dark [style*="background: #EEF4FB"],html.dark [style*="background: #eef4fb"],html.dark [style*="background: rgb(238, 244, 251)"],html.dark [style*="background: #E8F0FA"],html.dark [style*="background: #e8f0fa"],html.dark [style*="background: rgb(232, 240, 250)"],html.dark [style*="background: #EAF0F6"],html.dark [style*="background: #eaf0f6"],html.dark [style*="background: rgb(234, 240, 246)"],html.dark [style*="background: #F3F7FB"],html.dark [style*="background: #f3f7fb"],html.dark [style*="background: rgb(243, 247, 251)"]{background:#1A2B3D!important}
+html.dark [style*="; color: #0B233C"],html.dark [style^="color: #0B233C"],html.dark [style*="; color: #0b233c"],html.dark [style^="color: #0b233c"],html.dark [style*="; color: rgb(11, 35, 60)"],html.dark [style^="color: rgb(11, 35, 60)"]{color:#E6EDF5!important}
+html.dark [style*="; color: #1B2733"],html.dark [style^="color: #1B2733"],html.dark [style*="; color: #1b2733"],html.dark [style^="color: #1b2733"],html.dark [style*="; color: rgb(27, 39, 51)"],html.dark [style^="color: rgb(27, 39, 51)"]{color:#DDE4EC!important}
+html.dark [style*="; color: #3A4756"],html.dark [style^="color: #3A4756"],html.dark [style*="; color: #3a4756"],html.dark [style^="color: #3a4756"],html.dark [style*="; color: rgb(58, 71, 86)"],html.dark [style^="color: rgb(58, 71, 86)"],html.dark [style*="; color: #4A5868"],html.dark [style^="color: #4A5868"],html.dark [style*="; color: #4a5868"],html.dark [style^="color: #4a5868"],html.dark [style*="; color: rgb(74, 88, 104)"],html.dark [style^="color: rgb(74, 88, 104)"],html.dark [style*="; color: #5C6978"],html.dark [style^="color: #5C6978"],html.dark [style*="; color: #5c6978"],html.dark [style^="color: #5c6978"],html.dark [style*="; color: rgb(92, 105, 120)"],html.dark [style^="color: rgb(92, 105, 120)"]{color:#A9B7C6!important}
+html.dark [style*="; color: #2E5C8A"],html.dark [style^="color: #2E5C8A"],html.dark [style*="; color: #2e5c8a"],html.dark [style^="color: #2e5c8a"],html.dark [style*="; color: rgb(46, 92, 138)"],html.dark [style^="color: rgb(46, 92, 138)"],html.dark [style*="; color: #1D4E89"],html.dark [style^="color: #1D4E89"],html.dark [style*="; color: #1d4e89"],html.dark [style^="color: #1d4e89"],html.dark [style*="; color: rgb(29, 78, 137)"],html.dark [style^="color: rgb(29, 78, 137)"],html.dark [style*="; color: #1F3A5F"],html.dark [style^="color: #1F3A5F"],html.dark [style*="; color: #1f3a5f"],html.dark [style^="color: #1f3a5f"],html.dark [style*="; color: rgb(31, 58, 95)"],html.dark [style^="color: rgb(31, 58, 95)"]{color:#8DB8E8!important}
+html.dark [style*="; color: #14532D"],html.dark [style^="color: #14532D"],html.dark [style*="; color: #14532d"],html.dark [style^="color: #14532d"],html.dark [style*="; color: rgb(20, 83, 45)"],html.dark [style^="color: rgb(20, 83, 45)"],html.dark [style*="; color: #164F2B"],html.dark [style^="color: #164F2B"],html.dark [style*="; color: #164f2b"],html.dark [style^="color: #164f2b"],html.dark [style*="; color: rgb(22, 79, 43)"],html.dark [style^="color: rgb(22, 79, 43)"],html.dark [style*="; color: #1F4A2E"],html.dark [style^="color: #1F4A2E"],html.dark [style*="; color: #1f4a2e"],html.dark [style^="color: #1f4a2e"],html.dark [style*="; color: rgb(31, 74, 46)"],html.dark [style^="color: rgb(31, 74, 46)"]{color:#9BE3B4!important}
+html.dark [style*="; color: #5C1A14"],html.dark [style^="color: #5C1A14"],html.dark [style*="; color: #5c1a14"],html.dark [style^="color: #5c1a14"],html.dark [style*="; color: rgb(92, 26, 20)"],html.dark [style^="color: rgb(92, 26, 20)"]{color:#F4B4AC!important}
+html.dark [style*="; color: #B3261E"],html.dark [style^="color: #B3261E"],html.dark [style*="; color: #b3261e"],html.dark [style^="color: #b3261e"],html.dark [style*="; color: rgb(179, 38, 30)"],html.dark [style^="color: rgb(179, 38, 30)"],html.dark [style*="; color: #B42318"],html.dark [style^="color: #B42318"],html.dark [style*="; color: #b42318"],html.dark [style^="color: #b42318"],html.dark [style*="; color: rgb(180, 35, 24)"],html.dark [style^="color: rgb(180, 35, 24)"]{color:#FF8A80!important}
+html.dark [style*="; color: #1E7A46"],html.dark [style^="color: #1E7A46"],html.dark [style*="; color: #1e7a46"],html.dark [style^="color: #1e7a46"],html.dark [style*="; color: rgb(30, 122, 70)"],html.dark [style^="color: rgb(30, 122, 70)"]{color:#6FD39A!important}
+html.dark [style*="; color: #8A6D1F"],html.dark [style^="color: #8A6D1F"],html.dark [style*="; color: #8a6d1f"],html.dark [style^="color: #8a6d1f"],html.dark [style*="; color: rgb(138, 109, 31)"],html.dark [style^="color: rgb(138, 109, 31)"],html.dark [style*="; color: #6B4E00"],html.dark [style^="color: #6B4E00"],html.dark [style*="; color: #6b4e00"],html.dark [style^="color: #6b4e00"],html.dark [style*="; color: rgb(107, 78, 0)"],html.dark [style^="color: rgb(107, 78, 0)"],html.dark [style*="; color: #4A3700"],html.dark [style^="color: #4A3700"],html.dark [style*="; color: #4a3700"],html.dark [style^="color: #4a3700"],html.dark [style*="; color: rgb(74, 55, 0)"],html.dark [style^="color: rgb(74, 55, 0)"],html.dark [style*="; color: #6B5313"],html.dark [style^="color: #6B5313"],html.dark [style*="; color: #6b5313"],html.dark [style^="color: #6b5313"],html.dark [style*="; color: rgb(107, 83, 19)"],html.dark [style^="color: rgb(107, 83, 19)"],html.dark [style*="; color: #3A3320"],html.dark [style^="color: #3A3320"],html.dark [style*="; color: #3a3320"],html.dark [style^="color: #3a3320"],html.dark [style*="; color: rgb(58, 51, 32)"],html.dark [style^="color: rgb(58, 51, 32)"]{color:#E8D08A!important}
+html.dark [style*="solid #D5DDE6"],html.dark [style*="solid #d5dde6"],html.dark [style*="solid rgb(213, 221, 230)"],html.dark [style*="solid #DCE3EB"],html.dark [style*="solid #dce3eb"],html.dark [style*="solid rgb(220, 227, 235)"],html.dark [style*="solid #E1E6EC"],html.dark [style*="solid #e1e6ec"],html.dark [style*="solid rgb(225, 230, 236)"],html.dark [style*="solid #B7C4D3"],html.dark [style*="solid #b7c4d3"],html.dark [style*="solid rgb(183, 196, 211)"],html.dark [style*="solid #C9DAEE"],html.dark [style*="solid #c9daee"],html.dark [style*="solid rgb(201, 218, 238)"]{border-color:#2F4052!important}
+html.dark [style*="solid #E8D59A"],html.dark [style*="solid #e8d59a"],html.dark [style*="solid rgb(232, 213, 154)"],html.dark [style*="solid #D9B44A"],html.dark [style*="solid #d9b44a"],html.dark [style*="solid rgb(217, 180, 74)"]{border-color:#6B5A28!important}
+html.dark [style*="background: #E2C46A"],html.dark [style*="background: rgb(226, 196, 106)"]{color:#0B233C!important}
+html.dark button[style*="background: #0B233C"],html.dark a[style*="background: #0B233C"],html.dark button[style*="background: rgb(11, 35, 60)"],html.dark a[style*="background: rgb(11, 35, 60)"]{border:1.5px solid #4A6A8C!important}
+html.dark a{color:#E6EDF5}html.dark a:hover{color:#8DB8E8}
+html.dark header svg path{fill:#E6EDF5}
+html.dark .key{background:#1D2935!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .key2{background:#1A2B3D!important;color:#8DB8E8!important;border-color:#3E6A9A!important}
+html.dark .btn2,html.dark .ans,html.dark .exp,html.dark input{background:#17212C!important;color:#E6EDF5!important;border-color:#3B4D61!important}
+html.dark .btn{border-color:#4A6A8C!important}
+html.dark input::placeholder{color:#7F8EA0}
+html.dark img{background:#ffffff}
+html.dark .fr>span:first-child{border-bottom-color:#DDE4EC!important}
+.mch-dk{padding:8px 12px;margin-left:4px;border-radius:999px;border:1.5px solid #B7C4D3;background:#ffffff;color:#0B233C;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+html.dark .mch-dk{background:#1D2935;color:#E6EDF5;border-color:#3B4D61}
+@media (max-width: 720px){header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px!important}[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],[style*="minmax(420px"]{grid-template-columns:minmax(0,1fr)!important}[style*="150px minmax(0,1fr) 110px"],[style*="150px minmax(0px, 1fr) 110px"]{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}[style*="62px minmax(0, 1fr) 96px 96px"],[style*="62px minmax(0px, 1fr) 96px 96px"]{grid-template-columns:40px minmax(0,1fr) 70px 70px!important;column-gap:8px!important;font-size:13px!important}[style*="flex: 1 1 440px"]{flex-basis:100%!important}}
+html.dark .so-row span,html.dark .so-note{color:#B8C4D0!important}nav > a{padding-left:10px!important;padding-right:10px!important}
+html.dark header svg.glassart .gl,html.dark header svg.glassart .gt{stroke:#D3DCE6;fill:none}html.dark header svg.glassart .mt{fill:#9AA6B4;stroke:#D3DCE6}html.dark header svg.glassart .gx{opacity:.95}html.dark header svg.glassart .cu{fill:#2B7BD6}html.dark header svg.glassart .mn{fill:#8E3A9C}html.dark header svg.glassart .fo{fill:#8DB8F2}html.dark header svg.glassart .fi{fill:#2B5FD9}@media (max-width:460px){svg.glassart{width:96px!important;height:32px!important;margin-left:6px!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #ffffff; width: 100%; min-height: 100vh">
+
+  <header style="background: #ffffff; border-bottom: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0B233C">
+        <svg viewBox="0 0 540 612" style="width: 36px; height: 41px; flex-shrink: 0" aria-hidden="true"><path fill="#0B233C" d="M 275.27 260.3 L 237.67 146.54 L 122.92 146.54 L 122.92 198.19 L 141.56 198.19 L 141.56 328.63 L 122.92 328.63 L 122.92 380.28 L 220.67 380.28 L 220.67 328.63 L 201.71 328.63 L 201.71 228.92 L 256.63 380.28 L 281.48 380.28 L 336.73 228.92 L 336.73 328.63 L 317.77 328.63 L 317.77 380.28 L 424.67 380.28 L 424.67 328.63 L 405.71 328.63 L 405.71 198.19 L 424.67 198.19 L 424.67 146.54 L 313.19 146.54 Z M 475.51 330.46 C 475.51 364.61 465.65 394.73 446.21 419.98 C 434.53 435.16 419.45 448.54 401.37 459.75 C 337.85 499.19 294.71 525.25 270.51 539.7 C 246.31 525.25 203.16 499.19 139.63 459.74 C 121.57 448.54 106.49 435.16 94.8 419.98 C 75.37 394.73 65.51 364.61 65.51 330.46 L 65.51 101.27 C 75.6 97.46 88.47 93.01 103.76 88.59 C 140.52 77.97 199.29 65.32 270.51 65.32 C 341.73 65.32 400.5 77.97 437.26 88.59 C 452.55 93.01 465.42 97.46 475.51 101.27 Z M 270.51 18.32 C 119.36 18.32 18.51 70.25 18.51 70.25 L 18.51 330.46 C 18.51 435.09 90.54 484.59 114.86 499.68 C 221.54 565.92 270.51 594.31 270.51 594.31 C 270.51 594.31 319.49 565.92 426.16 499.68 C 450.48 484.59 522.51 435.09 522.51 330.46 L 522.51 70.25 C 522.51 70.25 421.66 18.32 270.51 18.32 Z"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 22px">Chemistry Help</span>
+        </span>
+        <svg class="glassart" viewBox="0 0 134 44" style="width: 125px; height: 41px; flex-shrink: 0; margin-left: 10px" aria-hidden="true"><defs><clipPath id="vfclip"><path d="M73.2 9 V21.2 C64.5 23.2 62.8 40.6 70 41.6 H82 C89.2 40.6 87.5 23.2 78.8 21.2 V9 Z"/></clipPath></defs><path class="gx cu" d="M8 22.5 H28 V38.5 a2.5 2.5 0 0 1 -2.5 2.5 H10.5 a2.5 2.5 0 0 1 -2.5 -2.5 Z" fill="#2B7BD6"/><path class="gl" d="M3 6 L6.6 8 V38.6 a3.4 3.4 0 0 0 3.4 3.4 H26 a3.4 3.4 0 0 0 3.4 -3.4 V8 L31 6" fill="none" stroke="#0B233C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path class="gt" d="M25 14 H29.4 M26.5 18 H29.4 M25 22 H29.4 M26.5 26 H29.4 M25 30 H29.4" stroke="#0B233C" stroke-width="1.1"/><path class="gx mn" d="M42.6 17 H51.4 V38 H42.6 Z" fill="#8E3A9C"/><path class="gl" d="M41 2.5 L42 3.6 V38 M53 2.5 L52 3.6 V38 M37.5 42 H56.5 L54 38 H40 Z" fill="none" stroke="#0B233C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path class="gt" d="M42 8 H45.5 M42 12 H44.5 M42 16 H45.5 M42 20 H44.5 M42 24 H45.5 M42 28 H44.5 M42 32 H45.5" stroke="#0B233C" stroke-width="1.1"/><rect class="gx" x="60" y="9" width="32" height="34" fill="#F08A24" clip-path="url(#vfclip)"/><path class="gl" d="M73.2 2 V21.2 C64.5 23.2 62.8 40.6 70 41.6 H82 C89.2 40.6 87.5 23.2 78.8 21.2 V2" fill="none" stroke="#0B233C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path class="gt" d="M72.4 9 H79.6" stroke="#0B233C" stroke-width="1.1"/><g transform="translate(-10 0)"><path class="fo" d="M121 1 C125.5 7 126.5 11 126.5 13.5 a5.5 5.5 0 0 1 -11 0 C115.5 11 116.5 7 121 1 Z" fill="#8DB8F2"/><path class="fi" d="M121 7.5 C123 10.2 123.6 12.2 123.6 13.8 a2.6 2.6 0 0 1 -5.2 0 C118.4 12.2 119 10.2 121 7.5 Z" fill="#2B5FD9"/><path class="mt" d="M118 18 H124 V38 H118 Z M115.5 29 H126.5 V33 H115.5 Z M107 38.5 H135 a1.8 1.8 0 0 1 1.8 1.8 V42 H105.2 V40.3 a1.8 1.8 0 0 1 1.8 -1.8 Z M126.5 34.2 H140 V36.6 H126.5 Z" fill="#9AA6B4" stroke="#0B233C" stroke-width="1.3" stroke-linejoin="round"/></g></svg>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <a href="index.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Home</a>
+        <a href="chemblock.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">ChemBlock</a>
+        <a href="peer-iodic-prep.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Peer-iodic Prep</a>
+        <a href="tutor.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Private Tutor</a>
+        <a href="moetube.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">MoeTube</a>
+        <a href="study-zone-1.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Semester 1</a>
+        <a href="study-zone-2.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Semester 2</a>
+        <a href="math.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Math Skills</a>
+        <a href="lab-skills.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Labs</a>
+        <a href="molar-mass.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">Molar Mass</a>
+        <a href="my-progress.html" style="padding: 12px 14px; font-size: 15px; font-weight: 600; text-decoration: none">My Progress</a>
+        <button type="button" class="mch-dk" onClick="{{toggleDark}}" aria-label="Switch between light and dark mode">{{darkLabel}}</button>
+      </nav>
+    </div>
+  </header>
+
+  <section style="background: #0B233C; color: #ffffff">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+      <a href="study-zone-2.html" style="color: #D3DCE6; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">← Study Zone</a>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C46A">Chapters 16–18 test review · Honors</p>
+      <h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05">Acids &amp; Bases, Equilibrium &amp; Redox</h1>
+      <p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.55; color: #D3DCE6">Practice every problem from the Honors Chapters 16–18 review. Check your answers as you go and get help on the mistakes students make most.</p>
+      
+    </div>
+  </section>
+  <div style="max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 20px">
+      <div style="padding: 16px 20px; border-radius: 10px; background: #EEF4FB; border: 1px solid #C9DAEE; font-size: 16px; line-height: 1.6; color: #1B2733">
+        <strong style="color: #0B233C">How this works:</strong> Work each problem on paper first. Then type your answer and tap <strong>Check</strong>. For the choice questions, tap your answer and then tap Check. Round numbers to the correct sig figs. Stuck? Tap <strong>Show work</strong>.
+        <br><strong style="color: #0B233C">Your work saves automatically</strong> on this device, so you can close the page and pick up where you left off later. Tap <strong>Start over</strong> to clear it.
+      </div>
+      <div class="so-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn2" onClick="{{startOver}}">Start over</button><span style="font-size: 15px; color: #4A5868">This clears <strong>all</strong> of your answers on this review.</span></div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Chapter 16 – Acids &amp; Bases</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">1</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Write a chemical equation to show how H₂PO₄⁻ acts as a <strong>base</strong> when dissolved in water. Then identify the acid and its conjugate base. Type formulas like H3PO4 and OH.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">H₂PO₄⁻(aq) + H₂O(l) ⇌ <input type="text" class="blank wide" value="{{q1_b0.val}}" onChange="{{q1_b0.onInput}}" onKeyDown="{{q1.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> + <input type="text" class="blank wide" value="{{q1_b1.val}}" onChange="{{q1_b1.onInput}}" onKeyDown="{{q1.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><br>The acid is <input type="text" class="blank wide" value="{{q1_b2.val}}" onChange="{{q1_b2.onInput}}" onKeyDown="{{q1.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> and its conjugate base is <input type="text" class="blank wide" value="{{q1_b3.val}}" onChange="{{q1_b3.onInput}}" onKeyDown="{{q1.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">.</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q1.check}}">Check</button><button type="button" class="btn2" onClick="{{q1.toggle}}">{{q1.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q1.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q1.okmsg}}</div></sc-if>
+          <sc-if value="{{q1.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q1.fb}}</div></sc-if>
+          <sc-if value="{{q1.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: H₂PO₄⁻ + H₂O ⇌ H₃PO₄ + OH⁻. The acid is H₂O and its conjugate base is OH⁻.</strong></span>
+              <span>As a base, H₂PO₄⁻ <strong>accepts</strong> an H⁺ from water and becomes H₃PO₄.</span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">H₂PO₄⁻(aq) + H₂O(l) ⇌ <strong>H₃PO₄(aq) + OH⁻(aq)</strong></div><span>Water gives away the H⁺, so <strong>water is the acid</strong>. What’s left of it, <strong>OH⁻</strong>, is its conjugate base.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">2</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Give the conjugate base of this Brønsted-Lowry acid: HSO₃⁻. Type charges after the formula, like SO3 2-.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Conjugate base: <input type="text" class="blank wide" value="{{q2_b0.val}}" onChange="{{q2_b0.onInput}}" onKeyDown="{{q2.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q2.check}}">Check</button><button type="button" class="btn2" onClick="{{q2.toggle}}">{{q2.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q2.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q2.okmsg}}</div></sc-if>
+          <sc-if value="{{q2.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q2.fb}}</div></sc-if>
+          <sc-if value="{{q2.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: SO₃²⁻</strong></span>
+              <span>A conjugate base is the acid with one H⁺ <strong>removed</strong>. Taking H⁺ away lowers the charge by 1: HSO₃⁻ → <strong>SO₃²⁻</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">3</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Give the conjugate acid of this Brønsted-Lowry base: NH₂⁻.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Conjugate acid: <input type="text" class="blank wide" value="{{q3_b0.val}}" onChange="{{q3_b0.onInput}}" onKeyDown="{{q3.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q3.check}}">Check</button><button type="button" class="btn2" onClick="{{q3.toggle}}">{{q3.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q3.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q3.okmsg}}</div></sc-if>
+          <sc-if value="{{q3.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q3.fb}}</div></sc-if>
+          <sc-if value="{{q3.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: NH₃</strong></span>
+              <span>A conjugate acid is the base with one H⁺ <strong>added</strong>. Adding H⁺ raises the charge by 1: NH₂⁻ → <strong>NH₃</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">4</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Write the formula for hydroiodic acid.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Formula: <input type="text" class="blank wide" value="{{q4a_b0.val}}" onChange="{{q4a_b0.onInput}}" onKeyDown="{{q4a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q4a.check}}">Check</button><button type="button" class="btn2" onClick="{{q4a.toggle}}">{{q4a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q4a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q4a.okmsg}}</div></sc-if>
+          <sc-if value="{{q4a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q4a.fb}}</div></sc-if>
+          <sc-if value="{{q4a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: HI</strong></span>
+              <span>“Hydro-…-ic acid” is a binary acid: H⁺ with I⁻, so <strong>HI</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Write the formula for hypochlorous acid.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Formula: <input type="text" class="blank wide" value="{{q4b_b0.val}}" onChange="{{q4b_b0.onInput}}" onKeyDown="{{q4b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q4b.check}}">Check</button><button type="button" class="btn2" onClick="{{q4b.toggle}}">{{q4b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q4b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q4b.okmsg}}</div></sc-if>
+          <sc-if value="{{q4b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q4b.fb}}</div></sc-if>
+          <sc-if value="{{q4b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: HClO</strong></span>
+              <span>“Hypo-…-ous acid” comes from the hypochlorite ion, ClO⁻. Add H⁺: <strong>HClO</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">5</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Name HCl (as an acid).</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Name: <input type="text" class="blank wide" value="{{q5a_b0.val}}" onChange="{{q5a_b0.onInput}}" onKeyDown="{{q5a.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q5a.check}}">Check</button><button type="button" class="btn2" onClick="{{q5a.toggle}}">{{q5a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q5a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q5a.okmsg}}</div></sc-if>
+          <sc-if value="{{q5a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q5a.fb}}</div></sc-if>
+          <sc-if value="{{q5a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: hydrochloric acid</strong></span>
+              <span>A binary acid (no oxygen): hydro- + chlor- + -ic acid = <strong>hydrochloric acid</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Name H₂CrO₄.</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">Name: <input type="text" class="blank wide" value="{{q5b_b0.val}}" onChange="{{q5b_b0.onInput}}" onKeyDown="{{q5b.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q5b.check}}">Check</button><button type="button" class="btn2" onClick="{{q5b.toggle}}">{{q5b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q5b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q5b.okmsg}}</div></sc-if>
+          <sc-if value="{{q5b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q5b.fb}}</div></sc-if>
+          <sc-if value="{{q5b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: chromic acid</strong></span>
+              <span>CrO₄²⁻ is the chromate ion. An “-ate” ion makes an “-ic acid”: <strong>chromic acid</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">6</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Determine the hydrogen ion concentration of a solution if the pOH is 12.5.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q6.val}}" onChange="{{q6.onInput}}" onKeyDown="{{q6.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span style="display: inline-flex; align-items: flex-start; gap: 4px; font-size: 20px; font-weight: 600; color: #0B233C">× 10<input type="text" class="exp" value="{{q6.exp}}" onChange="{{q6.onExp}}" onKeyDown="{{q6.onKey}}" aria-label="Exponent (power of 10)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></span><span class="unit">M</span>
+            <button type="button" class="btn" onClick="{{q6.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q6.toggle}}">{{q6.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q6.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q6.okmsg}}</div></sc-if>
+          <sc-if value="{{q6.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q6.fb}}</div></sc-if>
+          <sc-if value="{{q6.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: [H⁺] = 3.16 × 10⁻² M</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">pH = 14 − pOH = 14 − 12.5 = 1.5</div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">[H⁺] = 10<sup>−pH</sup> = 10<sup>−1.5</sup> = <strong>3.16 × 10⁻² M</strong></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">7</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Determine the pH of a solution whose hydroxide ion concentration is 1.55 × 10⁻⁴ M.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q7.val}}" onChange="{{q7.onInput}}" onKeyDown="{{q7.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q7.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q7.toggle}}">{{q7.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q7.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q7.okmsg}}</div></sc-if>
+          <sc-if value="{{q7.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q7.fb}}</div></sc-if>
+          <sc-if value="{{q7.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: pH = 10.2</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">pOH = −log(1.55 × 10⁻⁴) = 3.81</div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">pH = 14 − 3.81 = <strong>10.19 ≈ 10.2</strong></div><span>It’s basic (pH above 7), which makes sense for a solution of OH⁻.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">8</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Is HCl a Brønsted-Lowry acid, an Arrhenius acid, or could it be both?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q8_o0.cls}}" onClick="{{q8_o0.pick}}">A Brønsted-Lowry acid only</button>
+            <button type="button" class="{{q8_o1.cls}}" onClick="{{q8_o1.pick}}">An Arrhenius acid only</button>
+            <button type="button" class="{{q8_o2.cls}}" onClick="{{q8_o2.pick}}">Both</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q8.check}}">Check</button><button type="button" class="btn2" onClick="{{q8.toggle}}">{{q8.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q8.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q8.okmsg}}</div></sc-if>
+          <sc-if value="{{q8.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q8.fb}}</div></sc-if>
+          <sc-if value="{{q8.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Both</strong></span>
+              <span><strong>Brønsted-Lowry:</strong> HCl donates an H⁺ (a proton).</span><span><strong>Arrhenius:</strong> HCl makes H⁺ ions when it dissolves in water.</span><span>It fits both definitions.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">9</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">What distinguishes a weak acid from a strong acid? Explain.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{q9.toggle}}">{{q9.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q9.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span>A <strong>strong acid</strong> ionizes completely: the solution is all ions and no acid molecules. It is a strong electrolyte.</span><span>A <strong>weak acid</strong> only partially ionizes: the solution is mostly molecules with just a few ions. It is a weak electrolyte.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">10</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Salicylic acid is used to make aspirin. Its formula is C₆H₅OCOOH. What type of acid is it?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q10a_o0.cls}}" onClick="{{q10a_o0.pick}}">A weak, organic (carboxylic) acid</button>
+            <button type="button" class="{{q10a_o1.cls}}" onClick="{{q10a_o1.pick}}">A strong, binary acid</button>
+            <button type="button" class="{{q10a_o2.cls}}" onClick="{{q10a_o2.pick}}">A strong oxyacid</button>
+            <button type="button" class="{{q10a_o3.cls}}" onClick="{{q10a_o3.pick}}">It’s a base, not an acid</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q10a.check}}">Check</button><button type="button" class="btn2" onClick="{{q10a.toggle}}">{{q10a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q10a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q10a.okmsg}}</div></sc-if>
+          <sc-if value="{{q10a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q10a.fb}}</div></sc-if>
+          <sc-if value="{{q10a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: A weak, organic (carboxylic) acid</strong></span>
+              <span>The –COOH group makes it a <strong>carboxylic acid</strong>: an organic acid, an oxyacid, and a <strong>weak</strong> acid.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Show the equation for how salicylic acid dissolves in water.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{q10b.toggle}}">{{q10b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q10b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: C₆H₅OCOOH + H₂O ⇌ C₆H₅OCOO⁻ + H₃O⁺</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">C₆H₅OCOOH(aq) + H₂O(l) ⇌ C₆H₅OCOO⁻(aq) + H₃O⁺(aq)</div><span>Only the H on the –COOH group comes off. Use the double arrow: a weak acid only partly ionizes.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">11</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">A solution has a pOH of 5.90. Is it acidic, basic or neutral?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q11_o0.cls}}" onClick="{{q11_o0.pick}}">Acidic</button>
+            <button type="button" class="{{q11_o1.cls}}" onClick="{{q11_o1.pick}}">Basic</button>
+            <button type="button" class="{{q11_o2.cls}}" onClick="{{q11_o2.pick}}">Neutral</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q11.check}}">Check</button><button type="button" class="btn2" onClick="{{q11.toggle}}">{{q11.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q11.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q11.okmsg}}</div></sc-if>
+          <sc-if value="{{q11.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q11.fb}}</div></sc-if>
+          <sc-if value="{{q11.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Basic</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">pH = 14 − 5.90 = 8.10</div><span>A pH above 7 is <strong>basic</strong>.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">12</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Write the molecular and net ionic equations for the neutralization reaction between hydrochloric acid and lithium hydroxide.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{q12.toggle}}">{{q12.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q12.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span><strong>Molecular:</strong></span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">HCl(aq) + LiOH(aq) → LiCl(aq) + H₂O(l)</div><span><strong>Net ionic:</strong> HCl and LiOH are strong, so they are all ions. Li⁺ and Cl⁻ are spectator ions.</span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">H⁺(aq) + OH⁻(aq) → H₂O(l)</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">13</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Write the molecular and net ionic equations for the neutralization reaction between acetic acid and potassium hydroxide.</span>
+          <textarea class="ta" placeholder="Write your answer here, or on paper. Then compare." aria-label="Your answer"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" class="btn2" onClick="{{q13.toggle}}">{{q13.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q13.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Compare your answer</strong></span>
+              <span><strong>Molecular:</strong></span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">HC₂H₃O₂(aq) + KOH(aq) → KC₂H₃O₂(aq) + H₂O(l)</div><span><strong>Net ionic:</strong> acetic acid is weak, so it stays together as a molecule. Only K⁺ is a spectator ion.</span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Chapter 17 – Equilibrium</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">14</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">a.</strong> Write the equilibrium expression: H₂(g) + Cl₂(g) ⇌ 2HCl(g)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q14a_o0.cls}}" onClick="{{q14a_o0.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[HCl]²</span><span>[H₂][Cl₂]</span></span></button>
+            <button type="button" class="{{q14a_o1.cls}}" onClick="{{q14a_o1.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[H₂][Cl₂]</span><span>[HCl]²</span></span></button>
+            <button type="button" class="{{q14a_o2.cls}}" onClick="{{q14a_o2.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>2[HCl]</span><span>[H₂][Cl₂]</span></span></button>
+            <button type="button" class="{{q14a_o3.cls}}" onClick="{{q14a_o3.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[HCl]</span><span>[H₂][Cl₂]</span></span></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q14a.check}}">Check</button><button type="button" class="btn2" onClick="{{q14a.toggle}}">{{q14a.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q14a.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q14a.okmsg}}</div></sc-if>
+          <sc-if value="{{q14a.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q14a.fb}}</div></sc-if>
+          <sc-if value="{{q14a.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: K<sub>c</sub> = [HCl]² / [H₂][Cl₂]</strong></span>
+              <span>Products over reactants, each raised to its coefficient.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">b.</strong> Write the equilibrium expression: H₂(g) + I₂(s) ⇌ 2HI(g)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q14b_o0.cls}}" onClick="{{q14b_o0.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[HI]²</span><span>[H₂]</span></span></button>
+            <button type="button" class="{{q14b_o1.cls}}" onClick="{{q14b_o1.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[HI]²</span><span>[H₂][I₂]</span></span></button>
+            <button type="button" class="{{q14b_o2.cls}}" onClick="{{q14b_o2.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[H₂]</span><span>[HI]²</span></span></button>
+            <button type="button" class="{{q14b_o3.cls}}" onClick="{{q14b_o3.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[HI]</span><span>[H₂]</span></span></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q14b.check}}">Check</button><button type="button" class="btn2" onClick="{{q14b.toggle}}">{{q14b.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q14b.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q14b.okmsg}}</div></sc-if>
+          <sc-if value="{{q14b.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q14b.fb}}</div></sc-if>
+          <sc-if value="{{q14b.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: K<sub>c</sub> = [HI]² / [H₂]</strong></span>
+              <span>I₂ is a <strong>solid</strong>. Solids (and pure liquids) are left out of the expression.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">c.</strong> Write the equilibrium expression: H₂O(l) ⇌ H₂O(g)</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q14c_o0.cls}}" onClick="{{q14c_o0.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = [H₂O(g)]</button>
+            <button type="button" class="{{q14c_o1.cls}}" onClick="{{q14c_o1.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>[H₂O(g)]</span><span>[H₂O(l)]</span></span></button>
+            <button type="button" class="{{q14c_o2.cls}}" onClick="{{q14c_o2.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = <span class="fr"><span>1</span><span>[H₂O(g)]</span></span></button>
+            <button type="button" class="{{q14c_o3.cls}}" onClick="{{q14c_o3.pick}}" style="width: auto; display: inline-block">K<sub>c</sub> = [H₂O(l)]</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q14c.check}}">Check</button><button type="button" class="btn2" onClick="{{q14c.toggle}}">{{q14c.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q14c.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q14c.okmsg}}</div></sc-if>
+          <sc-if value="{{q14c.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q14c.fb}}</div></sc-if>
+          <sc-if value="{{q14c.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: K<sub>c</sub> = [H₂O(g)]</strong></span>
+              <span>The liquid water is left out, so only the gas remains.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">15</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">In the equilibrium 2NO(g) + O₂(g) + 104.6 kJ ⇌ 2NO₂(g), which changes would a chemist use to get the maximum yield of NO₂? <em>Choose all that apply, then tap Check.</em></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q15_o0.cls}}" onClick="{{q15_o0.pick}}">Add more NO or O₂</button>
+            <button type="button" class="{{q15_o1.cls}}" onClick="{{q15_o1.pick}}">Raise the temperature</button>
+            <button type="button" class="{{q15_o2.cls}}" onClick="{{q15_o2.pick}}">Decrease the volume (raise the pressure)</button>
+            <button type="button" class="{{q15_o3.cls}}" onClick="{{q15_o3.pick}}">Remove NO₂ as it forms</button>
+            <button type="button" class="{{q15_o4.cls}}" onClick="{{q15_o4.pick}}">Lower the temperature</button>
+            <button type="button" class="{{q15_o5.cls}}" onClick="{{q15_o5.pick}}">Add a catalyst</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q15.check}}">Check</button><button type="button" class="btn2" onClick="{{q15.toggle}}">{{q15.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q15.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q15.okmsg}}</div></sc-if>
+          <sc-if value="{{q15.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q15.fb}}</div></sc-if>
+          <sc-if value="{{q15.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Add NO or O₂, raise the temperature, decrease the volume, remove NO₂</strong></span>
+              <span><strong>Add reactants:</strong> the reaction shifts right to use them up.</span><span><strong>Raise the temperature:</strong> heat is a reactant (endothermic), so adding heat shifts it right.</span><span><strong>Decrease the volume:</strong> the higher pressure shifts it toward fewer moles of gas: 3 on the left, 2 on the right, so it shifts right.</span><span><strong>Remove NO₂:</strong> the reaction shifts right to replace it.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">16</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">At a given temperature, CO(g) + H₂O(g) ⇌ H₂(g) + CO₂(g) produces these concentrations: [CO] = 0.2 M, [H₂O] = 0.5 M, [H₂] = 3.2 M and [CO₂] = 4.4 M. Find the equilibrium constant (K<sub>c</sub>).</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <input type="text" class="ans" value="{{q16.val}}" onChange="{{q16.onInput}}" onKeyDown="{{q16.onKey}}" placeholder="Your answer" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"><span class="unit"></span>
+            <button type="button" class="btn" onClick="{{q16.check}}">Check</button>
+            <button type="button" class="btn2" onClick="{{q16.toggle}}">{{q16.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q16.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q16.okmsg}}</div></sc-if>
+          <sc-if value="{{q16.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q16.fb}}</div></sc-if>
+          <sc-if value="{{q16.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: K<sub>c</sub> = 140.8</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">K<sub>c</sub> = <span class="fr"><span>[H₂][CO₂]</span><span>[CO][H₂O]</span></span> = <span class="fr"><span>(3.2)(4.4)</span><span>(0.2)(0.5)</span></span> = <strong>140.8</strong></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">17</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">What is the effect of increasing the pressure on this reaction at equilibrium? 4NH₃(g) + 5O₂(g) ⇌ 4NO(g) + 6H₂O(g)</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q17_o0.cls}}" onClick="{{q17_o0.pick}}">It shifts to the left</button>
+            <button type="button" class="{{q17_o1.cls}}" onClick="{{q17_o1.pick}}">It shifts to the right</button>
+            <button type="button" class="{{q17_o2.cls}}" onClick="{{q17_o2.pick}}">No effect</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q17.check}}">Check</button><button type="button" class="btn2" onClick="{{q17.toggle}}">{{q17.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q17.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q17.okmsg}}</div></sc-if>
+          <sc-if value="{{q17.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q17.fb}}</div></sc-if>
+          <sc-if value="{{q17.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: It shifts to the left</strong></span>
+              <span>Higher pressure shifts a reaction toward the side with <strong>fewer moles of gas</strong>. Left: 4 + 5 = 9 mol. Right: 4 + 6 = 10 mol.</span><span>So it shifts <strong>left</strong>, making more NH₃ and O₂.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">18</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">What is the chemical reaction for this equilibrium constant? All species are gases. K<sub>c</sub> = <span class="fr"><span>[O₂][NO]²</span><span>[NO₂]²</span></span></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q18_o0.cls}}" onClick="{{q18_o0.pick}}">2NO₂ ⇌ O₂ + 2NO</button>
+            <button type="button" class="{{q18_o1.cls}}" onClick="{{q18_o1.pick}}">O₂ + 2NO ⇌ 2NO₂</button>
+            <button type="button" class="{{q18_o2.cls}}" onClick="{{q18_o2.pick}}">NO₂ ⇌ O₂ + NO</button>
+            <button type="button" class="{{q18_o3.cls}}" onClick="{{q18_o3.pick}}">2NO₂ ⇌ 2O + 2NO</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q18.check}}">Check</button><button type="button" class="btn2" onClick="{{q18.toggle}}">{{q18.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q18.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q18.okmsg}}</div></sc-if>
+          <sc-if value="{{q18.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q18.fb}}</div></sc-if>
+          <sc-if value="{{q18.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 2NO₂ ⇌ O₂ + 2NO</strong></span>
+              <span>The top of K<sub>c</sub> is the products and the bottom is the reactants. The exponents are the coefficients.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">19–23</span>
+        <div style="font-size: 18px; line-height: 1.6; color: #1B2733">Consider the system at equilibrium: Si(CH₃)₄(g) + 12CO₂(g) ⇌ SiO₂(s) + 16CO(g) + 6H₂O(g) + heat. For each change, pick A if the equilibrium shifts to the right, B if it shifts to the left, C if there is no effect, or D if there is not enough information.</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">19.</strong> Decrease in temperature, volume constant.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q19_o0.cls}}" onClick="{{q19_o0.pick}}" style="width: auto; display: inline-block">A. Shifts right</button>
+            <button type="button" class="{{q19_o1.cls}}" onClick="{{q19_o1.pick}}" style="width: auto; display: inline-block">B. Shifts left</button>
+            <button type="button" class="{{q19_o2.cls}}" onClick="{{q19_o2.pick}}" style="width: auto; display: inline-block">C. No effect</button>
+            <button type="button" class="{{q19_o3.cls}}" onClick="{{q19_o3.pick}}" style="width: auto; display: inline-block">D. Not enough information</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q19.check}}">Check</button><button type="button" class="btn2" onClick="{{q19.toggle}}">{{q19.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q19.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q19.okmsg}}</div></sc-if>
+          <sc-if value="{{q19.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q19.fb}}</div></sc-if>
+          <sc-if value="{{q19.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: A. Shifts right</strong></span>
+              <span>Heat is a product (exothermic). Removing heat shifts it right to make more.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">20.</strong> Addition of a small amount of solid catalyst, temperature and volume constant.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q20_o0.cls}}" onClick="{{q20_o0.pick}}" style="width: auto; display: inline-block">A. Shifts right</button>
+            <button type="button" class="{{q20_o1.cls}}" onClick="{{q20_o1.pick}}" style="width: auto; display: inline-block">B. Shifts left</button>
+            <button type="button" class="{{q20_o2.cls}}" onClick="{{q20_o2.pick}}" style="width: auto; display: inline-block">C. No effect</button>
+            <button type="button" class="{{q20_o3.cls}}" onClick="{{q20_o3.pick}}" style="width: auto; display: inline-block">D. Not enough information</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q20.check}}">Check</button><button type="button" class="btn2" onClick="{{q20.toggle}}">{{q20.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q20.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q20.okmsg}}</div></sc-if>
+          <sc-if value="{{q20.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q20.fb}}</div></sc-if>
+          <sc-if value="{{q20.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: C. No effect</strong></span>
+              <span>A catalyst speeds up both directions equally, so it doesn’t shift the equilibrium.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">21.</strong> Decrease in volume, temperature constant.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q21_o0.cls}}" onClick="{{q21_o0.pick}}" style="width: auto; display: inline-block">A. Shifts right</button>
+            <button type="button" class="{{q21_o1.cls}}" onClick="{{q21_o1.pick}}" style="width: auto; display: inline-block">B. Shifts left</button>
+            <button type="button" class="{{q21_o2.cls}}" onClick="{{q21_o2.pick}}" style="width: auto; display: inline-block">C. No effect</button>
+            <button type="button" class="{{q21_o3.cls}}" onClick="{{q21_o3.pick}}" style="width: auto; display: inline-block">D. Not enough information</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q21.check}}">Check</button><button type="button" class="btn2" onClick="{{q21.toggle}}">{{q21.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q21.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q21.okmsg}}</div></sc-if>
+          <sc-if value="{{q21.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q21.fb}}</div></sc-if>
+          <sc-if value="{{q21.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: B. Shifts left</strong></span>
+              <span>Less volume means higher pressure, which shifts toward fewer moles of gas. Left: 1 + 12 = 13 mol of gas. Right: 16 + 6 = 22 mol (SiO₂ is a solid). It shifts left.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">22.</strong> Addition of CO, temperature and volume constant.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q22_o0.cls}}" onClick="{{q22_o0.pick}}" style="width: auto; display: inline-block">A. Shifts right</button>
+            <button type="button" class="{{q22_o1.cls}}" onClick="{{q22_o1.pick}}" style="width: auto; display: inline-block">B. Shifts left</button>
+            <button type="button" class="{{q22_o2.cls}}" onClick="{{q22_o2.pick}}" style="width: auto; display: inline-block">C. No effect</button>
+            <button type="button" class="{{q22_o3.cls}}" onClick="{{q22_o3.pick}}" style="width: auto; display: inline-block">D. Not enough information</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q22.check}}">Check</button><button type="button" class="btn2" onClick="{{q22.toggle}}">{{q22.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q22.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q22.okmsg}}</div></sc-if>
+          <sc-if value="{{q22.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q22.fb}}</div></sc-if>
+          <sc-if value="{{q22.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: B. Shifts left</strong></span>
+              <span>CO is a product. Adding it shifts the reaction left to use it up.</span>
+            </div>
+          </sc-if>
+        </div>
+        <div class="sep"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733"><strong style="color: #0B233C">23.</strong> Removal of part of the solid SiO₂, temperature and volume constant.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" class="{{q23_o0.cls}}" onClick="{{q23_o0.pick}}" style="width: auto; display: inline-block">A. Shifts right</button>
+            <button type="button" class="{{q23_o1.cls}}" onClick="{{q23_o1.pick}}" style="width: auto; display: inline-block">B. Shifts left</button>
+            <button type="button" class="{{q23_o2.cls}}" onClick="{{q23_o2.pick}}" style="width: auto; display: inline-block">C. No effect</button>
+            <button type="button" class="{{q23_o3.cls}}" onClick="{{q23_o3.pick}}" style="width: auto; display: inline-block">D. Not enough information</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q23.check}}">Check</button><button type="button" class="btn2" onClick="{{q23.toggle}}">{{q23.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q23.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q23.okmsg}}</div></sc-if>
+          <sc-if value="{{q23.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q23.fb}}</div></sc-if>
+          <sc-if value="{{q23.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: C. No effect</strong></span>
+              <span>SiO₂ is a solid, and solids aren’t in the equilibrium expression. Removing some has no effect.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">24</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Consider the reaction NaI(aq) + H₂SO₄(aq) ⇌ NaHSO₄(aq) + HI(aq). The equilibrium constant is 7.3 × 10⁻⁴. If the equilibrium concentrations of H₂SO₄, NaHSO₄ and HI are 2.1 × 10⁻¹ M, 3.2 × 10⁻² M and 4.6 × 10⁻⁴ M, what is the molarity of NaI?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q24_o0.cls}}" onClick="{{q24_o0.pick}}">3.2 × 10² M</button>
+            <button type="button" class="{{q24_o1.cls}}" onClick="{{q24_o1.pick}}">1.0 × 10¹ M</button>
+            <button type="button" class="{{q24_o2.cls}}" onClick="{{q24_o2.pick}}">7.2 × 10⁻¹ M</button>
+            <button type="button" class="{{q24_o3.cls}}" onClick="{{q24_o3.pick}}">9.6 × 10⁻² M</button>
+            <button type="button" class="{{q24_o4.cls}}" onClick="{{q24_o4.pick}}">5.1 × 10⁻⁸ M</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q24.check}}">Check</button><button type="button" class="btn2" onClick="{{q24.toggle}}">{{q24.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q24.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q24.okmsg}}</div></sc-if>
+          <sc-if value="{{q24.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q24.fb}}</div></sc-if>
+          <sc-if value="{{q24.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 9.6 × 10⁻² M</strong></span>
+              <div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">K = <span class="fr"><span>[NaHSO₄][HI]</span><span>[NaI][H₂SO₄]</span></span> &nbsp; so &nbsp; [NaI] = <span class="fr"><span>[NaHSO₄][HI]</span><span>K[H₂SO₄]</span></span></div><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">[NaI] = <span class="fr"><span>(3.2 × 10⁻²)(4.6 × 10⁻⁴)</span><span>(7.3 × 10⁻⁴)(2.1 × 10⁻¹)</span></span> = <strong>9.6 × 10⁻² M</strong></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">25</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">A chemical system in equilibrium will:</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+            <button type="button" class="{{q25_o0.cls}}" onClick="{{q25_o0.pick}}">have the same concentrations of all products and reactants.</button>
+            <button type="button" class="{{q25_o1.cls}}" onClick="{{q25_o1.pick}}">form more products if the temperature is increased.</button>
+            <button type="button" class="{{q25_o2.cls}}" onClick="{{q25_o2.pick}}">have a specific ratio of product to reactant concentrations.</button>
+            <button type="button" class="{{q25_o3.cls}}" onClick="{{q25_o3.pick}}">not have any precipitates.</button>
+            <button type="button" class="{{q25_o4.cls}}" onClick="{{q25_o4.pick}}">represent a spontaneous chemical process.</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q25.check}}">Check</button><button type="button" class="btn2" onClick="{{q25.toggle}}">{{q25.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q25.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q25.okmsg}}</div></sc-if>
+          <sc-if value="{{q25.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q25.fb}}</div></sc-if>
+          <sc-if value="{{q25.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: have a specific ratio of product to reactant concentrations.</strong></span>
+              <span>At equilibrium the ratio of products to reactants is fixed: that ratio is K. The concentrations don’t have to be equal.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <h2 style="font-family: 'Zilla Slab', Georgia, serif; font-size: 30px; font-weight: 700; color: #0B233C; margin: 0; margin-top: 22px">Chapter 18 – Redox Reactions</h2>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">26</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">In this reaction: 6Br⁻ + 2MnO₄⁻ + 4H₂O(l) → 3Br₂(l) + 2MnO₂(s) + 8OH⁻<br>Type element symbols and oxidation numbers (like −1 or +7).</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">The element <input type="text" class="blank wide" value="{{q26_b0.val}}" onChange="{{q26_b0.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> is oxidized from <input type="text" class="blank" value="{{q26_b1.val}}" onChange="{{q26_b1.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> to <input type="text" class="blank" value="{{q26_b2.val}}" onChange="{{q26_b2.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">.<br>The element <input type="text" class="blank wide" value="{{q26_b3.val}}" onChange="{{q26_b3.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> is reduced from <input type="text" class="blank" value="{{q26_b4.val}}" onChange="{{q26_b4.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> to <input type="text" class="blank" value="{{q26_b5.val}}" onChange="{{q26_b5.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">.<br>n, the number of electrons transferred, is <input type="text" class="blank" value="{{q26_b6.val}}" onChange="{{q26_b6.onInput}}" onKeyDown="{{q26.onKey}}" aria-label="Blank 7" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">.</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q26.check}}">Check</button><button type="button" class="btn2" onClick="{{q26.toggle}}">{{q26.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q26.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q26.okmsg}}</div></sc-if>
+          <sc-if value="{{q26.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q26.fb}}</div></sc-if>
+          <sc-if value="{{q26.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: Br is oxidized from −1 to 0. Mn is reduced from +7 to +4. n = 6.</strong></span>
+              <span><strong>Br:</strong> −1 in Br⁻ → 0 in Br₂. It loses electrons, so it is <strong>oxidized</strong>.</span><span><strong>Mn:</strong> in MnO₄⁻, 4 O’s are −8, so Mn is +7. In MnO₂, 2 O’s are −4, so Mn is +4. It gains electrons, so it is <strong>reduced</strong>.</span><span><strong>n:</strong> 2 Mn each gain 3 e⁻ = 6 e⁻ (and 6 Br each lose 1 e⁻ = 6 e⁻).</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border: 1px solid #DCE3EB; border-radius: 14px; padding: 22px; background: #ffffff; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 24px; font-weight: 700; color: #8A6D1F">27</span>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 18px; line-height: 1.55; color: #1B2733">Balance this redox reaction in acid: SO₃²⁻ + MnO₄⁻ → Mn²⁺ + SO₄²⁻</span>
+          <div style="font-size: 19px; line-height: 2.2; color: #0B233C; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><input type="text" class="blank" value="{{q27_b0.val}}" onChange="{{q27_b0.onInput}}" onKeyDown="{{q27.onKey}}" aria-label="Blank 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> SO₃²⁻ + <input type="text" class="blank" value="{{q27_b1.val}}" onChange="{{q27_b1.onInput}}" onKeyDown="{{q27.onKey}}" aria-label="Blank 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> H⁺ + <input type="text" class="blank" value="{{q27_b2.val}}" onChange="{{q27_b2.onInput}}" onKeyDown="{{q27.onKey}}" aria-label="Blank 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> MnO₄⁻ → <input type="text" class="blank" value="{{q27_b3.val}}" onChange="{{q27_b3.onInput}}" onKeyDown="{{q27.onKey}}" aria-label="Blank 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> Mn²⁺ + <input type="text" class="blank" value="{{q27_b4.val}}" onChange="{{q27_b4.onInput}}" onKeyDown="{{q27.onKey}}" aria-label="Blank 5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> H₂O + <input type="text" class="blank" value="{{q27_b5.val}}" onChange="{{q27_b5.onInput}}" onKeyDown="{{q27.onKey}}" aria-label="Blank 6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"> SO₄²⁻</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" class="btn" onClick="{{q27.check}}">Check</button><button type="button" class="btn2" onClick="{{q27.toggle}}">{{q27.toggleLabel}}</button>
+          </div>
+          <sc-if value="{{q27.ok}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #E7F5EC; border-left: 4px solid #1E7A46; font-size: 16px; line-height: 1.5; font-weight: 600; color: #14532D">{{q27.okmsg}}</div></sc-if>
+          <sc-if value="{{q27.no}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 10px; background: #FDECEA; border-left: 4px solid #B3261E; font-size: 16px; line-height: 1.5; color: #5C1A14"><strong style="color: #B3261E">Not quite.</strong> {{q27.fb}}</div></sc-if>
+          <sc-if value="{{q27.shown}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 16px 18px; border-radius: 10px; background: #F3F5F8; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #3A4756">
+              <span><strong style="color: #0B233C">Answer: 5SO₃²⁻ + 6H⁺ + 2MnO₄⁻ → 2Mn²⁺ + 3H₂O + 5SO₄²⁻</strong></span>
+              <span><strong>Oxidation:</strong></span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">SO₃²⁻ + H₂O → SO₄²⁻ + 2H⁺ + 2e⁻</div><span><strong>Reduction:</strong></span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</div><span>Multiply the oxidation by 5 and the reduction by 2 so each has 10 e⁻. Add them and cancel the H₂O and H⁺ that show up on both sides:</span><div style="font-size: 19px; line-height: 1.6; color: #0B233C; display: flex; align-items: center; flex-wrap: wrap; gap: 6px"><strong>5SO₃²⁻ + 6H⁺ + 2MnO₄⁻ → 2Mn²⁺ + 3H₂O + 5SO₄²⁻</strong></div><span>Check the charge: left −10 + 6 − 2 = −6; right +4 − 10 = −6.</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
+        <a href="study-zone-2.html" style="padding: 14px 22px; border-radius: 10px; border: 1.5px solid #B7C4D3; background: #ffffff; color: #0B233C; font-size: 16px; font-weight: 600; text-decoration: none">← Return to the Study Zone</a>
+        <button type="button" class="btn2" onClick="{{startOver}}">Start over</button>
+        <span class="so-note" style="align-self: center; font-size: 15px; color: #4A5868">Start over clears <strong>all</strong> of your answers.</span>
+      </div>
+  </div>
+
+  <div class="score" role="status" aria-live="polite">Score <strong>{{scoreRight}} / {{scoreTotal}}</strong></div>
+  <footer style="border-top: 1px solid #E1E6EC">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #4A5868">
+      <span>Questions? Ask your chemistry teacher.</span>
+      <span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 18px; font-weight: 700; color: #0B233C">Mr. Conlon’s Chemistry Community!</span>
+    </div>
+  
+  <div class="crt" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #7A8794">© 2026 Kevin Conlon. All rights reserved.</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13000}}'>
+// mch-timer: quiet "Time on this page" line at the bottom, and the record My Progress reads.
+// Time counts only while the page is showing and the student has tapped, typed or scrolled in the last 5 minutes.
+(function () {
+  if (window.__mchTimer) return; window.__mchTimer = true;
+  const STEM = 'ReviewAcidsHonPractice', IDLE = 5 * 60 * 1000;
+  const KEYT = 'mch-time:' + document.title, KEYP = 'mch-p:' + STEM;
+  const get = (k, d) => { try { const v = window.localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const put = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
+  let secs = +get(KEYT, 0) || 0;
+  let rec = {}; try { rec = JSON.parse(get(KEYP, '{}')) || {}; } catch (e) { rec = {}; }
+  if (!(rec.t >= 0)) rec.t = secs;   // pages opened before My Progress existed keep the time they already had
+  window.__mchRec = rec;
+  const saveRec = () => put(KEYP, JSON.stringify(rec));
+  window.__mchSaveRec = saveRec;
+  let lastAct = Date.now();
+  ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lastAct = Date.now(); });
+  const mins = () => Math.floor(secs / 60);
+  window.__mchMinutes = mins;
+  const label = () => { const m = mins(); if (m < 1) return 'less than 1 min'; if (m < 60) return m + ' min'; return Math.floor(m / 60) + ' hr ' + (m % 60) + ' min'; };
+  const paint = () => {
+    let el = document.getElementById('mch-time');
+    if (!el) {
+      const foot = document.querySelector('footer'); if (!foot || !foot.parentNode) return;
+      el = document.createElement('div'); el.id = 'mch-time';
+      el.setAttribute('style', 'max-width: 1180px; margin: 0 auto; padding: 8px 24px 18px; text-align: center; font-size: 13px; color: #7A8794');
+      foot.parentNode.insertBefore(el, foot);
+    }
+    const t = 'Time on this page: ' + label();
+    if (el.textContent !== t) el.textContent = t;
+  };
+  const readScore = () => {   // "Correct 45 / 50" or "Score 12 / 36" in the pill at the bottom
+    const s = document.querySelector('.score strong'); if (!s) return;
+    const m = /(\d+)\s*\/\s*(\d+)/.exec(s.textContent || ''); if (!m) return;
+    rec.r = +m[1]; rec.n = +m[2];
+  };
+  const day = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const addDay = (n) => {
+    let days = {}; try { days = JSON.parse(get('mch-days', '{}')) || {}; } catch (e) { days = {}; }
+    const k = day(); days[k] = (days[k] || 0) + n;
+    const keys = Object.keys(days).sort(); while (keys.length > 400) delete days[keys.shift()];
+    put('mch-days', JSON.stringify(days));
+  };
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && Date.now() - lastAct < IDLE) {
+      secs += 5; put(KEYT, String(secs));
+      rec.t = (rec.t || 0) + 5; rec.last = Date.now(); readScore(); saveRec(); addDay(5);
+    }
+    paint();
+  }, 5000);
+  setTimeout(() => { paint(); readScore(); }, 300);
+  // Start over, or picking a different class or topic on a drill, starts the time on this page over (My Progress keeps the total)
+  document.addEventListener('click', (ev) => {
+    const b = ev.target && ev.target.closest ? ev.target.closest('button, a') : null; if (!b) return;
+    const fresh = /^\s*Start over/i.test(b.textContent || '') || (STEM.indexOf('Drill') === 0 &&
+      (b.classList.contains('lvl') || b.classList.contains('opt')) && !b.classList.contains('lvlon') && !b.classList.contains('opton'));
+    if (fresh) setTimeout(() => { secs = 0; put(KEYT, '0'); paint(); }, 0);
+  }, true);
+})();
+// mch-timer-end
+
+const QS = {
+ "q1": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "h3po4",
+     "h3po4(aq)"
+    ]
+   },
+   {
+    "type": "word",
+    "acc": [
+     "oh",
+     "oh⁻",
+     "oh(aq)",
+     "oh⁻(aq)",
+     "hydroxide"
+    ]
+   },
+   {
+    "type": "word",
+    "acc": [
+     "h2o",
+     "water",
+     "h2o(l)"
+    ]
+   },
+   {
+    "type": "word",
+    "acc": [
+     "oh",
+     "oh⁻",
+     "hydroxide",
+     "hydroxideion"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q1"
+ },
+ "q2": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "so32",
+     "so3²⁻",
+     "so3^2",
+     "so3²",
+     "so3⁻²",
+     "so3^2-",
+     "sulfite",
+     "sulfiteion",
+     "so3(2)"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q2"
+ },
+ "q3": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "nh3",
+     "ammonia"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q3"
+ },
+ "q4a": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "hi"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q4a"
+ },
+ "q4b": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "hclo",
+     "hocl"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q4b"
+ },
+ "q5a": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "hydrochloricacid"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q5a"
+ },
+ "q5b": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "chromicacid"
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q5b"
+ },
+ "q6": {
+  "kind": "num",
+  "val": 0.03162277660168379,
+  "sf": 0,
+  "traps": [
+   [
+    3.162277660168379e-13,
+    "That’s [OH⁻] (10⁻ᵖᴼᴴ). Find the pH first: pH = 14 − pOH, then [H⁺] = 10⁻ᵖᴴ."
+   ],
+   [
+    1.5,
+    "That’s the pH. Now find [H⁺] = 10⁻ᵖᴴ."
+   ]
+  ],
+  "hasHow": true,
+  "hasExp": true,
+  "id": "q6"
+ },
+ "q7": {
+  "kind": "num",
+  "val": 10.190331698170292,
+  "sf": 0,
+  "traps": [
+   [
+    3.8096683018297086,
+    "That’s the pOH. The pH = 14 − pOH."
+   ]
+  ],
+  "hasHow": true,
+  "id": "q7"
+ },
+ "q8": {
+  "kind": "mc",
+  "ans": 2,
+  "n": 3,
+  "fb": [
+   "It also produces H⁺ ions when dissolved in water, which makes it an Arrhenius acid too.",
+   "It also donates an H⁺, which makes it a Brønsted-Lowry acid too.",
+   ""
+  ],
+  "hasHow": true,
+  "id": "q8"
+ },
+ "q9": {
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true,
+  "id": "q9"
+ },
+ "q10a": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 4,
+  "fb": [
+   "",
+   "It has carbon and oxygen, so it isn’t binary. Carboxylic acids are weak.",
+   "Carboxylic acids (–COOH) only partly ionize, so they are weak acids.",
+   "The –COOH group gives away H⁺, so it is an acid."
+  ],
+  "hasHow": true,
+  "id": "q10a"
+ },
+ "q10b": {
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true,
+  "id": "q10b"
+ },
+ "q11": {
+  "kind": "mc",
+  "ans": 1,
+  "n": 3,
+  "fb": [
+   "A pOH below 7 means a pH above 7. Find the pH: 14 − 5.90.",
+   "",
+   "Neutral is pH = pOH = 7."
+  ],
+  "hasHow": true,
+  "id": "q11"
+ },
+ "q12": {
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true,
+  "id": "q12"
+ },
+ "q13": {
+  "kind": "write",
+  "btn": "Show answer",
+  "hasHow": true,
+  "id": "q13"
+ },
+ "q14a": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 4,
+  "fb": [
+   "",
+   "Products go on top, reactants on the bottom.",
+   "The coefficient becomes an exponent, not a multiplier.",
+   "The coefficient 2 becomes an exponent: [HCl]²."
+  ],
+  "hasHow": true,
+  "id": "q14a"
+ },
+ "q14b": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 4,
+  "fb": [
+   "",
+   "I₂ is a solid. Leave solids out of the expression.",
+   "Products go on top, reactants on the bottom.",
+   "The coefficient 2 becomes an exponent: [HI]²."
+  ],
+  "hasHow": true,
+  "id": "q14b"
+ },
+ "q14c": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 4,
+  "fb": [
+   "",
+   "Pure liquids are left out of the expression.",
+   "The gas is the product, so it goes on top.",
+   "Pure liquids are left out; the gas stays."
+  ],
+  "hasHow": true,
+  "id": "q14c"
+ },
+ "q15": {
+  "kind": "multi",
+  "ans": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "n": 6,
+  "fb": [
+   "",
+   "",
+   "",
+   "",
+   "Heat is a reactant here (+104.6 kJ on the left). Lowering the temperature shifts it left.",
+   "A catalyst speeds up both directions equally. It doesn’t change the yield."
+  ],
+  "missmsg": "You found some of them, but not all. There are 4.",
+  "hasHow": true,
+  "id": "q15"
+ },
+ "q16": {
+  "kind": "num",
+  "val": 140.8,
+  "sf": 0,
+  "traps": [
+   [
+    0.007102272727272727,
+    "Flip it: products go on top, reactants on the bottom."
+   ]
+  ],
+  "hasHow": true,
+  "id": "q16"
+ },
+ "q17": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 3,
+  "fb": [
+   "",
+   "Count the moles of gas: 9 on the left and 10 on the right. Pressure favors the side with fewer.",
+   "The two sides have different moles of gas (9 and 10), so pressure does have an effect."
+  ],
+  "hasHow": true,
+  "id": "q17"
+ },
+ "q18": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 4,
+  "fb": [
+   "",
+   "That’s backward: what’s on top of K<sub>c</sub> is the products.",
+   "The exponents of 2 are coefficients of 2.",
+   "Oxygen is O₂, a diatomic molecule."
+  ],
+  "hasHow": true,
+  "id": "q18"
+ },
+ "q19": {
+  "kind": "mc",
+  "ans": 0,
+  "n": 4,
+  "fb": [
+   "",
+   "Heat is on the product side. Lowering the temperature removes a product, so it shifts right.",
+   "Temperature changes always shift an equilibrium.",
+   "Heat is shown as a product, so you have enough information."
+  ],
+  "hasHow": true,
+  "id": "q19"
+ },
+ "q20": {
+  "kind": "mc",
+  "ans": 2,
+  "n": 4,
+  "fb": [
+   "A catalyst doesn’t shift an equilibrium.",
+   "A catalyst doesn’t shift an equilibrium.",
+   "",
+   "A catalyst never shifts an equilibrium."
+  ],
+  "hasHow": true,
+  "id": "q20"
+ },
+ "q21": {
+  "kind": "mc",
+  "ans": 1,
+  "n": 4,
+  "fb": [
+   "Count only the gases: 13 mol on the left and 22 on the right. It shifts toward fewer.",
+   "",
+   "The two sides have different moles of gas, so the volume change matters.",
+   "Count the moles of gas on each side; that’s all you need."
+  ],
+  "hasHow": true,
+  "id": "q21"
+ },
+ "q22": {
+  "kind": "mc",
+  "ans": 1,
+  "n": 4,
+  "fb": [
+   "CO is a product. Adding a product shifts it the other way.",
+   "",
+   "Adding a gas that’s in the equation always shifts it.",
+   "CO is in the equation, so you have enough information."
+  ],
+  "hasHow": true,
+  "id": "q22"
+ },
+ "q23": {
+  "kind": "mc",
+  "ans": 2,
+  "n": 4,
+  "fb": [
+   "Solids don’t affect the equilibrium.",
+   "Solids don’t affect the equilibrium.",
+   "",
+   "SiO₂ is a solid, and solids never shift an equilibrium."
+  ],
+  "hasHow": true,
+  "id": "q23"
+ },
+ "q24": {
+  "kind": "mc",
+  "ans": 3,
+  "n": 5,
+  "fb": [
+   "Rearrange K = [NaHSO₄][HI] / ([NaI][H₂SO₄]) to solve for [NaI].",
+   "Rearrange K = [NaHSO₄][HI] / ([NaI][H₂SO₄]) to solve for [NaI].",
+   "Rearrange K = [NaHSO₄][HI] / ([NaI][H₂SO₄]) to solve for [NaI].",
+   "",
+   "Rearrange K = [NaHSO₄][HI] / ([NaI][H₂SO₄]) to solve for [NaI]."
+  ],
+  "hasHow": true,
+  "id": "q24"
+ },
+ "q25": {
+  "kind": "mc",
+  "ans": 2,
+  "n": 5,
+  "fb": [
+   "At equilibrium the concentrations stay constant, but they don’t have to be equal.",
+   "That depends on whether the reaction is endothermic or exothermic.",
+   "",
+   "Many equilibria include a solid precipitate.",
+   "Equilibrium says nothing about whether a process is spontaneous."
+  ],
+  "hasHow": true,
+  "id": "q25"
+ },
+ "q26": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "type": "word",
+    "acc": [
+     "br",
+     "bromine"
+    ]
+   },
+   {
+    "acc": [
+     -1
+    ]
+   },
+   {
+    "acc": [
+     0
+    ]
+   },
+   {
+    "type": "word",
+    "acc": [
+     "mn",
+     "manganese"
+    ]
+   },
+   {
+    "acc": [
+     7
+    ]
+   },
+   {
+    "acc": [
+     4
+    ]
+   },
+   {
+    "acc": [
+     6
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q26"
+ },
+ "q27": {
+  "kind": "blanks",
+  "blanks": [
+   {
+    "acc": [
+     5
+    ]
+   },
+   {
+    "acc": [
+     6
+    ]
+   },
+   {
+    "acc": [
+     2
+    ]
+   },
+   {
+    "acc": [
+     2
+    ]
+   },
+   {
+    "acc": [
+     3
+    ]
+   },
+   {
+    "acc": [
+     5
+    ]
+   }
+  ],
+  "hasHow": true,
+  "id": "q27"
+ }
+};
+
+const SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-' };
+function pnum(raw) {
+  let s = String(raw || '').trim().toLowerCase();
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]).replace(/[−–—]/g, '-').replace(/[\s,]/g, '');
+  s = s.replace(/(×|x|\*)10(\^|\*\*)?/g, 'e');
+  const m = s.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/);
+  return m ? m[0] : '';
+}
+function pval(raw, frac) {
+  let s = String(raw || '').trim().replace(/½/g, ' 1/2').replace(/[⁄∕]/g, '/').replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+  if (frac) {
+    let m = s.match(/^(\d+) (\d+)\/(\d+)$/);
+    if (m) return +m[1] + (+m[2]) / (+m[3]);
+    m = s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
+    if (m) return (+m[1]) / (+m[2]);
+  }
+  const t = pnum(s);
+  return t ? parseFloat(t) : NaN;
+}
+function sigFigs(t) {
+  let m = t.split('e')[0].replace(/^[-+]/, '');
+  const hasDot = m.indexOf('.') >= 0;
+  let d = m.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) d = d.replace(/0+$/, '');
+  return d.length;
+}
+function close(a, b, tol) { return b === 0 ? Math.abs(a) < 1e-12 : Math.abs(a - b) <= Math.abs(b) * (tol + 1e-12); }
+
+function gradeNum(q, raw) {
+  const t = pnum(raw);
+  if (!t) return String(raw || '').trim() ? 'Type a number.' : '';
+  const v = parseFloat(t);
+  if (close(v, q.val, 0.006) || (q.alts || []).some(a => close(v, a, 0.006))) {
+    if (q.sf && sigFigs(t) !== q.sf) return q.sfmsg || ('Right number! Now round it to ' + q.sf + ' sig figs.');
+    return 'ok';
+  }
+  const tr = (q.traps || []).find(x => close(v, x[0], 0.006));
+  if (tr) return tr[1];
+  if (close(-v, q.val, 0.03)) return q.signmsg || 'Right size, wrong sign. Is energy released (−) or absorbed (+)?';
+  if (close(v, q.val, 0.03)) return 'Very close! Check your rounding and the values you used. The answer has ' + q.sf + ' sig figs.';
+  if (v !== 0 && v / q.val > 0) { const L = Math.log10(v / q.val); if (Math.abs(L - Math.round(L)) < 0.003) return q.p10msg || 'Your digits are right, but the decimal point is off. Check your unit conversions.'; }
+  return q.nomsg || 'Not yet. Check your setup and try again, or tap Show work.';
+}
+function gradeBlanks(q, vals) {
+  const v = q.blanks.map((b, k) => pval(vals[k], b.frac));
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  if (v.some(x => isNaN(x))) return 'Type a number in each blank.';
+  for (const c of (q.combos || [])) {
+    if (c[0].every((x, k) => x === null || close(v[k], x, 0.001))) return c[1];
+  }
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    if (b.acc.some(a => close(v[k], a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v[k], x[0], 0.001));
+    if (tr) return tr[1];
+    if (b.signmsg && b.acc.some(a => close(-v[k], a, 0.001))) return b.signmsg;
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  return 'ok';
+}
+function gradeMulti(q, sel) {
+  const bad = sel.filter(k => q.ans.indexOf(k) < 0);
+  if (bad.length) return q.fb[bad[0]] || 'One of your choices is not endothermic.';
+  if (sel.length < q.ans.length) return q.missmsg || 'You found some, but not all.';
+  return 'ok';
+}
+
+const CORE = { he: 2, ne: 10, ar: 18, kr: 36, xe: 54, rn: 86 };
+const CAP = { s: 2, p: 6, d: 10, f: 14 };
+function normCfg(raw) {
+  return String(raw || '').toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => SUP[c]).replace(/[\s^,.;]/g, '');
+}
+function parseCfg(raw) {
+  let s = normCfg(raw);
+  if (!s) return null;
+  let core = '';
+  const m = s.match(/^\[(he|ne|ar|kr|xe|rn)\]/);
+  if (m) { core = m[1]; s = s.slice(m[0].length); }
+  const out = [];
+  function go(i) {
+    if (i === s.length) return true;
+    const n = s[i], l = s[i + 1];
+    if (!/[1-7]/.test(n || '') || !/[spdf]/.test(l || '')) return false;
+    for (const len of [1, 2]) {
+      const t = s.slice(i + 2, i + 2 + len);
+      if (t.length < len || !/^\d+$/.test(t) || (len === 2 && t[0] === '0')) continue;
+      out.push([+n, l, +t]);
+      if (go(i + 2 + len)) return true;
+      out.pop();
+    }
+    return false;
+  }
+  if (!go(0)) return null;
+  return { core, subs: out.slice() };
+}
+function cfgKey(p) { return (p.core ? '[' + p.core + ']' : '') + p.subs.map(x => x.join('')).join(''); }
+function gradeCfg(q, raw) {
+  if (!String(raw || '').trim()) return '';
+  const p = parseCfg(raw);
+  if (!p) return 'Write it like 1s2 2s2 2p6, with the number of electrons after each letter.';
+  const key = cfgKey(p);
+  const answers = q.ans.map(a => parseCfg(a));
+  if (answers.some(a => a && cfgKey(a) === key)) return 'ok';
+  const tr = (q.traps || []).find(t => { const tp = parseCfg(t[0]); return tp && cfgKey(tp) === key; });
+  if (tr) return tr[1];
+  if (q.core && !p.core) return 'Use the noble gas abbreviation: start with the noble gas from the row before, in brackets.';
+  if (!q.core && p.core) return 'Write the complete configuration, without a noble gas in brackets.';
+  if (q.core && !answers.some(a => a.core === p.core)) return 'Use the noble gas from the row before the element: [' + answers[0].core.charAt(0).toUpperCase() + answers[0].core.slice(1) + '].';
+  const over = p.subs.find(x => x[2] > CAP[x[1]]);
+  if (over) return (over[1] === 's' || over[1] === 'f' ? 'An ' : 'A ') + over[1] + ' sublevel holds at most ' + CAP[over[1]] + ' electrons.';
+  const total = (CORE[p.core] || 0) + p.subs.reduce((a, x) => a + x[2], 0);
+  if (total !== q.e) return 'You have ' + total + ' electrons. ' + q.who + ' has ' + q.e + '.';
+  const sortK = (pp) => pp.subs.map(x => x.join('')).sort().join('|');
+  if (answers.some(a => a.core === p.core && sortK(a) === sortK(p))) return 'Right electrons, but write the sublevels in filling order. Follow your periodic table.';
+  return 'Check the filling order on your periodic table. Fill each sublevel before moving to the next.';
+}
+function gradeOrder(q, raw) {
+  const s = String(raw || '').toLowerCase();
+  if (!s.trim()) return '';
+  const items = q.items.slice().sort((a, b) => b.length - a.length);
+  const re = new RegExp(items.join('|'), 'g');
+  const got = s.match(re) || [];
+  if (got.length !== q.items.length || q.items.some(x => got.indexOf(x) < 0)) return 'List all ' + q.items.length + ' of them, each one once.';
+  if (got.join() === q.ordans.join()) return 'ok';
+  if (got.join() === q.ordans.slice().reverse().join()) return q.revmsg;
+  return q.nomsg;
+}
+function gradeBlanks(q, vals) {
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    const raw = String(vals[k] || '').trim();
+    if (b.type === 'word') {
+      const w = raw.toLowerCase().replace(/[\s.]/g, '');
+      if (b.acc.indexOf(w) >= 0) continue;
+      const tr = (b.traps || []).find(x => x[0] === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    if (b.type === 'set') {
+      const w = (raw.toLowerCase().match(/[a-z]/g) || []).sort().join('');
+      if (w === b.acc.split('').sort().join('')) continue;
+      const tr = (b.traps || []).find(x => x[0].split('').sort().join('') === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    const v = pval(raw, b.frac);
+    if (isNaN(v)) return 'Type a number in blank ' + (k + 1) + '.';
+    if (b.acc.some(a => close(v, a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v, x[0], 0.001));
+    if (tr) return tr[1];
+    if (b.signmsg && b.acc.some(a => close(-v, a, 0.001))) return b.signmsg;
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  return 'ok';
+}
+
+function squeeze(x) { return String(x || '').toLowerCase().replace(/[₀-₉]/g, c => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c))).replace(/[\s.\-–—_,']/g, ''); }
+function gradeBlanks(q, vals) {
+  if (vals.some(x => !String(x || '').trim())) return 'Fill in every blank.';
+  for (let k = 0; k < q.blanks.length; k++) {
+    const b = q.blanks[k];
+    const raw = String(vals[k] || '').trim();
+    if (b.type === 'word') {
+      const w = squeeze(raw);
+      if (b.acc.indexOf(w) >= 0) continue;
+      const tr = (b.traps || []).find(x => x[0] === w);
+      if (tr) return tr[1];
+      return b.nomsg || 'Check blank ' + (k + 1) + '.';
+    }
+    const v = pval(raw, b.frac);
+    if (isNaN(v)) return 'Type a number in blank ' + (k + 1) + '.';
+    if (b.acc.some(a => close(v, a, 0.001))) continue;
+    const tr = (b.traps || []).find(x => close(v, x[0], 0.001));
+    if (tr) return tr[1];
+    return b.nomsg || 'Check blank ' + (k + 1) + '.';
+  }
+  if (q.distinct) { const nums = q.distinct.map(k => pval(vals[k])); if (nums[0] === nums[1]) return 'The two angles should be different.'; }
+  return 'ok';
+}
+
+function __mchDark(set) {
+  let on;
+  try {
+    if (set === undefined) {
+      const s = window.localStorage.getItem('mch-dark');
+      on = s ? s === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } else { on = set; window.localStorage.setItem('mch-dark', on ? '1' : '0'); }
+  } catch (e) { on = !!set; }
+  try { document.documentElement.classList.toggle('dark', on); } catch (e) {}
+  return on;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem('mch-save-ReviewAcidsHonPractice') || 'null'); } catch (e) { saved = null; }
+    const pick = (k) => (saved && saved[k] && typeof saved[k] === 'object') ? saved[k] : {};
+    this.state = { vals: pick('vals'), exps: pick('exps'), res: pick('res'), shown: pick('shown'), sel: pick('sel') };
+    this.__saved = saved ? JSON.stringify(saved) : '';
+  }
+  saveWork() {
+    const st = this.state;
+    const data = { vals: st.vals, exps: st.exps, res: st.res, shown: st.shown, sel: st.sel };
+    const empty = ['vals', 'exps', 'res', 'shown', 'sel'].every(k => !Object.keys(data[k] || {}).length);
+    const txt = empty ? '' : JSON.stringify(data);
+    if (txt === this.__saved) return;
+    this.__saved = txt;
+    try { if (empty) window.localStorage.removeItem('mch-save-ReviewAcidsHonPractice'); else window.localStorage.setItem('mch-save-ReviewAcidsHonPractice', txt); } catch (e) {}
+  }
+  setOne(group, key, v, rid) {
+    const patch = { [group]: Object.assign({}, this.state[group], { [key]: v }) };
+    if (rid) patch.res = Object.assign({}, this.state.res, { [rid]: '' });
+    this.setState(patch);
+  }
+  renderVals() {
+    if (!this.__dk) { this.__dk = true; this.__dkOn = __mchDark(); }
+    this.saveWork();
+    const st = this.state;
+    const out = {};
+    Object.keys(QS).forEach(id => {
+      const q = QS[id];
+      const r = st.res[id] || '';
+      const setRes = (x) => this.setState({ res: Object.assign({}, this.state.res, { [id]: x }) });
+      const check = () => {
+        const s = this.state;
+        if (q.kind === 'num' || q.kind === 'cfg' || q.kind === 'order') {
+          const v = String(s.vals[id] || '').trim();
+          const x = String(s.exps[id] || '').trim().replace(/[−–—]/g, '-');
+          setRes(q.kind === 'cfg' ? gradeCfg(q, v) : q.kind === 'order' ? gradeOrder(q, v) : gradeNum(q, (q.hasExp && x && v) ? v + 'e' + x : v));
+        } else if (q.kind === 'blanks') {
+          setRes(gradeBlanks(q, q.blanks.map((b, k) => s.vals[id + '_' + k] || '')));
+        } else if (q.kind === 'multi') {
+          setRes(gradeMulti(q, s.sel[id] || []));
+        } else if (q.kind === 'mc') {
+          const p = s.sel[id];
+          if (p === undefined || p === null) setRes('Pick an answer first, then tap Check.');
+          else setRes(p === q.ans ? 'ok' : ((q.fb || [])[p] || 'Try again.'));
+        }
+      };
+      out[id] = {
+        val: st.vals[id] || '', exp: st.exps[id] || '',
+        onInput: (e) => this.setOne('vals', id, e.target.value, id),
+        onExp: (e) => this.setOne('exps', id, e.target.value, id),
+        onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } },
+        check,
+        toggle: () => this.setOne('shown', id, !this.state.shown[id]),
+        toggleLabel: st.shown[id] ? (q.kind === 'num' || q.kind === 'blanks' || q.kind === 'cfg' || q.kind === 'order' ? 'Hide work' : 'Hide answer') : (q.kind === 'write' ? q.btn : (q.kind === 'num' || q.kind === 'blanks' || q.kind === 'cfg' || q.kind === 'order') ? 'Show work' : 'Show answer'),
+        shown: !!st.shown[id],
+        ok: r === 'ok', no: r !== '' && r !== 'ok', fb: r === 'ok' ? '' : r,
+        okmsg: q.okmsg || '✓ Correct!'
+      };
+      if (q.kind === 'blanks') {
+        q.blanks.forEach((b, k) => {
+          out[id + '_b' + k] = { val: st.vals[id + '_' + k] || '', onInput: (e) => this.setOne('vals', id + '_' + k, e.target.value, id) };
+        });
+      }
+      if (q.kind === 'mc' || q.kind === 'multi') {
+        for (let k = 0; k < q.n; k++) {
+          let cls = 'opt';
+          if (q.kind === 'mc') {
+            if (st.sel[id] === k) cls += (r === '' ? ' opt-on' : (r === 'ok' ? ' opt-ok' : ' opt-no'));
+          } else {
+            const on = (st.sel[id] || []).indexOf(k) >= 0;
+            if (on) cls += (r === 'ok' ? ' opt-ok' : ' opt-on');
+          }
+          const pick = () => {
+            if (q.kind === 'mc') {
+              this.setState({ sel: Object.assign({}, this.state.sel, { [id]: k }), res: Object.assign({}, this.state.res, { [id]: '' }) });
+            } else {
+              const cur = (this.state.sel[id] || []).slice();
+              const at = cur.indexOf(k);
+              if (at >= 0) cur.splice(at, 1); else cur.push(k);
+              this.setState({ sel: Object.assign({}, this.state.sel, { [id]: cur }), res: Object.assign({}, this.state.res, { [id]: '' }) });
+            }
+          };
+          out[id + '_o' + k] = { cls, pick };
+        }
+      }
+    });
+    const graded = Object.keys(QS).filter(k => QS[k].kind !== 'write');
+    out.scoreRight = graded.filter(k => st.res[k] === 'ok').length;
+    out.scoreTotal = graded.length;
+    out.startOver = () => { this.setState({ vals: {}, exps: {}, res: {}, shown: {}, sel: {} }); try { window.scrollTo(0, 0); } catch (e) {} };
+    return {
+      toggleDark: () => { this.__dkOn = __mchDark(!this.__dkOn); this.setState({ __dark: this.__dkOn }); }, darkLabel: this.__dkOn ? '☀️ Light' : '🌙 Dark', ...out };
+  }
+}
+</script>
+</body>
+</html>
